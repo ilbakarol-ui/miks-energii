@@ -13,7 +13,7 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 4,
+   "seconds": 3,
    "requests": 7,
    "weighted": 63.0,
    "http429": 0,
@@ -21,35 +21,35 @@
   },
   "prev": {
    "status": "OK",
-   "seconds": 384,
-   "requests": 16,
+   "seconds": 160,
+   "requests": 14,
    "weighted": 63.0,
    "http429": 0,
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-11-28",
- "updated": "2026-11-28T07:42Z",
+ "forecast_issued": "2026-11-29",
+ "updated": "2026-11-29T07:33Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-11-22",
-   "rows": 181629
+   "to": "2026-11-23",
+   "rows": 181692
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-11-27",
-   "rows": 66906
+   "to": "2026-11-28",
+   "rows": 66969
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-11-14",
-   "to": "2026-12-13",
+   "from": "2026-11-15",
+   "to": "2026-12-14",
    "rows": 1858
   }
  },
@@ -66,10 +66,10 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 211,
-    "requests": 4,
+    "seconds": 1,
+    "requests": 2,
     "weighted": 15.0,
-    "last_error": "archive-api.open-meteo.com: ReadTimeout"
+    "last_error": null
    },
    "prev": {
     "status": "pominięte – serwer wolny",
@@ -84,8 +84,8 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-11-22",
-    "rows": 43245
+    "to": "2026-11-23",
+    "rows": 43260
    },
    "prev": {
     "points": 15,
@@ -97,8 +97,8 @@
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-11-14",
-    "to": "2026-12-13",
+    "from": "2026-11-15",
+    "to": "2026-12-14",
     "rows": 446
    }
   }
@@ -118,7 +118,7 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-11-28T07:32Z",
+  "issued": "2026-11-29T07:31Z",
   "seconds": 63,
   "requests": 7,
   "weighted": 321.3
