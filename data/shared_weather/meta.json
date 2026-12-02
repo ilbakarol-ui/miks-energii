@@ -13,47 +13,47 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 0,
-   "requests": 0,
-   "weighted": 0.0,
+   "seconds": 4,
+   "requests": 7,
+   "weighted": 63.0,
    "http429": 0,
    "last_error": null
   },
   "prev": {
    "status": "OK",
-   "seconds": 220,
-   "requests": 15,
+   "seconds": 656,
+   "requests": 19,
    "weighted": 63.0,
    "http429": 0,
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-01",
- "updated": "2026-12-01T20:14Z",
+ "forecast_issued": "2026-12-02",
+ "updated": "2026-12-02T04:59Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-11-25",
-   "rows": 181818
+   "to": "2026-11-26",
+   "rows": 181881
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-11-30",
-   "rows": 67095
+   "to": "2026-12-01",
+   "rows": 67158
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-11-17",
+   "from": "2026-11-18",
    "to": "2026-12-16",
-   "rows": 1874
+   "rows": 1811
   }
  },
- "weighted_calls": 551.4,
+ "weighted_calls": 629.4,
  "trial": {
   "groups": [
    "eu_gas_x"
@@ -66,9 +66,9 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 0,
-    "requests": 0,
-    "weighted": 0.0,
+    "seconds": 2,
+    "requests": 2,
+    "weighted": 15.0,
     "last_error": null
    },
    "prev": {
@@ -84,8 +84,8 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-11-25",
-    "rows": 43290
+    "to": "2026-11-26",
+    "rows": 43305
    },
    "prev": {
     "points": 15,
@@ -97,9 +97,9 @@
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-11-17",
+    "from": "2026-11-18",
     "to": "2026-12-16",
-    "rows": 448
+    "rows": 433
    }
   }
  },
@@ -118,8 +118,8 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-01T20:10Z",
-  "seconds": 63,
+  "issued": "2026-12-02T04:48Z",
+  "seconds": 62,
   "requests": 7,
   "weighted": 321.3
  }
