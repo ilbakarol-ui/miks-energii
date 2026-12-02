@@ -246,7 +246,8 @@ def window14(df: pd.DataFrame, ref, min_cov: float) -> dict:
     return {
         "partial14": int((cov.notna() & (cov < 0.999)).sum()),
         "below14": int((cov.notna() & (cov < min_cov)).sum()),
-        "missing14": int(cov.isna().sum()),
+        # B-20261201-1: doba z samym saldem wymiany (cov 0, np. GB 28–30.11.2026) to też brak danych
+        "missing14": int((cov.isna() | (cov <= 0)).sum()),
         "load_gaps14": int((df["load"].reindex(win).isna() & cov.notna()).sum()) if "load" in df else 0,
     }
 

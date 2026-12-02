@@ -37,6 +37,11 @@ OFFSHORE_SHARE_DEFAULT = 0.6   # udział morskich farm w wietrze przesyłowym, g
 OFFSHORE_SHARE_RANGE = (0.35, 0.85)   # poza tym zakresem udział z AGPT uznawany za błędny (luki w danych offshore)
 
 
+# B-20261201-1: kłopoty z AGPT (słońce, podział wiatru) w bieżącym przebiegu – do logu i state.json zamiast połykania
+AGPT_ERR: list[str] = []
+NO_SOLAR_COV = 0.79   # doba bez słońca z AGPT: poniżej min_day_coverage (0,8) – luka, ale reszta z FUELHH zostaje
+
+
 class ElexonError(RuntimeError):
     pass
 
@@ -177,9 +182,14 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
     end = min(end, dt.datetime.now(dt.timezone.utc))
     try:
         agpt = fetch_agpt(start, end)
-    except ElexonError:
+    except ElexonError as e:
         agpt = []
+        AGPT_ERR.append(f"{a}..{b}: {str(e)[:120]}")
     mw, share, names = to_mw(fuel, agpt)
+    if agpt and not mw.empty and "solar" not in mw:
+        AGPT_ERR.append(f"{a}..{b}: AGPT bez słońca ({len(agpt)} rekordów)")
+    elif not agpt and not mw.empty and not (AGPT_ERR and AGPT_ERR[-1].startswith(f"{a}..{b}:")):
+        AGPT_ERR.append(f"{a}..{b}: AGPT pusty")
     if mw.empty:
         return pd.DataFrame(), names
     lo = pd.Timestamp(a).tz_localize(TZ).tz_convert("UTC")
@@ -196,8 +206,11 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
         daily["solar"] = sd["solar"].reindex(daily.index)
         daily["cov"] = np.minimum(daily["cov"], sd["cov"].reindex(daily.index).fillna(0))
     else:
+        # B-20261201-1: bez AGPT brakuje tylko słońca (w listopadzie ok. 2–3% produkcji GB) – reszta doby z FUELHH
+        # zostaje, a doba jest luką (cov < min_day_coverage), więc nie wchodzi do sum i jest pobierana ponownie;
+        # wcześniej cov 0 kasowało całą dobę (28–30.11.2026 GB bez produkcji, bez ostrzeżenia)
         daily["solar"] = np.nan
-        daily["cov"] = 0.0
+        daily["cov"] = np.minimum(daily["cov"], NO_SOLAR_COV)
     # podział wiatru
     wind_daily = daily["wind_onshore"].copy()
     if not share.empty:
@@ -259,12 +272,20 @@ def update(settings: dict, log: list, budget_minutes: float = 40) -> dict:
         return new
 
     # 1) ostatnie dni
+    AGPT_ERR.clear()
     good = df.index[df["cov"] >= min_cov] if not df.empty else []
     last = good.max().date() if len(good) else None
     back = settings["refetch_days_weekly"] if dt.date.today().weekday() == settings["weekly_refetch_weekday"] else settings["refetch_days"]
     start = (last - dt.timedelta(days=back)) if last else yesterday - dt.timedelta(days=35)
     for a, b in chunks(start, yesterday, 30):
         run(a, b)
+    if AGPT_ERR:   # B-20261201-1
+        log.append(f"GB: Elexon AGPT (słońce) niedostępne – {len(AGPT_ERR)} zakr., np. {AGPT_ERR[0]}; "
+                   "doby bez słońca jako luka (reszta produkcji z FUELHH)")
+        st["last_error"] = agpt_msg = log[-1]
+        AGPT_ERR.clear()
+    else:
+        agpt_msg = None
     store.write_state(state)
 
     # 2) historia wstecz, po 30 dni
@@ -305,6 +326,9 @@ def update(settings: dict, log: list, budget_minutes: float = 40) -> dict:
             run(x, y)
         tried[key] = today.isoformat()
     st["repair"] = tried
+    if agpt_msg:   # B-20261201-1: kolejne udane zapytania (historia, naprawa) nie kasują ostrzeżenia o AGPT
+        st["last_error"] = agpt_msg
+    AGPT_ERR.clear()   # braki AGPT w starej historii (sprzed jego publikacji) nie są alarmem
     have = df.index[df["cov"] > 0] if not df.empty else []
     st["history_complete"] = bool(len(have)) and (have.min().date() <= target or bool(floor and have.min().date() <= floor)
                                                   or bool(st.get("floor")))
