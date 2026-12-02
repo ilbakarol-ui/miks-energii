@@ -5,8 +5,8 @@
  "steps": {
   "ensemble": {
    "status": "OK",
-   "seconds": 849,
-   "requests": 21,
+   "seconds": 975,
+   "requests": 22,
    "weighted": 93.5,
    "http429": 0,
    "last_error": "ensemble-api.open-meteo.com: ReadTimeout"
@@ -22,7 +22,7 @@
  },
  "ensemble_issued": "2026-12-02",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-02T05:01Z",
+ "updated": "2026-12-02T18:59Z",
  "weighted_calls": 93.5,
  "seasonal_refreshed_points": 0
 }
