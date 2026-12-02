@@ -13,17 +13,17 @@
   },
   "ensemble": {
    "status": "OK",
-   "seconds": 714,
-   "requests": 20,
+   "seconds": 977,
+   "requests": 22,
    "weighted": 93.5,
    "http429": 0,
    "last_error": "ensemble-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-11-30",
- "updated": "2026-11-30T16:42Z",
+ "forecast_issued": "2026-12-02",
+ "updated": "2026-12-02T12:25Z",
  "weighted_calls": 581.9,
- "ensemble_issued": "2026-11-30",
+ "ensemble_issued": "2026-12-02",
  "ensemble_kind": "ensemble",
  "power": {
   "countries": 30,
@@ -31,8 +31,8 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-11-30T16:30Z",
-  "seconds": 63,
+  "issued": "2026-12-02T12:08Z",
+  "seconds": 62,
   "requests": 7,
   "weighted": 321.3
  }
