@@ -13,16 +13,16 @@
   },
   "seasonal": {
    "status": "OK",
-   "seconds": 254,
-   "requests": 8,
-   "weighted": 313.7,
+   "seconds": 0,
+   "requests": 0,
+   "weighted": 0.0,
    "http429": 0,
-   "last_error": "seasonal-api.open-meteo.com: ReadTimeout"
+   "last_error": null
   }
  },
  "ensemble_issued": "2026-12-03",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-03T05:32Z",
- "weighted_calls": 407.2,
- "seasonal_refreshed_points": 24
+ "updated": "2026-12-03T16:39Z",
+ "weighted_calls": 93.5,
+ "seasonal_refreshed_points": 0
 }
