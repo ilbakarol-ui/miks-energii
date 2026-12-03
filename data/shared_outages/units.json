@@ -72,7 +72,7 @@
 "nominal_mw": 915,
 "unavail_mw": 915,
 "start": "2026-08-28T22:00:00+00:00",
-"end": "2026-12-02T23:00:00+00:00",
+"end": "2026-12-03T09:30:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -166,23 +166,12 @@
 },
 {
 "zone": "FR",
-"unit": "MARTIGUES PONTEAU 5",
-"psr": "gas",
-"nominal_mw": 465,
-"unavail_mw": 465,
-"start": "2026-12-02T02:43:00+00:00",
-"end": "2026-12-02T07:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
 "unit": "SPEM CCG",
 "psr": "gas",
 "nominal_mw": 435,
 "unavail_mw": 435,
 "start": "2026-09-11T22:00:00+00:00",
-"end": "2026-12-31T23:00:00+00:00",
+"end": "2027-01-31T23:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -192,10 +181,10 @@
 "psr": "gas",
 "nominal_mw": 427,
 "unavail_mw": 427,
-"start": "2026-08-16T04:01:00+00:00",
+"start": "2026-12-02T09:00:00+00:00",
 "end": "2026-12-09T08:00:00+00:00",
 "now": true,
-"kind": "awaryjne"
+"kind": "planowe"
 },
 {
 "zone": "FR",
@@ -203,7 +192,7 @@
 "psr": "gas",
 "nominal_mw": 428,
 "unavail_mw": 28,
-"start": "2026-11-28T06:00:00+00:00",
+"start": "2026-12-01T09:00:00+00:00",
 "end": "2026-12-04T23:00:00+00:00",
 "now": true,
 "kind": "planowe"
@@ -221,12 +210,45 @@
 },
 {
 "zone": "FR",
+"unit": "BLAYAIS 4",
+"psr": "nuclear",
+"nominal_mw": 910,
+"unavail_mw": 470,
+"start": "2026-12-04T01:30:00+00:00",
+"end": "2026-12-04T02:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "MARTIGUES PONTEAU 5",
+"psr": "gas",
+"nominal_mw": 465,
+"unavail_mw": 465,
+"start": "2026-12-30T23:00:00+00:00",
+"end": "2027-01-02T23:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "MARTIGUES PONTEAU 6",
 "psr": "gas",
 "nominal_mw": 465,
 "unavail_mw": 465,
 "start": "2026-12-24T23:00:00+00:00",
 "end": "2026-12-27T23:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "DAMPIERRE 1",
+"psr": "nuclear",
+"nominal_mw": 890,
+"unavail_mw": 460,
+"start": "2026-12-04T00:30:00+00:00",
+"end": "2026-12-04T01:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -258,10 +280,10 @@
 "psr": "nuclear",
 "nominal_mw": 992,
 "unavail_mw": 992,
-"start": "2026-10-23T22:00:00+00:00",
+"start": "2026-11-06T23:00:00+00:00",
 "end": "2026-12-16T23:00:00+00:00",
 "now": true,
-"kind": "awaryjne"
+"kind": "planowe"
 },
 {
 "zone": "ES",
@@ -306,17 +328,6 @@
 "end": "2027-10-31T23:00:00+00:00",
 "now": true,
 "kind": "awaryjne"
-},
-{
-"zone": "NL",
-"unit": "Claus C",
-"psr": "gas",
-"nominal_mw": 1304,
-"unavail_mw": 870,
-"start": "2026-12-02T03:00:00+00:00",
-"end": "2026-12-02T07:00:00+00:00",
-"now": true,
-"kind": "planowe"
 },
 {
 "zone": "NL",
