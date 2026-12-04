@@ -13,47 +13,47 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 0,
-   "requests": 0,
-   "weighted": 0.0,
+   "seconds": 4,
+   "requests": 7,
+   "weighted": 63.0,
    "http429": 0,
    "last_error": null
   },
   "prev": {
    "status": "OK",
-   "seconds": 221,
-   "requests": 15,
+   "seconds": 1111,
+   "requests": 21,
    "weighted": 63.0,
    "http429": 0,
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-03",
- "updated": "2026-12-03T16:28Z",
+ "forecast_issued": "2026-12-04",
+ "updated": "2026-12-04T01:30Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-11-27",
-   "rows": 181944
+   "to": "2026-11-28",
+   "rows": 182007
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-02",
-   "rows": 67221
+   "to": "2026-12-03",
+   "rows": 67284
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-11-19",
+   "from": "2026-11-20",
    "to": "2026-12-18",
-   "rows": 1874
+   "rows": 1811
   }
  },
- "weighted_calls": 551.4,
+ "weighted_calls": 629.4,
  "trial": {
   "groups": [
    "eu_gas_x"
@@ -66,10 +66,10 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 0,
-    "requests": 0,
-    "weighted": 0.0,
-    "last_error": null
+    "seconds": 212,
+    "requests": 4,
+    "weighted": 15.0,
+    "last_error": "archive-api.open-meteo.com: ReadTimeout"
    },
    "prev": {
     "status": "pominięte – serwer wolny",
@@ -84,8 +84,8 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-11-27",
-    "rows": 43320
+    "to": "2026-11-28",
+    "rows": 43335
    },
    "prev": {
     "points": 15,
@@ -97,9 +97,9 @@
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-11-19",
+    "from": "2026-11-20",
     "to": "2026-12-18",
-    "rows": 448
+    "rows": 433
    }
   }
  },
@@ -118,8 +118,8 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-03T16:24Z",
-  "seconds": 62,
+  "issued": "2026-12-04T01:08Z",
+  "seconds": 63,
   "requests": 7,
   "weighted": 321.3
  }
