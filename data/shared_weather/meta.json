@@ -5,7 +5,7 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 1,
+   "seconds": 0,
    "requests": 9,
    "weighted": 167.1,
    "http429": 0,
@@ -13,23 +13,23 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 4,
-   "requests": 7,
-   "weighted": 63.0,
+   "seconds": 0,
+   "requests": 0,
+   "weighted": 0.0,
    "http429": 0,
    "last_error": null
   },
   "prev": {
    "status": "OK",
-   "seconds": 1111,
-   "requests": 21,
+   "seconds": 12,
+   "requests": 13,
    "weighted": 63.0,
    "http429": 0,
-   "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
+   "last_error": null
   }
  },
  "forecast_issued": "2026-12-04",
- "updated": "2026-12-04T01:30Z",
+ "updated": "2026-12-04T20:01Z",
  "coverage": {
   "hist": {
    "points": 63,
@@ -49,33 +49,31 @@
    "points": 63,
    "points_to_end": 47,
    "from": "2026-11-20",
-   "to": "2026-12-18",
-   "rows": 1811
+   "to": "2026-12-19",
+   "rows": 1874
   }
  },
- "weighted_calls": 629.4,
+ "weighted_calls": 566.4,
  "trial": {
   "groups": [
    "eu_gas_x"
   ],
   "points": 15,
   "errors": [],
-  "pending": {
-   "prev": 15
-  },
+  "pending": {},
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 212,
-    "requests": 4,
-    "weighted": 15.0,
-    "last_error": "archive-api.open-meteo.com: ReadTimeout"
-   },
-   "prev": {
-    "status": "pominięte – serwer wolny",
     "seconds": 0,
     "requests": 0,
     "weighted": 0.0,
+    "last_error": null
+   },
+   "prev": {
+    "status": "OK",
+    "seconds": 3,
+    "requests": 3,
+    "weighted": 15.0,
     "last_error": null
    }
   },
@@ -89,17 +87,17 @@
    },
    "prev": {
     "points": 15,
-    "points_to_end": 0,
+    "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-11-29",
-    "rows": 15960
+    "to": "2026-12-03",
+    "rows": 16020
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
     "from": "2026-11-20",
-    "to": "2026-12-18",
-    "rows": 433
+    "to": "2026-12-19",
+    "rows": 448
    }
   }
  },
@@ -118,7 +116,7 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-04T01:08Z",
+  "issued": "2026-12-04T20:00Z",
   "seconds": 63,
   "requests": 7,
   "weighted": 321.3
