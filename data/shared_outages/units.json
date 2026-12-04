@@ -67,17 +67,6 @@
 },
 {
 "zone": "FR",
-"unit": "TRICASTIN 3",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 915,
-"start": "2026-08-28T22:00:00+00:00",
-"end": "2026-12-03T09:30:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
 "unit": "BLAYAIS 1",
 "psr": "nuclear",
 "nominal_mw": 910,
@@ -94,7 +83,7 @@
 "nominal_mw": 910,
 "unavail_mw": 910,
 "start": "2026-12-01T18:00:00+00:00",
-"end": "2026-12-03T22:00:00+00:00",
+"end": "2026-12-04T22:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -127,7 +116,7 @@
 "nominal_mw": 910,
 "unavail_mw": 910,
 "start": "2026-09-18T21:00:00+00:00",
-"end": "2026-12-17T23:00:00+00:00",
+"end": "2026-12-25T22:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -166,23 +155,34 @@
 },
 {
 "zone": "FR",
+"unit": "TRICASTIN 3",
+"psr": "nuclear",
+"nominal_mw": 915,
+"unavail_mw": 710,
+"start": "2026-12-03T09:41:00+00:00",
+"end": "2026-12-07T09:00:00+00:00",
+"now": true,
+"kind": "awaryjne"
+},
+{
+"zone": "FR",
+"unit": "BLAYAIS 4",
+"psr": "nuclear",
+"nominal_mw": 910,
+"unavail_mw": 470,
+"start": "2026-12-04T01:30:00+00:00",
+"end": "2026-12-04T02:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "SPEM CCG",
 "psr": "gas",
 "nominal_mw": 435,
 "unavail_mw": 435,
 "start": "2026-09-11T22:00:00+00:00",
 "end": "2027-01-31T23:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "BLENOD 5",
-"psr": "gas",
-"nominal_mw": 427,
-"unavail_mw": 427,
-"start": "2026-12-02T09:00:00+00:00",
-"end": "2026-12-09T08:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -199,6 +199,17 @@
 },
 {
 "zone": "FR",
+"unit": "CRUAS 2",
+"psr": "nuclear",
+"nominal_mw": 915,
+"unavail_mw": 915,
+"start": "2026-12-25T17:00:00+00:00",
+"end": "2026-12-31T13:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "ST LAURENT 1",
 "psr": "nuclear",
 "nominal_mw": 915,
@@ -210,12 +221,34 @@
 },
 {
 "zone": "FR",
-"unit": "BLAYAIS 4",
+"unit": "NOGENT 2",
+"psr": "nuclear",
+"nominal_mw": 1310,
+"unavail_mw": 680,
+"start": "2026-12-05T02:30:00+00:00",
+"end": "2026-12-05T03:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "GRAVELINES 2",
 "psr": "nuclear",
 "nominal_mw": 910,
-"unavail_mw": 470,
-"start": "2026-12-04T01:30:00+00:00",
-"end": "2026-12-04T02:00:00+00:00",
+"unavail_mw": 595,
+"start": "2026-12-05T02:00:00+00:00",
+"end": "2026-12-05T04:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "CRUAS 1",
+"psr": "nuclear",
+"nominal_mw": 915,
+"unavail_mw": 515,
+"start": "2026-12-05T09:30:00+00:00",
+"end": "2026-12-05T10:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -247,8 +280,8 @@
 "psr": "nuclear",
 "nominal_mw": 890,
 "unavail_mw": 460,
-"start": "2026-12-04T00:30:00+00:00",
-"end": "2026-12-04T01:00:00+00:00",
+"start": "2026-12-05T00:30:00+00:00",
+"end": "2026-12-05T01:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },

@@ -1,11 +1,11 @@
-## Miks energii UE - dane do 2026-12-02
+## Miks energii UE - dane do 2026-12-03
 
 **tydz. 48/2026 (23.11–29.11)** (UE-27)
 
 | | bieżący | poprz. tydz. | rok temu | śr. 5 lat |
 |---|---|---|---|---|
 | Zużycie, GWh | 56 212 | 51 786 | 54 904 | 54 245 |
-| Produkcja, GWh | 55 243 | 52 080 | 55 455 | 54 467 |
+| Produkcja, GWh | 55 266 | 52 080 | 55 455 | 54 467 |
 | Udział OZE | 38,0% | 47,4% | 39,7% | 35,2% |
 | Emisyjność, g/kWh | 230 | 183 | 208 | 256 |
 
@@ -14,20 +14,20 @@
 - Irlandia Północna (UK): emisyjność 165 g/kWh (+74,4% r/r, tydz. 48)
 - Chorwacja: emisyjność 149 g/kWh (+64,5% r/r, tydz. 48)
 - Austria: emisyjność 127 g/kWh (+53,0% r/r, lis 2026)
-- Belgia: emisyjność 195 g/kWh (+50,8% r/r, lis 2026)
+- Belgia: emisyjność 196 g/kWh (+51,3% r/r, lis 2026)
 - Łotwa: emisyjność 232 g/kWh (+36,6% r/r, tydz. 48)
 - Łotwa: Woda 27,1% (-17,5 p.p. r/r, lis 2026)
 - Irlandia: emisyjność 259 g/kWh (+32,3% r/r, tydz. 48)
 - Słowenia: emisyjność 299 g/kWh (+30,3% r/r, lis 2026)
 
-Zapytania do Energy-Charts: 46 (public_power: 30, price: 16); czas: 19 min
+Zapytania do Energy-Charts: 46 (public_power: 30, price: 16); czas: 18 min
 Prognozy pobrane dla: AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, EU, FI, FR, GB, GR, HR, HU, IE, IT, LT, LU, LV, NL, NO, PL, PT, RO, SE, SI, SK, UK
-Brak dób w 14 dniach (źródło nie dosłało danych): GB 5 (ostatnia pełna doba 2026-11-26)
-Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): UK 11 (w tym 1 luka), GB 7 (w tym 6 luk)
-Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): DK 1
+Brak dób w 14 dniach (źródło nie dosłało danych): GB 6 (ostatnia pełna doba 2026-11-26)
+Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): UK 11 (w tym 1 luka), GB 8 (w tym 7 luk)
+Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): BG 1, DK 1
 - UK: ENTSO-E od 2025-10-24 – zużycie 0 dób, produkcja 0 dób
-- NL: ENTSO-E od 2026-09-01 – zużycie 93 dób, produkcja 93 dób; wobec Energy-Charts (14 dób): load +0%, solar +0%, misc +0%
-- DK: ENTSO-E od 2026-10-25 – zużycie 33 dób, produkcja 10 dób; wobec Energy-Charts (14 dób): load -0%, solar -14%
-- DK: Energinet (uzupełnienie od 2026-11-01) – produkcja 28 dób (25.11, 26.11, 27.11, 28.11, 29.11, 30.11, 01.12, 02.12), zużycie 4 dób (27.11, 29.11, 30.11, 01.12)
-- Niedostępność elektrowni (ENTSO-E, dla Gaz UE): bieżące FR,BE,ES,NL; historia FR,BE,ES,NL; 8 zapytań; atom dziś niedostępny: FR 15.4 GW, BE 0.4 GW, ES 1.0 GW, NL 0.0 GW
-- Pogoda do prognoz: wspólna baza (wydanie 2026-12-03 05:12 UTC) – 30 krajów
+- NL: ENTSO-E od 2026-09-01 – zużycie 94 dób, produkcja 94 dób; wobec Energy-Charts (14 dób): load +0%, solar +0%, misc +0%
+- DK: ENTSO-E od 2026-10-25 – zużycie 34 dób, produkcja 10 dób; wobec Energy-Charts (14 dób): load -0%, solar -14%
+- DK: Energinet (uzupełnienie od 2026-11-01) – produkcja 29 dób (26.11, 27.11, 28.11, 29.11, 30.11, 01.12, 02.12, 03.12), zużycie 4 dób (29.11, 30.11, 01.12, 03.12)
+- Niedostępność elektrowni (ENTSO-E, dla Gaz UE): bieżące FR,BE,ES,NL; historia FR,BE,ES,NL; 8 zapytań; atom dziś niedostępny: FR 15.5 GW, BE 0.4 GW, ES 1.0 GW, NL 0.0 GW
+- Pogoda do prognoz: wspólna baza (wydanie 2026-12-04 01:08 UTC) – 30 krajów
