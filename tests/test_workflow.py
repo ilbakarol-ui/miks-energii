@@ -206,3 +206,31 @@ def test_shared_weather_chain_sees_origin_after_delay(tmp_path):
     script = _step(wf, "weather", "chain")["run"]
     clone = _late_clone(tmp_path, f"Dane z {_today().isoformat()}")
     assert _chain(script, clone, JOB="temp") == ""
+
+
+def _commit_at(repo, msg, when):
+    """Commit z ustaloną datą (bramka wieczoru patrzy na godzinę commita – B-20261205-1)."""
+    env = {**os.environ, "GIT_AUTHOR_NAME": "t", "GIT_AUTHOR_EMAIL": "t@t", "GIT_COMMITTER_NAME": "t",
+           "GIT_COMMITTER_EMAIL": "t@t", "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+    subprocess.run(["git", "-C", str(repo), "commit", "-q", "--allow-empty", "-m", msg], check=True, env=env)
+
+
+def test_b20261205_evening_gate(tmp_path):
+    """B-20261205-1: start wieczoru przed 17 UTC pominięty; commit „evening <dziś>” sprzed 17 UTC (spóźnione zdarzenie
+    z poprzedniego dnia, 5.12.2026 16:23) nie blokuje prawdziwego wieczoru, a commit po 17 UTC – blokuje."""
+    wf, _ = _wf("shared_weather.yml")
+    script = _step(wf, "weather", "need")["run"]
+    t = _today().isoformat()
+    early = _repo(tmp_path / "a", ["start"])
+    _commit_at(early, f"Wspólna pogoda evening {t}", f"{t}T16:23:00+0000")
+    assert _gate(script, early, SCHEDULE="47 17 * * *", JOB="evening", GATE_HOUR="16") == "0"
+    assert _gate(script, early, SCHEDULE="47 17 * * *", JOB="evening", GATE_HOUR="18") == "1"
+    late = _repo(tmp_path / "b", ["start"])
+    _commit_at(late, f"Wspólna pogoda evening {t}", f"{t}T18:05:00+0000")
+    assert _gate(script, late, SCHEDULE="47 17 * * *", JOB="evening", GATE_HOUR="19") == "0"
+    assert _gate(script, late, SCHEDULE="", JOB="evening", GATE_HOUR="16") == "1"     # start ręczny – bez bramki
+    chain = _step(wf, "weather", "chain")["run"]
+    tm = (_today() + dt.timedelta(days=1)).isoformat()
+    part = _repo(tmp_path / "c", ["start"], prices={"PL": t})
+    assert _chain(chain, part, JOB="evening", GATE_HOUR="16") == ""
+    assert _chain(chain, part, JOB="evening", GATE_HOUR="18") == "afternoon"

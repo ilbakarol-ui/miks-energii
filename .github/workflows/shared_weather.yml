@@ -69,9 +69,17 @@ jobs:
           t=$(date -u +%Y-%m-%d); H=${GATE_HOUR:-$(date -u +%H)}
           run=1
           if [ -n "$SCHEDULE" ]; then
-            if [ "$JOB" = "evening" ] && [ "$((10#$H))" -lt 12 ]; then
-              # wieczorny start, który przyszedł po północy – za chwilę jest przebieg nocny, a data byłaby z następnego dnia
-              run=0; echo "Wieczorny przebieg po północy ($H UTC) – pominięty."
+            if [ "$JOB" = "evening" ] && [ "$((10#$H))" -lt 17 ]; then
+              # B-20261205-1: cron 17:47 nie startuje przed czasem – start przed 17 UTC to zdarzenie z poprzedniego dnia
+              # (2.12.2026 12:25, 5.12.2026 16:07 UTC) albo start po północy; zapisałby się jako dzisiejszy wieczór
+              # i zablokował prawdziwy
+              run=0; echo "Spóźniony wieczorny przebieg z poprzedniego dnia ($H UTC) – pominięty."
+            elif [ "$JOB" = "evening" ]; then
+              # B-20261205-1: liczy się tylko wieczór zapisany dziś po 17:00 UTC (wcześniejszy commit „evening <dziś>”
+              # to spóźnione zdarzenie z poprzedniego dnia)
+              if git log "$REF" -80 --since="$t 17:00:00 +0000" --format=%s | grep -qxF "Wspólna pogoda evening $t"; then
+                run=0; echo "Wieczór już dziś po 17 UTC zapisany – $SCHEDULE pominięty."
+              fi
             elif git log "$REF" -80 --format=%s | grep -qxF "Wspólna pogoda $JOB $t"; then
               run=0; echo "Zadanie $JOB już dziś zapisało dane – $SCHEDULE pominięty."
             fi
@@ -137,8 +145,8 @@ jobs:
           d=""
           if [ "$JOB" = "temp" ]; then
             if has "Dane z $t"; then echo "Przebieg nocny energii już był („Dane z $t”)."; else d=night; fi
-          elif [ "$h" -lt 12 ]; then
-            echo "Wieczorny przebieg po północy ($h UTC) – bez uruchamiania przebiegu popołudniowego."
+          elif [ "$h" -lt 17 ]; then   # B-20261205-1: przed 17 UTC to spóźnione zdarzenie z poprzedniego dnia
+            echo "Wieczorny przebieg z poprzedniego dnia ($h UTC) – bez uruchamiania przebiegu popołudniowego."
           else
             brak=""
             for f in $(git ls-tree --name-only "$REF" data/prices/ | grep '\.csv$'); do
