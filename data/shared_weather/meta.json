@@ -13,47 +13,47 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 0,
-   "requests": 0,
-   "weighted": 0.0,
+   "seconds": 5,
+   "requests": 7,
+   "weighted": 63.0,
    "http429": 0,
    "last_error": null
   },
   "prev": {
    "status": "OK",
-   "seconds": 12,
+   "seconds": 63,
    "requests": 13,
    "weighted": 63.0,
    "http429": 0,
    "last_error": null
   }
  },
- "forecast_issued": "2026-12-04",
- "updated": "2026-12-04T20:01Z",
+ "forecast_issued": "2026-12-05",
+ "updated": "2026-12-05T07:30Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-11-28",
-   "rows": 182007
+   "to": "2026-11-29",
+   "rows": 182070
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-03",
-   "rows": 67284
+   "to": "2026-12-04",
+   "rows": 67347
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-11-20",
-   "to": "2026-12-19",
+   "from": "2026-11-21",
+   "to": "2026-12-20",
    "rows": 1874
   }
  },
- "weighted_calls": 566.4,
+ "weighted_calls": 644.4,
  "trial": {
   "groups": [
    "eu_gas_x"
@@ -64,14 +64,14 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 0,
-    "requests": 0,
-    "weighted": 0.0,
+    "seconds": 2,
+    "requests": 2,
+    "weighted": 15.0,
     "last_error": null
    },
    "prev": {
     "status": "OK",
-    "seconds": 3,
+    "seconds": 4,
     "requests": 3,
     "weighted": 15.0,
     "last_error": null
@@ -82,21 +82,21 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-11-28",
-    "rows": 43335
+    "to": "2026-11-29",
+    "rows": 43350
    },
    "prev": {
     "points": 15,
     "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-12-03",
-    "rows": 16020
+    "to": "2026-12-04",
+    "rows": 16035
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-11-20",
-    "to": "2026-12-19",
+    "from": "2026-11-21",
+    "to": "2026-12-20",
     "rows": 448
    }
   }
@@ -116,8 +116,8 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-04T20:00Z",
-  "seconds": 63,
+  "issued": "2026-12-05T07:29Z",
+  "seconds": 62,
   "requests": 7,
   "weighted": 321.3
  }
