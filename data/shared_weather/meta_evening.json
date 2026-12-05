@@ -13,7 +13,7 @@
   },
   "ensemble": {
    "status": "OK",
-   "seconds": 975,
+   "seconds": 980,
    "requests": 22,
    "weighted": 93.5,
    "http429": 0,
@@ -21,7 +21,7 @@
   }
  },
  "forecast_issued": "2026-12-05",
- "updated": "2026-12-05T16:23Z",
+ "updated": "2026-12-05T23:45Z",
  "weighted_calls": 581.9,
  "ensemble_issued": "2026-12-05",
  "ensemble_kind": "ensemble",
@@ -31,7 +31,7 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-05T16:07Z",
+  "issued": "2026-12-05T23:29Z",
   "seconds": 62,
   "requests": 7,
   "weighted": 321.3
