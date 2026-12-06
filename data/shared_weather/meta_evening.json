@@ -5,7 +5,7 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 1,
+   "seconds": 2,
    "requests": 9,
    "weighted": 167.1,
    "http429": 0,
@@ -13,17 +13,17 @@
   },
   "ensemble": {
    "status": "OK",
-   "seconds": 980,
-   "requests": 22,
+   "seconds": 716,
+   "requests": 20,
    "weighted": 93.5,
    "http429": 0,
    "last_error": "ensemble-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-05",
- "updated": "2026-12-05T23:45Z",
+ "forecast_issued": "2026-12-06",
+ "updated": "2026-12-06T23:51Z",
  "weighted_calls": 581.9,
- "ensemble_issued": "2026-12-05",
+ "ensemble_issued": "2026-12-06",
  "ensemble_kind": "ensemble",
  "power": {
   "countries": 30,
@@ -31,7 +31,7 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-05T23:29Z",
+  "issued": "2026-12-06T23:39Z",
   "seconds": 62,
   "requests": 7,
   "weighted": 321.3
