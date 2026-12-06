@@ -5,7 +5,7 @@
  "steps": {
   "ensemble": {
    "status": "OK",
-   "seconds": 849,
+   "seconds": 844,
    "requests": 21,
    "weighted": 93.5,
    "http429": 0,
@@ -22,7 +22,7 @@
  },
  "ensemble_issued": "2026-12-06",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-06T07:51Z",
+ "updated": "2026-12-06T21:23Z",
  "weighted_calls": 93.5,
  "seasonal_refreshed_points": 0
 }
