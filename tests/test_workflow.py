@@ -50,14 +50,14 @@ def _gate(script, cwd, **env):
 def test_daily_every_cron_has_a_branch_and_backups_exist():
     wf, on = _wf("daily.yml")
     crons = [c["cron"] for c in on["schedule"]]
-    # 27.11.2026: tylko start nocny i popołudniowy; bramki dla dawnych startów zapasowych zostają (testy niżej)
-    assert ["53 0 * * *", "37 12 * * *"] == crons
+    # 27.11.2026: tylko start nocny i popołudniowy; B-20261206-3: z powrotem zapasy popołudnia (tylko brakujące ceny)
+    assert ["53 0 * * *", "37 12 * * *", "7 14 * * *", "13 15 * * *", "41 16 * * *"] == crons
     assert wf["jobs"]["update"]["steps"][0]["with"]["fetch-depth"] >= 20
     text = (WF / "daily.yml").read_text(encoding="utf-8")
     # zapas popołudniowy działa jak przebieg uzupełniający: popołudnie, tylko brakujące ceny, dopisek w commicie
     for key in ("AFTERNOON:", "ONLY_MISSING:", "SUFFIX:"):
         line = next(x for x in text.splitlines() if x.strip().startswith(key))
-        assert "'13 15 * * *'" in line and "'23 3 * * *'" not in line
+        assert "'13 15 * * *'" in line and "'41 16 * * *'" in line and "'23 3 * * *'" not in line
 
 
 def test_daily_night_backup_gate(tmp_path):
@@ -80,7 +80,7 @@ def test_daily_afternoon_backup_gate(tmp_path):
     tomorrow = (_today() + dt.timedelta(days=1)).isoformat()
     full = _repo(tmp_path / "a", prices={"PL": tomorrow, "DE_LU": tomorrow})
     part = _repo(tmp_path / "b", prices={"PL": tomorrow, "DE_LU": _today().isoformat()})
-    for sched in ("7 14 * * *", "13 15 * * *"):
+    for sched in ("7 14 * * *", "13 15 * * *", "41 16 * * *"):
         assert _gate(script, full, SCHEDULE=sched, GATE_HOUR="14") == "0"
         assert _gate(script, part, SCHEDULE=sched, GATE_HOUR="14") == "1"
         assert _gate(script, part, SCHEDULE=sched, GATE_HOUR="01") == "0"   # B-20261124-1: spóźnione za północ

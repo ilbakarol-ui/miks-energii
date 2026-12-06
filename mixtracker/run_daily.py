@@ -98,11 +98,15 @@ def _partial_lines(payload: dict, min_days: int = 7) -> list[str]:
     ctl = payload.get("control") or {}
     out = []
     # B-20261109-1: kraje, którym źródło nie dosłało dób (brak wierszy) – np. DK bez danych od 5.11.2026
-    miss = sorted(((k, v.get("missing14") or 0, v.get("last")) for k, v in ctl.items() if (v.get("missing14") or 0) >= 2),
-                  key=lambda x: -x[1])
+    miss = sorted(((k, v.get("missing14") or 0, v.get("last"), v.get("gap_from"), v.get("gap_to"))
+                   for k, v in ctl.items() if (v.get("missing14") or 0) >= 2), key=lambda x: -x[1])
     if miss:
+        # B-20261206-2: przy przerwie w środku okna „ostatnia pełna doba” bywa dzisiejsza – podajemy też zakres przerwy
+        def _d(x):
+            return f"{x[8:10]}.{x[5:7]}" if x else ""
         out.append("Brak dób w 14 dniach (źródło nie dosłało danych): "
-                   + ", ".join(f"{k} {n} (ostatnia pełna doba {d})" for k, n, d in miss))
+                   + ", ".join(f"{k} {n} (" + (f"przerwa {_d(a)}–{_d(b)}, " if a and b and str(b) < str(d or "") else "")
+                               + f"ostatnia pełna doba {d})" for k, n, d, a, b in miss))
     bad = sorted(((k, v.get("partial14") or 0, v.get("below14") or 0) for k, v in ctl.items()
                   if (v.get("partial14") or 0) >= min_days), key=lambda x: -x[1])
     if bad:

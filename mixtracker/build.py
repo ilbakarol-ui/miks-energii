@@ -243,7 +243,10 @@ def window14(df: pd.DataFrame, ref, min_cov: float) -> dict:
     zużycia przy produkcji (B-20261105-2)."""
     win = pd.date_range(pd.Timestamp(ref) - pd.Timedelta(days=13), pd.Timestamp(ref))
     cov = df["cov"].reindex(win)
+    miss = cov.index[(cov.isna() | (cov <= 0)).values]   # B-20261206-2: pierwsza i ostatnia brakująca doba w oknie
+    gap = {"gap_from": miss.min().date().isoformat(), "gap_to": miss.max().date().isoformat()} if len(miss) else {}
     return {
+        **gap,
         "partial14": int((cov.notna() & (cov < 0.999)).sum()),
         "below14": int((cov.notna() & (cov < min_cov)).sum()),
         # B-20261201-1: doba z samym saldem wymiany (cov 0, np. GB 28–30.11.2026) to też brak danych

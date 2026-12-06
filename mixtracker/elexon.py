@@ -231,22 +231,24 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
     return daily[store.COLUMNS], names
 
 
-def gap_note(df: pd.DataFrame, min_cov: float) -> str | None:
-    """B-20261205-2: doby bez danych (cov 0) po ostatniej pełnej dobie, za którymi są już nowsze doby z danymi –
-    źródło wróciło, ale nie uzupełniło przerwy (GB 28.11–3.12.2026: FUELHH pusty, 4.12 znów cov 0,604)."""
+def gap_note(df: pd.DataFrame, min_cov: float, lookback_days: int = 14) -> str | None:
+    """B-20261205-2: doby bez danych (cov 0), za którymi są już nowsze doby z danymi – źródło wróciło, ale nie
+    uzupełniło przerwy (GB 28.11–3.12.2026: FUELHH pusty, 4.12 znów cov 0,604).
+    B-20261206-2: przerwę szukamy w oknie `lookback_days` dni, także gdy po niej przyszły już pełne doby
+    (5.12.2026 GB cov 0,938 – wcześniej linia znikała, a przerwa zostawała bez słowa)."""
     if df.empty or "cov" not in df:
         return None
-    good = df.index[df["cov"] >= min_cov]
-    after = df[df.index > good.max()] if len(good) else df
-    empty = after.index[after["cov"] == 0]
+    recent = df[df.index > df.index.max() - pd.Timedelta(days=lookback_days)]
+    empty = recent.index[recent["cov"] == 0]
     if not len(empty):
         return None
-    newer = after.index[(after["cov"] > 0) & (after.index > empty.max())]
+    newer = recent.index[(recent["cov"] > 0) & (recent.index > empty.max())]
     if not len(newer):
         return None
+    good = df.index[(df["cov"] >= min_cov) & (df.index < empty.min())]
     msg = (f"GB: Elexon – {len(empty)} dób bez danych ({empty.min():%d.%m}–{empty.max():%d.%m}), choć nowsze doby już "
            f"przychodzą (od {newer.min():%d.%m}) – źródło nie uzupełniło przerwy")
-    return msg + (f"; ostatnia pełna doba {good.max():%d.%m}" if len(good) else "")
+    return msg + (f"; ostatnia pełna doba przed przerwą {good.max():%d.%m}" if len(good) else "")
 
 
 def update(settings: dict, log: list, budget_minutes: float = 40) -> dict:

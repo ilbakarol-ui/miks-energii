@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "53 0 * * *"        # codziennie 00:53 UTC = 02:53 czasu letniego w Polsce (01:53 zimą); GitHub opóźnia starty nawet o 7–8 h (B-20261205-3) – zwykle wcześniej przychodzi łańcuch z „Wspólnej pogody”
     - cron: "37 12 * * *"       # przebieg popołudniowy (codziennie): 12:37 UTC = 14:37 latem (13:37 zimą) - tylko ceny day-ahead na jutro (ok. 10 min); podgląd w Claude odświeżany już tylko rano (5:40)
+    # B-20261206-3: zapasy popołudnia – tylko gdy któraś strefa nie ma ceny na jutro (bramka „need”, ONLY_MISSING);
+    # 1, 4 i 6.12.2026 start 12:37 nie dał commitu do wieczora, a wieczór „Wspólnej pogody” bywa po 23 UTC
+    - cron: "7 14 * * *"
+    - cron: "13 15 * * *"
+    - cron: "41 16 * * *"
     # 27.11.2026: tylko dwa starty dziennie (nocny i popołudniowy). Starty uzupełniające i zapasowe (14:07, 03:23,
     # 15:13 UTC; B-20261027-1, B-20261116-1) usunięte – GitHub i tak opóźniał je o wiele godzin, a większość kończyła
     # się w bramce bez pracy. Brakujący przebieg można uruchomić ręcznie (Run workflow); bramka „need” zostaje:
@@ -71,7 +76,7 @@ jobs:
           # (24.11: starty 00:17, 01:37, 02:09 UTC dały commity „Dane z 2026-11-24 (popołudnie)” bez cen)
           h=$((10#${GATE_HOUR:-$(date -u +%H)}))   # B-20261124-2: godzinę można podać w testach (jak w shared_weather.yml)
           case "$SCHEDULE" in
-            "37 12 * * *"|"7 14 * * *"|"13 15 * * *")
+            "37 12 * * *"|"7 14 * * *"|"13 15 * * *"|"41 16 * * *")
               if [ "$h" -lt 11 ]; then
                 echo "Spóźnione zdarzenie popołudniowe ($SCHEDULE) o $(date -u +%H:%M) UTC – z poprzedniego dnia, pominięte."
                 echo "run=0" >> "$GITHUB_OUTPUT"; exit 0
@@ -84,7 +89,7 @@ jobs:
             # popołudnie: pomijany, gdy popołudniowy commit już jest i wszystkie strefy mają cenę na jutro
             b=$(prices_missing)
             if has "Dane z $t (popołudnie)" && [ -z "$b" ]; then run=0; echo "Popołudnie już było, ceny na $tm komplet – pominięty."; fi
-          elif [ "$SCHEDULE" = "7 14 * * *" ] || [ "$SCHEDULE" = "13 15 * * *" ]; then
+          elif [ "$SCHEDULE" = "7 14 * * *" ] || [ "$SCHEDULE" = "13 15 * * *" ] || [ "$SCHEDULE" = "41 16 * * *" ]; then
             b=$(prices_missing)
             if [ -z "$b" ]; then run=0; echo "Wszystkie strefy mają cenę na $tm – przebieg uzupełniający pominięty."; else echo "Bez ceny na $tm:$b"; fi
           fi
@@ -111,8 +116,8 @@ jobs:
         env:
           BUDGET: ${{ github.event.inputs.budget || '80' }}
           ONLY: ${{ github.event.inputs.only || '' }}
-          AFTERNOON: ${{ github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.inputs.afternoon == 'true' }}
-          ONLY_MISSING: ${{ github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' }}
+          AFTERNOON: ${{ github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' || github.event.inputs.afternoon == 'true' }}
+          ONLY_MISSING: ${{ github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' }}
           FIRST_AFTERNOON: ${{ github.event.schedule == '37 12 * * *' }}   # B-20261103-2: bez ponowień – braki uzupełnia przebieg 14:07
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}   # U-20261027: zużycie UK/NI i dane NL z ENTSO-E (bez sekretu – pominięte)
         run: |
@@ -127,7 +132,7 @@ jobs:
       - name: Zapis danych w repozytorium
         if: always() && steps.need.outputs.run == '1'
         env:
-          SUFFIX: ${{ (github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.inputs.afternoon == 'true') && ' (popołudnie)' || '' }}
+          SUFFIX: ${{ (github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' || github.event.inputs.afternoon == 'true') && ' (popołudnie)' || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
