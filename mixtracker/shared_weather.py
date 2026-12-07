@@ -79,7 +79,9 @@ HIST_CHUNK_DAYS = 365   # U-20261114: zaległa historia ERA5 w kawałkach (waga 
 TRIAL_GROUPS = ("eu_gas_x",)
 TRIAL_MAX_MINUTES = 10
 TRIAL_REQUEST_MARGIN = 90          # B-20261116-3: s zapasu na zapytanie w toku (limit dawnych prognoz 90 s)
-TRIAL_SKIP_PREV_SECONDS = 120      # B-20261116-3: krok prev punktów podstawowych dłuższy niż to i z ReadTimeout → próbne pominięte
+TRIAL_SKIP_PREV_SECONDS = 600      # B-20261116-3: krok prev punktów podstawowych dłuższy niż to i z ReadTimeout → próbne pominięte
+#                                   B-20261207-2: 120 → 600 s; krok zwykle trwa 160–460 s z pojedynczym ReadTimeout,
+#                                   przy 120 s próbne były pomijane w 16 z 20 przebiegów (limit TRIAL_MAX_MINUTES zostaje)
 # U-20261114-3: pogoda do prognoz Miksu energii (krok "power") – te same punkty i cechy co mixtracker/weather.py
 POWER_POINTS = store.ROOT / "config" / "weather_points.csv"
 POWER_PAST, POWER_DAYS, POWER_BATCH = 10, 16, 25

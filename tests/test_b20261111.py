@@ -19,9 +19,12 @@ def _frames(eu_gas=1.0, eu_solar=1.0, de_solar_last=72000.0):
 
 
 def test_eu_aggregate_below_sum_is_gap():
-    fr = _frames(eu_gas=0.85, eu_solar=0.74)
-    out = build._flag_partial_tail(fr, COUNTRIES, 0.8)
+    # B-20261207-1: luka tylko, gdy brakuje więcej niż jednego kraju (przy komplecie – suma krajów, test_b20261207)
+    fr = _frames(eu_gas=0.5, eu_solar=0.4)
     day = pd.Timestamp("2026-11-10")
+    for c in ("FR", "PL"):
+        fr[c] = fr[c].drop(index=day)
+    out = build._flag_partial_tail(fr, COUNTRIES, 0.8)
     assert out == {"EU": [(day, ["gaz", "słońce"])]}
     assert fr["EU"].at[day, "cov"] < 0.8 and build._ref_date(fr, 0.8).isoformat() == "2026-11-09"
 

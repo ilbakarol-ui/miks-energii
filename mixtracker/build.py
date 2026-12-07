@@ -51,7 +51,9 @@ def _flag_partial_tail(frames: dict, countries: list[dict], min_cov: float, days
         próg 15%: przy 25% w czerwcu–listopadzie 2026 5 fałszywych alarmów w pochmurne dni (BE, DK, BG, GR), przy 15% – 0;
     (b) agregat EU: gaz albo słońce niższe o > tol od sumy krajów UE z pełną dobą (brak najwyżej 3 krajów)
         – EU 10.11.2026: gaz −15%, słońce −26%; w zwykłe dni różnica <= 1%.
-    Taka doba dostaje cov = min_cov / 2 (luka do następnego pobrania). Zmienia `frames`; zwraca {kod: [(doba, [serie])]}."""
+    Taka doba dostaje cov = min_cov / 2 (luka do następnego pobrania). B-20261207-1: gdy agregatowi brakuje serii, a krajów
+    bez pełnej doby jest najwyżej jeden, zaniżone serie EU liczy się z sumy krajów (tylko w pamięci – plik EU.csv bez zmian),
+    a doba zostaje (seria w wyniku: „<seria> z sumy krajów”). Zmienia `frames`; zwraca {kod: [(doba, [serie])]}."""
     out: dict = {}
     members = [c["code"] for c in countries if c.get("group") == "UE" and c["code"] in frames]
     # najpierw agregat – na pierwotnych dobach krajów (oznaczenie słońca kraju nie może usunąć jego gazu z sumy)
@@ -73,6 +75,16 @@ def _flag_partial_tail(frames: dict, countries: list[dict], min_cov: float, days
                     low.append(names[col])
             if low:
                 frames["EU"] = eu = eu.copy()
+                if len(ok) >= len(members) - 1:
+                    # B-20261207-1: komplet krajów (najwyżej jeden bez doby, np. MT) – zaniżone serie agregatu z sumy
+                    # krajów × typowy stosunek EU/suma z 7 poprzednich dób, zamiast luki całej doby
+                    # (EU 6.12.2026: słońce 0,904, gaz 0,972 sumy krajów → cały Miks „dane do 5.12”)
+                    cols = [c for c, n in names.items() if n in low]
+                    for col in cols:
+                        tot = sum(float(f.at[day, col]) for f in ok if col in f and pd.notna(f.at[day, col]))
+                        eu.at[day, col] = tot * _eu_sum_ratio(frames, members, eu, day, col)
+                    out.setdefault("EU", []).append((day, [f"{names[c]} z sumy krajów" for c in cols]))
+                    continue
                 eu.at[day, "cov"] = min_cov / 2
                 out.setdefault("EU", []).append((day, low))
     for code in members:
@@ -87,6 +99,18 @@ def _flag_partial_tail(frames: dict, countries: list[dict], min_cov: float, days
                 df.at[day, "cov"] = min_cov / 2
                 out.setdefault(code, []).append((day, ["słońce"]))
     return out
+
+
+def _eu_sum_ratio(frames: dict, members: list, eu: pd.DataFrame, day, col: str, n: int = 7) -> float:
+    """B-20261207-1: mediana stosunku agregatu EU do sumy krajów UE w `n` dobach przed `day` (1,0 poza 0,9–1,05)."""
+    rs = []
+    for d in eu.index[eu.index < day][-n:]:
+        tot = sum(float(frames[c].at[d, col]) for c in members
+                  if d in frames[c].index and col in frames[c] and pd.notna(frames[c].at[d, col]))
+        if tot > 0 and pd.notna(eu.at[d, col]):
+            rs.append(float(eu.at[d, col]) / tot)
+    r = float(pd.Series(rs).median()) if rs else float("nan")
+    return r if 0.9 < r <= 1.05 else 1.0
 
 
 def _ref_date(frames: dict, min_cov: float) -> dt.date | None:

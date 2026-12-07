@@ -378,5 +378,21 @@ def test_trial_prev_skipped_when_core_prev_slow(tmp_path, monkeypatch):
     assert meta["trial"]["steps"]["prev"]["status"] == "OK"
 
 
+def test_trial_prev_runs_after_single_timeout_in_typical_core_step(tmp_path, monkeypatch):
+    """B-20261207-2: pojedynczy ReadTimeout przy zwykłym czasie kroku podstawowego (< 600 s) nie blokuje punktów próbnych."""
+    assert sw.TRIAL_SKIP_PREV_SECONDS == 600
+    setup_trial(tmp_path, monkeypatch)
+    calls = []
+    good = fake_get_factory(calls)
+
+    def get(url, params):
+        if url == sw.PREV_URL:
+            sw.STATS["last_error"] = "previous-runs-api.open-meteo.com: ReadTimeout"
+        return good(url, params)
+    meta = sw.run(budget=1e6, get=get, today=TODAY)
+    assert meta["trial"]["steps"]["prev"]["status"] != "pominięte – serwer wolny"
+    assert any(c[0] == sw.PREV_URL and ("43.30" in c[1]["latitude"] or "47.22" in c[1]["latitude"]) for c in calls)
+
+
 def test_trial_deadline_keeps_margin_for_request_in_flight(monkeypatch):
     assert sw.TRIAL_REQUEST_MARGIN >= 90 and sw.TRIAL_MAX_MINUTES * 60 - sw.TRIAL_REQUEST_MARGIN > 0
