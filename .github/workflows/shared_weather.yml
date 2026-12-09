@@ -135,6 +135,7 @@ jobs:
         if: always() && (matrix.job == 'temp' || matrix.job == 'evening')
         continue-on-error: true
         env:
+          SCHEDULE: ${{ github.event.schedule }}
           JOB: ${{ matrix.job }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
@@ -145,7 +146,9 @@ jobs:
           d=""
           if [ "$JOB" = "temp" ]; then
             if has "Dane z $t"; then echo "Przebieg nocny energii już był („Dane z $t”)."; else d=night; fi
-          elif [ "$h" -lt 17 ]; then   # B-20261205-1: przed 17 UTC to spóźnione zdarzenie z poprzedniego dnia
+          elif [ "$h" -lt 12 ] || { [ -n "$SCHEDULE" ] && [ "$h" -lt 17 ]; }; then
+            # B-20261205-1: start z harmonogramu przed 17 UTC to spóźnione zdarzenie z poprzedniego dnia;
+            # B-20261208-1: start ręczny (bez SCHEDULE) od 12 UTC jest dzisiejszy – ceny na jutro są już po aukcji
             echo "Wieczorny przebieg z poprzedniego dnia ($h UTC) – bez uruchamiania przebiegu popołudniowego."
           else
             brak=""

@@ -232,5 +232,8 @@ def test_b20261205_evening_gate(tmp_path):
     chain = _step(wf, "weather", "chain")["run"]
     tm = (_today() + dt.timedelta(days=1)).isoformat()
     part = _repo(tmp_path / "c", ["start"], prices={"PL": t})
-    assert _chain(chain, part, JOB="evening", GATE_HOUR="16") == ""
+    assert _chain(chain, part, JOB="evening", GATE_HOUR="16", SCHEDULE="47 17 * * *") == ""
+    # B-20261208-1: ręczny wieczór po 12 UTC uruchamia popołudnie (8.12.2026 16:20 UTC – bez cen na jutro do wieczora)
+    assert _chain(chain, part, JOB="evening", GATE_HOUR="16") == "afternoon"
+    assert _chain(chain, part, JOB="evening", GATE_HOUR="10") == ""
     assert _chain(chain, part, JOB="evening", GATE_HOUR="18") == "afternoon"
