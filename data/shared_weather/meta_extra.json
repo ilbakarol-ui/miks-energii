@@ -5,7 +5,7 @@
  "steps": {
   "ensemble": {
    "status": "OK",
-   "seconds": 974,
+   "seconds": 979,
    "requests": 22,
    "weighted": 93.5,
    "http429": 0,
@@ -13,16 +13,16 @@
   },
   "seasonal": {
    "status": "OK",
-   "seconds": 0,
-   "requests": 0,
-   "weighted": 0.0,
+   "seconds": 255,
+   "requests": 8,
+   "weighted": 313.7,
    "http429": 0,
-   "last_error": null
+   "last_error": "seasonal-api.open-meteo.com: ReadTimeout"
   }
  },
- "ensemble_issued": "2026-12-09",
+ "ensemble_issued": "2026-12-10",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-09T02:07Z",
- "weighted_calls": 93.5,
- "seasonal_refreshed_points": 0
+ "updated": "2026-12-10T06:18Z",
+ "weighted_calls": 407.2,
+ "seasonal_refreshed_points": 24
 }
