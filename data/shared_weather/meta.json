@@ -13,7 +13,7 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 4,
+   "seconds": 5,
    "requests": 7,
    "weighted": 63.0,
    "http429": 0,
@@ -21,61 +21,59 @@
   },
   "prev": {
    "status": "OK",
-   "seconds": 791,
-   "requests": 20,
+   "seconds": 221,
+   "requests": 15,
    "weighted": 63.0,
    "http429": 0,
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-09",
- "updated": "2026-12-09T02:11Z",
+ "forecast_issued": "2026-12-10",
+ "updated": "2026-12-10T06:11Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-12-03",
-   "rows": 182322
+   "to": "2026-12-04",
+   "rows": 182385
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-08",
-   "rows": 67599
+   "to": "2026-12-09",
+   "rows": 67662
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-11-25",
-   "to": "2026-12-23",
-   "rows": 1811
+   "from": "2026-11-26",
+   "to": "2026-12-25",
+   "rows": 1858
   }
  },
- "weighted_calls": 629.4,
+ "weighted_calls": 644.4,
  "trial": {
   "groups": [
    "eu_gas_x"
   ],
   "points": 15,
   "errors": [],
-  "pending": {
-   "prev": 15
-  },
+  "pending": {},
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 2,
-    "requests": 2,
+    "seconds": 212,
+    "requests": 4,
     "weighted": 15.0,
-    "last_error": null
+    "last_error": "archive-api.open-meteo.com: ReadTimeout"
    },
    "prev": {
-    "status": "pominięte – serwer wolny",
-    "seconds": 0,
-    "requests": 0,
-    "weighted": 0.0,
+    "status": "OK",
+    "seconds": 3,
+    "requests": 3,
+    "weighted": 15.0,
     "last_error": null
    }
   },
@@ -84,22 +82,22 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-12-03",
-    "rows": 43410
+    "to": "2026-12-04",
+    "rows": 43425
    },
    "prev": {
     "points": 15,
-    "points_to_end": 0,
+    "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-12-07",
-    "rows": 16080
+    "to": "2026-12-09",
+    "rows": 16110
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-11-25",
-    "to": "2026-12-23",
-    "rows": 433
+    "from": "2026-11-26",
+    "to": "2026-12-25",
+    "rows": 446
    }
   }
  },
@@ -118,9 +116,9 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-09T01:55Z",
-  "seconds": 232,
-  "requests": 9,
+  "issued": "2026-12-10T06:00Z",
+  "seconds": 162,
+  "requests": 8,
   "weighted": 321.3
  }
 }
