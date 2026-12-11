@@ -5,15 +5,15 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 211,
-   "requests": 11,
+   "seconds": 102,
+   "requests": 10,
    "weighted": 167.1,
    "http429": 0,
    "last_error": "api.open-meteo.com: ReadTimeout"
   },
   "hist": {
    "status": "OK",
-   "seconds": 5,
+   "seconds": 4,
    "requests": 7,
    "weighted": 63.0,
    "http429": 0,
@@ -28,32 +28,32 @@
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-10",
- "updated": "2026-12-10T06:11Z",
+ "forecast_issued": "2026-12-11",
+ "updated": "2026-12-11T14:03Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-12-04",
-   "rows": 182385
+   "to": "2026-12-05",
+   "rows": 182448
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-09",
-   "rows": 67662
+   "to": "2026-12-10",
+   "rows": 67725
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-11-26",
-   "to": "2026-12-25",
-   "rows": 1858
+   "from": "2026-11-27",
+   "to": "2026-12-26",
+   "rows": 1874
   }
  },
- "weighted_calls": 644.4,
+ "weighted_calls": 601.7,
  "trial": {
   "groups": [
    "eu_gas_x"
@@ -64,17 +64,17 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 212,
-    "requests": 4,
+    "seconds": 2,
+    "requests": 2,
     "weighted": 15.0,
-    "last_error": "archive-api.open-meteo.com: ReadTimeout"
+    "last_error": null
    },
    "prev": {
     "status": "OK",
-    "seconds": 3,
-    "requests": 3,
+    "seconds": 213,
+    "requests": 5,
     "weighted": 15.0,
-    "last_error": null
+    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
    }
   },
   "coverage": {
@@ -82,22 +82,22 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-12-04",
-    "rows": 43425
+    "to": "2026-12-05",
+    "rows": 43440
    },
    "prev": {
     "points": 15,
     "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-12-09",
-    "rows": 16110
+    "to": "2026-12-10",
+    "rows": 16125
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-11-26",
-    "to": "2026-12-25",
-    "rows": 446
+    "from": "2026-11-27",
+    "to": "2026-12-26",
+    "rows": 448
    }
   }
  },
@@ -111,14 +111,24 @@
   "last_error": null
  },
  "power": {
-  "countries": 30,
+  "countries": 21,
   "points": 173,
-  "missing": [],
+  "missing": [
+   "NL",
+   "NO",
+   "PL",
+   "PT",
+   "RO",
+   "SE",
+   "SI",
+   "SK",
+   "UK"
+  ],
   "last_error": null,
-  "status": "OK",
-  "issued": "2026-12-10T06:00Z",
-  "seconds": 162,
+  "status": "częściowo",
+  "issued": "2026-12-11T13:54Z",
+  "seconds": 338,
   "requests": 8,
-  "weighted": 321.3
+  "weighted": 278.6
  }
 }
