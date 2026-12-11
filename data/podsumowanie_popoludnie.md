@@ -1,23 +1,5 @@
-## Ceny day-ahead – przebieg popołudniowy
+## Ceny day-ahead – stan po pełnym przebiegu 2026-12-11 14:29 UTC
 
-Ceny na 2026-12-10: 15 z 15 stref
+Ceny na 2026-12-12: 15 z 15 stref
 
-| strefa | dzień | śr. €/MWh | min | maks |
-|---|---|---|---|---|
-| AT | 2026-12-10 | 340,6 | 192,2 | 582,9 |
-| BE | 2026-12-10 | 179,6 | 142,1 | 218,8 |
-| CH | 2026-12-10 | 245,2 | 206,5 | 274,5 |
-| CZ | 2026-12-10 | 251,9 | 138,5 | 361,3 |
-| DE-LU | 2026-12-10 | 181,1 | 140,5 | 226,5 |
-| DK1 | 2026-12-10 | 183,6 | 139,4 | 230,8 |
-| DK2 | 2026-12-10 | 194,5 | 140,6 | 242,8 |
-| FR | 2026-12-10 | 184,4 | 146,2 | 219,0 |
-| HU | 2026-12-10 | 514,3 | 192,5 | 894,1 |
-| IT-North | 2026-12-10 | 243,3 | 198,4 | 340,6 |
-| NL | 2026-12-10 | 178,2 | 140,5 | 220,0 |
-| NO2 | 2026-12-10 | 186,0 | 151,1 | 223,3 |
-| PL | 2026-12-10 | 238,3 | 132,8 | 512,0 |
-| SE4 | 2026-12-10 | 194,9 | 141,1 | 243,8 |
-| SI | 2026-12-10 | 370,0 | 206,8 | 525,3 |
-
-Dane produkcji do 2026-12-08; zapytania do Energy-Charts: 15; czas: 7 min
+(przebieg popołudniowy nie zapisał dziś aktualnego podsumowania – ceny pobrał przebieg pełny)
