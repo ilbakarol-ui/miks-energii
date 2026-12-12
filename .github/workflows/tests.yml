@@ -17,8 +17,8 @@ jobs:
       matrix:
         now: ["", "2026-10-26T00:55:00+00:00", "2026-12-31T12:40:00+00:00", "2027-03-28T00:55:00+00:00", "2027-03-29T12:40:00+00:00", "2027-07-01T00:55:00+00:00"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip

@@ -18,6 +18,9 @@ on:
   schedule:
     - cron: "17 0 * * *"
     - cron: "47 17 * * *"
+    # B-20261211-3 (12.12.2026): termin zapasowy dla zadania nocnego (temp, extra). Przy opóźnieniach GitHub 10–15 h
+    # przychodzi ok. 01:30–06:30 UTC następnego dnia; punktualny (po 12 UTC) jest pomijany na bramce.
+    - cron: "37 15 * * *"
     # 27.11.2026: zapasy 03:41 i 18:53 UTC (B-20261116-1) usunięte – dwa starty dziennie (nocny i wieczorny);
     # bramka „need” zostaje (spóźnione zdarzenie, gdy zadanie zapisało już dziś dane, kończy się po kilku sekundach)
   workflow_dispatch:
@@ -53,7 +56,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 130
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 50   # B-20261116-1: bramka zapasu sprawdza dzisiejsze commity (od B-20261119-1 na origin/main)
 
@@ -63,6 +66,9 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
           JOB: ${{ matrix.job }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          CHAIN: "1"
         run: |
           # B-20261117-1 / B-20261119-1: bramka na aktualnym main (spóźnione zdarzenie ma checkout z chwili utworzenia)
           if git fetch -q origin main 2>/dev/null; then REF=origin/main; else REF=HEAD; fi
@@ -74,6 +80,14 @@ jobs:
               # (2.12.2026 12:25, 5.12.2026 16:07 UTC) albo start po północy; zapisałby się jako dzisiejszy wieczór
               # i zablokował prawdziwy
               run=0; echo "Spóźniony wieczorny przebieg z poprzedniego dnia ($H UTC) – pominięty."
+              # B-20261212-3: jeśli dzisiejszej bazy nocnej jeszcze nie ma, spóźniony wieczór uruchamia zadanie nocne
+              if [ "${CHAIN:-}" = "1" ] && ! git log "$REF" -80 --format=%s | grep -qxF "Wspólna pogoda temp $t"; then
+                gh api -X POST "repos/$REPO/actions/workflows/shared_weather.yml/dispatches" -f ref=main \
+                  && echo "Brak dzisiejszej bazy (temp) – uruchomiono zadanie nocne (temp, extra)." \
+                  || echo "::warning::Nie udało się uruchomić zadania nocnego."
+              fi
+            elif [ "$SCHEDULE" = "37 15 * * *" ] && [ "$((10#$H))" -ge 12 ]; then
+              run=0; echo "Termin zapasowy 15:37 przyszedł punktualnie – pomijam (zadanie nocne zrobi cron 17 0)."
             elif [ "$JOB" = "evening" ]; then
               # B-20261205-1: liczy się tylko wieczór zapisany dziś po 17:00 UTC (wcześniejszy commit „evening <dziś>”
               # to spóźnione zdarzenie z poprzedniego dnia)
@@ -87,7 +101,7 @@ jobs:
           echo "run=$run" >> "$GITHUB_OUTPUT"
           if [ "$run" = "1" ] && [ "$REF" = "origin/main" ]; then git reset -q --hard origin/main; fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.need.outputs.run == '1'
         with:
           python-version: "3.12"

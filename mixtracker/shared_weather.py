@@ -86,7 +86,9 @@ TRIAL_SKIP_PREV_SECONDS = 600      # B-20261116-3: krok prev punktów podstawowy
 POWER_POINTS = store.ROOT / "config" / "weather_points.csv"
 POWER_PAST, POWER_DAYS, POWER_BATCH = 10, 16, 25
 POWER_HOURLY_DAYS = 9       # godzinowy wiatr: od wczoraj do dziś + 9 dni (prognoza godzinowa obejmuje 7 dni)
-POWER_MAX_MINUTES = 5       # krok nie zabiera czasu pozostałym; brakujące kraje Miks energii pobierze sam
+POWER_MAX_MINUTES = 8       # krok nie zabiera czasu pozostałym; brakujące kraje Miks energii pobierze sam
+#                             B-20261211-2: 5 → 8 min (11.12 w dzień 338 s i 21 z 30 krajów, w nocy zwykle 160–220 s)
+POWER_PRIORITY = ("PL", "DE")  # B-20261211-2: najpierw kraje brakujące poprzednio, potem te, potem reszta
 POWER_JOBS = ("temp", "evening")
 PER_MINUTE = 300        # limit minutowy Open-Meteo to 600 zapytań ważonych (adresy GitHub dzielą limit z innymi)
 DEADLINE = [float("inf")]   # po tym czasie (time.time()) nie zaczynamy nowych zapytań
@@ -587,6 +589,17 @@ def step_seasonal(pts, q: Quota, get=http_get, today: dt.date | None = None) -> 
     return len({x for n in new for x in n.pt.unique()})
 
 
+def _power_order(codes: list[str]) -> list[str]:
+    """B-20261211-2: kolejność krajów w kroku power – przy limicie czasu wypadają kraje z końca listy, więc na początek
+    idą kraje brakujące w poprzednim power_meta.json, potem POWER_PRIORITY, potem reszta alfabetycznie."""
+    try:
+        prev = json.loads((OUT / "power_meta.json").read_text(encoding="utf-8")).get("missing") or []
+    except Exception:
+        prev = []
+    first = [c for c in prev if c in codes] + [c for c in POWER_PRIORITY if c in codes and c not in prev]
+    return first + [c for c in codes if c not in first]
+
+
 def step_power(q: Quota, get=http_get, today: dt.date | None = None) -> dict:
     """Pogoda do prognoz Miksu energii: godzinowy wiatr na 100 m, promieniowanie i temperatura dla punktów
     z config/weather_points.csv, przeliczone tak samo jak w mixtracker/weather.py na cechy dzienne krajów.
@@ -598,7 +611,7 @@ def step_power(q: Quota, get=http_get, today: dt.date | None = None) -> dict:
     today = today or dt.date.today()
     wp = weather.load_points(POWER_POINTS)
     tz_of = {c["code"]: c["tz"] for c in store.load_countries()}
-    flat = [(code, p) for code in sorted(wp) if code in tz_of for p in wp[code]]
+    flat = [(code, p) for code in _power_order(sorted(c for c in wp if c in tz_of)) for p in wp[code]]
     if not flat:
         raise RuntimeError("brak punktów pogodowych")
     frames: list = [None] * len(flat)

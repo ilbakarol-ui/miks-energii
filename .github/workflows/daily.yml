@@ -47,7 +47,7 @@ jobs:
     outputs:
       run: ${{ steps.need.outputs.run }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           fetch-depth: 50   # B-20261116-1: bramka zapasu nocnego sprawdza dzisiejsze commity
 
@@ -97,7 +97,7 @@ jobs:
           # przebieg liczy na aktualnym stanie gałęzi, nie na checkoucie sprzed opóźnienia (B-20261119-1)
           if [ "$run" = "1" ] && [ "$REF" = "origin/main" ]; then git reset -q --hard origin/main; fi
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         if: steps.need.outputs.run == '1'
         with:
           python-version: "3.12"
@@ -109,7 +109,11 @@ jobs:
 
       - name: Testy
         if: steps.need.outputs.run == '1'
-        run: python -m pytest -q
+        # B-20261209-1: testy liczą „dziś” z date.today(), kod z daty Europe/Warsaw – ta sama strefa w obu;
+        # w przebiegu danych testy nie blokują zapisu (kod sprawdza workflow „Testy po zmianie kodu” przy push)
+        env:
+          TZ: Europe/Warsaw
+        run: python -m pytest -q || echo "::warning::Testy nie przeszły – dane zapisane mimo to (kod sprawdza workflow „Testy po zmianie kodu”)"
 
       - name: Pobranie danych, trendy, dashboard
         if: steps.need.outputs.run == '1'

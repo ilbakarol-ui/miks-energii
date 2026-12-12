@@ -89,7 +89,7 @@ def test_daily_afternoon_backup_gate(tmp_path):
 def test_shared_weather_backup_gates(tmp_path):
     wf, on = _wf("shared_weather.yml")
     crons = {c["cron"] for c in on["schedule"]}
-    assert {"17 0 * * *", "47 17 * * *"} == crons                        # 27.11.2026: bez zapasów 03:41 i 18:53
+    assert {"17 0 * * *", "47 17 * * *", "37 15 * * *"} == crons         # B-20261211-3: zapas nocny 15:37
     job = wf["jobs"]["weather"]
     assert "'53 18 * * *'" in job["strategy"]["matrix"]["job"]            # zapas wieczorny = zadanie evening
     later = [s for s in job["steps"][2:] if s.get("id") != "chain"]   # łańcuch (28.11.2026) sprawdza dane sam
@@ -237,3 +237,20 @@ def test_b20261205_evening_gate(tmp_path):
     assert _chain(chain, part, JOB="evening", GATE_HOUR="16") == "afternoon"
     assert _chain(chain, part, JOB="evening", GATE_HOUR="10") == ""
     assert _chain(chain, part, JOB="evening", GATE_HOUR="18") == "afternoon"
+
+
+def test_shared_weather_backup_1537_and_late_evening(tmp_path):
+    """B-20261211-3: zapas 15:37 działa tylko spóźniony (przed 12 UTC) jako zadanie nocne; B-20261212-3: spóźniony
+    wieczór bez dzisiejszej bazy uruchamia zadanie nocne (w teście bez CHAIN – bez wywołania API)."""
+    wf, _ = _wf("shared_weather.yml")
+    job = wf["jobs"]["weather"]
+    assert "'37 15 * * *'" not in job["strategy"]["matrix"]["job"]      # zapas 15:37 = temp i extra
+    script = _step(wf, "weather", "need")["run"]
+    assert 'CHAIN:-' in script and "shared_weather.yml/dispatches" in script
+    t = _today().isoformat()
+    empty = _repo(tmp_path / "a", ["start"])
+    assert _gate(script, empty, SCHEDULE="37 15 * * *", JOB="temp", GATE_HOUR="15") == "0"   # punktualnie – pomiń
+    assert _gate(script, empty, SCHEDULE="37 15 * * *", JOB="temp", GATE_HOUR="04") == "1"   # spóźniony – nocne
+    done = _repo(tmp_path / "b", [f"Wspólna pogoda temp {t}"])
+    assert _gate(script, done, SCHEDULE="37 15 * * *", JOB="temp", GATE_HOUR="04") == "0"
+    assert _gate(script, empty, SCHEDULE="47 17 * * *", JOB="evening", GATE_HOUR="08") == "0"

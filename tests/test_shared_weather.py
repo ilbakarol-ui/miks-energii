@@ -396,3 +396,14 @@ def test_trial_prev_runs_after_single_timeout_in_typical_core_step(tmp_path, mon
 
 def test_trial_deadline_keeps_margin_for_request_in_flight(monkeypatch):
     assert sw.TRIAL_REQUEST_MARGIN >= 90 and sw.TRIAL_MAX_MINUTES * 60 - sw.TRIAL_REQUEST_MARGIN > 0
+
+
+def test_power_order_missing_first_then_priority(tmp_path, monkeypatch):
+    """B-20261211-2: kraje brakujące poprzednio na początku, potem PL i DE, potem reszta."""
+    import json as _json
+    from mixtracker import shared_weather as sw
+    monkeypatch.setattr(sw, "OUT", tmp_path)
+    codes = ["AT", "BE", "DE", "NL", "PL", "UK"]
+    assert sw._power_order(codes) == ["PL", "DE", "AT", "BE", "NL", "UK"]
+    (tmp_path / "power_meta.json").write_text(_json.dumps({"missing": ["NL", "UK", "XX"]}))
+    assert sw._power_order(codes) == ["NL", "UK", "PL", "DE", "AT", "BE"]
