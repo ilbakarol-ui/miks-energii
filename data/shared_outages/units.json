@@ -67,6 +67,28 @@
 },
 {
 "zone": "FR",
+"unit": "ST LAURENT 1",
+"psr": "nuclear",
+"nominal_mw": 915,
+"unavail_mw": 915,
+"start": "2026-12-12T00:25:00+00:00",
+"end": "2026-12-13T09:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "TRICASTIN 4",
+"psr": "nuclear",
+"nominal_mw": 915,
+"unavail_mw": 915,
+"start": "2026-12-12T02:30:00+00:00",
+"end": "2026-12-14T01:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "BLAYAIS 1",
 "psr": "nuclear",
 "nominal_mw": 910,
@@ -94,7 +116,7 @@
 "nominal_mw": 910,
 "unavail_mw": 910,
 "start": "2026-10-23T22:30:00+00:00",
-"end": "2026-12-12T22:00:00+00:00",
+"end": "2026-12-13T07:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -138,20 +160,9 @@
 "nominal_mw": 905,
 "unavail_mw": 560,
 "start": "2026-12-09T23:00:00+00:00",
-"end": "2026-12-14T23:00:00+00:00",
+"end": "2026-12-14T18:00:00+00:00",
 "now": true,
 "kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "MARTIGUES PONTEAU 5",
-"psr": "gas",
-"nominal_mw": 465,
-"unavail_mw": 465,
-"start": "2026-12-11T14:03:00+00:00",
-"end": "2026-12-11T15:00:00+00:00",
-"now": true,
-"kind": "awaryjne"
 },
 {
 "zone": "FR",
@@ -177,45 +188,12 @@
 },
 {
 "zone": "FR",
-"unit": "COMBIGOLFE CCG",
-"psr": "gas",
-"nominal_mw": 425,
-"unavail_mw": 425,
-"start": "2026-12-06T19:00:00+00:00",
-"end": "2026-12-15T05:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
 "unit": "CRUAS 2",
 "psr": "nuclear",
 "nominal_mw": 915,
 "unavail_mw": 915,
 "start": "2026-12-25T17:00:00+00:00",
 "end": "2026-12-31T13:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "ST LAURENT 1",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 915,
-"start": "2026-12-12T01:00:00+00:00",
-"end": "2026-12-13T09:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "TRICASTIN 4",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 915,
-"start": "2026-12-12T02:30:00+00:00",
-"end": "2026-12-14T01:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -232,12 +210,34 @@
 },
 {
 "zone": "FR",
+"unit": "CATTENOM 4",
+"psr": "nuclear",
+"nominal_mw": 1300,
+"unavail_mw": 679,
+"start": "2026-12-12T06:50:00+00:00",
+"end": "2026-12-13T19:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "TRICASTIN 3",
 "psr": "nuclear",
 "nominal_mw": 915,
 "unavail_mw": 565,
 "start": "2026-12-14T22:30:00+00:00",
 "end": "2026-12-14T23:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "MARTIGUES PONTEAU 5",
+"psr": "gas",
+"nominal_mw": 465,
+"unavail_mw": 465,
+"start": "2026-12-30T23:00:00+00:00",
+"end": "2027-01-02T23:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -284,6 +284,17 @@
 "end": "2099-12-31T23:00:00+00:00",
 "now": true,
 "kind": "planowe"
+},
+{
+"zone": "BE",
+"unit": "Marcinelle Energie (Carsid)",
+"psr": "gas",
+"nominal_mw": 413,
+"unavail_mw": 43,
+"start": "2026-12-11T23:30:00+00:00",
+"end": "2026-12-12T06:00:00+00:00",
+"now": true,
+"kind": "awaryjne"
 },
 {
 "zone": "ES",
@@ -353,24 +364,13 @@
 },
 {
 "zone": "NL",
-"unit": "Hemweg 9",
-"psr": "gas",
-"nominal_mw": 440,
-"unavail_mw": 440,
-"start": "2026-08-28T08:00:00+00:00",
-"end": "2026-12-18T23:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "NL",
 "unit": "Eemshaven 10",
 "psr": "gas",
 "nominal_mw": 470,
 "unavail_mw": 470,
 "start": "2026-12-12T03:00:00+00:00",
 "end": "2026-12-12T17:00:00+00:00",
-"now": false,
+"now": true,
 "kind": "planowe"
 },
 {
@@ -381,7 +381,7 @@
 "unavail_mw": 470,
 "start": "2026-12-12T03:00:00+00:00",
 "end": "2026-12-12T17:00:00+00:00",
-"now": false,
+"now": true,
 "kind": "planowe"
 },
 {
@@ -392,7 +392,18 @@
 "unavail_mw": 470,
 "start": "2026-12-12T03:00:00+00:00",
 "end": "2026-12-12T17:00:00+00:00",
-"now": false,
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "NL",
+"unit": "Hemweg 9",
+"psr": "gas",
+"nominal_mw": 440,
+"unavail_mw": 440,
+"start": "2026-08-28T08:00:00+00:00",
+"end": "2026-12-18T23:00:00+00:00",
+"now": true,
 "kind": "planowe"
 },
 {
@@ -414,17 +425,6 @@
 "unavail_mw": 426,
 "start": "2026-12-19T05:00:00+00:00",
 "end": "2026-12-23T05:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "NL",
-"unit": "Elsta 1",
-"psr": "gas",
-"nominal_mw": 455,
-"unavail_mw": 123,
-"start": "2026-12-14T13:00:00+00:00",
-"end": "2026-12-24T15:00:00+00:00",
 "now": false,
 "kind": "planowe"
 }
