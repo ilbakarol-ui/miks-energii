@@ -1,14 +1,8 @@
 {
- "issued": "2026-12-12T22:19Z",
- "countries": 25,
+ "issued": "2026-12-13T07:12Z",
+ "countries": 30,
  "points": 173,
- "missing": [
-  "RO",
-  "SE",
-  "SI",
-  "SK",
-  "UK"
- ],
+ "missing": [],
  "past_days": 10,
  "forecast_days": 16,
  "hourly_days": 9,
