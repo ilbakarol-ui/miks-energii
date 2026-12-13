@@ -61,31 +61,9 @@
 "nominal_mw": 915,
 "unavail_mw": 915,
 "start": "2026-12-10T13:10:00+00:00",
-"end": "2026-12-13T22:00:00+00:00",
+"end": "2026-12-14T08:00:00+00:00",
 "now": true,
 "kind": "awaryjne"
-},
-{
-"zone": "FR",
-"unit": "ST LAURENT 1",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 915,
-"start": "2026-12-12T00:25:00+00:00",
-"end": "2026-12-13T09:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "TRICASTIN 4",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 915,
-"start": "2026-12-12T02:30:00+00:00",
-"end": "2026-12-14T01:00:00+00:00",
-"now": true,
-"kind": "planowe"
 },
 {
 "zone": "FR",
@@ -116,7 +94,7 @@
 "nominal_mw": 910,
 "unavail_mw": 910,
 "start": "2026-10-23T22:30:00+00:00",
-"end": "2026-12-13T07:00:00+00:00",
+"end": "2026-12-13T12:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -158,9 +136,9 @@
 "unit": "CHINON 4",
 "psr": "nuclear",
 "nominal_mw": 905,
-"unavail_mw": 560,
+"unavail_mw": 490,
 "start": "2026-12-09T23:00:00+00:00",
-"end": "2026-12-14T18:00:00+00:00",
+"end": "2026-12-15T01:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -172,17 +150,6 @@
 "unavail_mw": 435,
 "start": "2026-09-11T22:00:00+00:00",
 "end": "2027-01-31T23:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "CYCOFOS PL1",
-"psr": "gas",
-"nominal_mw": 428,
-"unavail_mw": 428,
-"start": "2026-12-06T19:00:00+00:00",
-"end": "2026-12-15T05:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -205,17 +172,6 @@
 "unavail_mw": 710,
 "start": "2026-12-28T23:00:00+00:00",
 "end": "2026-12-29T17:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "CATTENOM 4",
-"psr": "nuclear",
-"nominal_mw": 1300,
-"unavail_mw": 679,
-"start": "2026-12-12T06:50:00+00:00",
-"end": "2026-12-13T19:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -286,17 +242,6 @@
 "kind": "planowe"
 },
 {
-"zone": "BE",
-"unit": "Marcinelle Energie (Carsid)",
-"psr": "gas",
-"nominal_mw": 413,
-"unavail_mw": 43,
-"start": "2026-12-11T23:30:00+00:00",
-"end": "2026-12-12T06:00:00+00:00",
-"now": true,
-"kind": "awaryjne"
-},
-{
 "zone": "ES",
 "unit": "ASCO 2",
 "psr": "nuclear",
@@ -364,34 +309,12 @@
 },
 {
 "zone": "NL",
-"unit": "Eemshaven 10",
+"unit": "FLEVO 4",
 "psr": "gas",
-"nominal_mw": 470,
-"unavail_mw": 470,
-"start": "2026-12-12T03:00:00+00:00",
-"end": "2026-12-12T17:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "NL",
-"unit": "Eemshaven 20",
-"psr": "gas",
-"nominal_mw": 470,
-"unavail_mw": 470,
-"start": "2026-12-12T03:00:00+00:00",
-"end": "2026-12-12T17:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "NL",
-"unit": "Eemshaven 30",
-"psr": "gas",
-"nominal_mw": 470,
-"unavail_mw": 470,
-"start": "2026-12-12T03:00:00+00:00",
-"end": "2026-12-12T17:00:00+00:00",
+"nominal_mw": 443,
+"unavail_mw": 443,
+"start": "2026-12-13T00:00:00+00:00",
+"end": "2026-12-16T23:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -404,17 +327,6 @@
 "start": "2026-08-28T08:00:00+00:00",
 "end": "2026-12-18T23:00:00+00:00",
 "now": true,
-"kind": "planowe"
-},
-{
-"zone": "NL",
-"unit": "FLEVO 4",
-"psr": "gas",
-"nominal_mw": 443,
-"unavail_mw": 443,
-"start": "2026-12-13T00:00:00+00:00",
-"end": "2026-12-16T23:00:00+00:00",
-"now": false,
 "kind": "planowe"
 },
 {
