@@ -4,34 +4,34 @@
    "note": null,
    "current_ok": true,
    "history_ok": true,
-   "last_ok": "2026-12-13T07:40:00+00:00"
+   "last_ok": "2026-12-14T06:12:00+00:00"
   },
   "BE": {
    "note": null,
    "current_ok": true,
    "history_ok": true,
-   "last_ok": "2026-12-13T07:40:00+00:00"
+   "last_ok": "2026-12-14T06:12:00+00:00"
   },
   "ES": {
    "note": null,
    "current_ok": true,
    "history_ok": true,
-   "last_ok": "2026-12-13T07:40:00+00:00"
+   "last_ok": "2026-12-14T06:12:00+00:00"
   },
   "NL": {
    "note": null,
    "current_ok": true,
    "history_ok": true,
-   "last_ok": "2026-12-13T07:40:00+00:00"
+   "last_ok": "2026-12-14T06:12:00+00:00"
   }
  },
- "updated_at": "2026-12-13T07:40:00+00:00",
- "requests": 8,
+ "updated_at": "2026-12-14T06:12:00+00:00",
+ "requests": 12,
  "window": [
-  "2025-11-08",
-  "2027-11-07"
+  "2025-11-09",
+  "2027-11-08"
  ],
- "events": 15606,
+ "events": 15599,
  "zones_conf": {
   "FR": "10YFR-RTE------C",
   "BE": "10YBE----------2",

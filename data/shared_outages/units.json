@@ -61,7 +61,7 @@
 "nominal_mw": 915,
 "unavail_mw": 915,
 "start": "2026-12-10T13:10:00+00:00",
-"end": "2026-12-14T08:00:00+00:00",
+"end": "2026-12-14T22:00:00+00:00",
 "now": true,
 "kind": "awaryjne"
 },
@@ -84,17 +84,6 @@
 "unavail_mw": 910,
 "start": "2026-11-20T23:00:00+00:00",
 "end": "2027-03-02T23:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "GRAVELINES 1",
-"psr": "nuclear",
-"nominal_mw": 910,
-"unavail_mw": 910,
-"start": "2026-10-23T22:30:00+00:00",
-"end": "2026-12-13T12:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -133,12 +122,23 @@
 },
 {
 "zone": "FR",
+"unit": "GRAVELINES 1",
+"psr": "nuclear",
+"nominal_mw": 910,
+"unavail_mw": 550,
+"start": "2026-12-13T19:00:00+00:00",
+"end": "2026-12-16T12:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "CHINON 4",
 "psr": "nuclear",
 "nominal_mw": 905,
 "unavail_mw": 490,
 "start": "2026-12-09T23:00:00+00:00",
-"end": "2026-12-15T01:00:00+00:00",
+"end": "2026-12-14T09:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -205,17 +205,6 @@
 "unavail_mw": 465,
 "start": "2026-12-24T23:00:00+00:00",
 "end": "2026-12-27T23:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "ST LAURENT 2",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 115,
-"start": "2026-12-13T15:00:00+00:00",
-"end": "2026-12-13T17:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
