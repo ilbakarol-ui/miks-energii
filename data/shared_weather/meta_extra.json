@@ -5,7 +5,7 @@
  "steps": {
   "ensemble": {
    "status": "OK",
-   "seconds": 131,
+   "seconds": 130,
    "requests": 16,
    "weighted": 93.5,
    "http429": 1,
@@ -13,16 +13,16 @@
   },
   "seasonal": {
    "status": "OK",
-   "seconds": 0,
-   "requests": 0,
-   "weighted": 0.0,
+   "seconds": 7,
+   "requests": 4,
+   "weighted": 183.0,
    "http429": 0,
    "last_error": null
   }
  },
- "ensemble_issued": "2026-12-13",
+ "ensemble_issued": "2026-12-14",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-13T07:06Z",
- "weighted_calls": 93.5,
- "seasonal_refreshed_points": 0
+ "updated": "2026-12-14T05:47Z",
+ "weighted_calls": 276.5,
+ "seasonal_refreshed_points": 14
 }
