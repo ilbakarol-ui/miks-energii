@@ -188,6 +188,36 @@ def refresh_afternoon_prices_note(data_dir=None, today: dt.date | None = None) -
     return True
 
 
+STALE_PREFIX = "> Nieaktualne:"
+
+
+def mark_stale_afternoon_note(data_dir=None, today: dt.date | None = None) -> bool:
+    """B-20261213-3: gdy przebiegu popołudniowego nie było od ponad doby, podsumowanie popołudniowe wygląda na
+    bieżące (np. 13.12 nadal „Ceny na 2026-12-12”). Przebieg nocny dopisuje wtedy na górze ostrzeżenie.
+    Zwraca True, gdy plik zmieniono."""
+    import re
+    data_dir = data_dir or store.DATA
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    pp = data_dir / "podsumowanie_popoludnie.md"
+    if not pp.exists():
+        return False
+    text = pp.read_text(encoding="utf-8")
+    body = "\n".join(l for l in text.splitlines() if not l.startswith(STALE_PREFIX)).lstrip("\n")
+    m = re.search(r"(\d{4}-\d{2}-\d{2})", body.splitlines()[0] if body else "")
+    if not m:
+        return False
+    stamp = dt.date.fromisoformat(m.group(1))
+    if stamp >= today - dt.timedelta(days=1):
+        new = body if body.endswith("\n") else body + "\n"
+    else:
+        new = (f"{STALE_PREFIX} ostatni przebieg popołudniowy {stamp:%d.%m.%Y}; cen na jutro jeszcze brak.\n\n"
+               + (body if body.endswith("\n") else body + "\n"))
+    if new == text:
+        return False
+    pp.write_text(new, encoding="utf-8")
+    return True
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=float, default=None, help="limit czasu pobierania (min)")
@@ -294,6 +324,7 @@ def main(argv=None):
     (store.DATA / name).write_text(md, encoding="utf-8")
     if not args.afternoon:
         refresh_afternoon_prices_note()   # B-20261124-4
+        mark_stale_afternoon_note()       # B-20261213-3
     if os.environ.get("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
             f.write(md)
