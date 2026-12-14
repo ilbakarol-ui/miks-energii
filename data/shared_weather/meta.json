@@ -5,23 +5,23 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 3,
-   "requests": 9,
+   "seconds": 211,
+   "requests": 11,
    "weighted": 167.1,
    "http429": 0,
-   "last_error": null
+   "last_error": "api.open-meteo.com: ReadTimeout"
   },
   "hist": {
    "status": "OK",
-   "seconds": 4,
-   "requests": 7,
-   "weighted": 63.0,
+   "seconds": 0,
+   "requests": 0,
+   "weighted": 0.0,
    "http429": 0,
    "last_error": null
   },
   "prev": {
    "status": "OK",
-   "seconds": 57,
+   "seconds": 7,
    "requests": 13,
    "weighted": 63.0,
    "http429": 0,
@@ -29,7 +29,7 @@
   }
  },
  "forecast_issued": "2026-12-14",
- "updated": "2026-12-14T05:47Z",
+ "updated": "2026-12-14T20:30Z",
  "coverage": {
   "hist": {
    "points": 63,
@@ -49,11 +49,11 @@
    "points": 63,
    "points_to_end": 47,
    "from": "2026-11-30",
-   "to": "2026-12-28",
-   "rows": 1811
+   "to": "2026-12-29",
+   "rows": 1874
   }
  },
- "weighted_calls": 644.4,
+ "weighted_calls": 566.4,
  "trial": {
   "groups": [
    "eu_gas_x"
@@ -64,17 +64,17 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 1,
-    "requests": 2,
-    "weighted": 15.0,
+    "seconds": 0,
+    "requests": 0,
+    "weighted": 0.0,
     "last_error": null
    },
    "prev": {
     "status": "OK",
-    "seconds": 2,
-    "requests": 3,
+    "seconds": 212,
+    "requests": 5,
     "weighted": 15.0,
-    "last_error": null
+    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
    }
   },
   "coverage": {
@@ -96,8 +96,8 @@
     "points": 15,
     "points_to_end": 13,
     "from": "2026-11-30",
-    "to": "2026-12-28",
-    "rows": 433
+    "to": "2026-12-29",
+    "rows": 448
    }
   }
  },
@@ -116,9 +116,9 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-14T05:46Z",
-  "seconds": 62,
-  "requests": 7,
+  "issued": "2026-12-14T20:23Z",
+  "seconds": 454,
+  "requests": 11,
   "weighted": 321.3
  }
 }
