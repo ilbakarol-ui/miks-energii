@@ -17,7 +17,7 @@
 "nominal_mw": 1330,
 "unavail_mw": 1330,
 "start": "2026-09-17T15:00:00+00:00",
-"end": "2026-12-19T16:00:00+00:00",
+"end": "2026-12-24T22:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -60,8 +60,8 @@
 "psr": "nuclear",
 "nominal_mw": 915,
 "unavail_mw": 915,
-"start": "2026-12-10T13:10:00+00:00",
-"end": "2026-12-14T22:00:00+00:00",
+"start": "2026-12-13T22:12:00+00:00",
+"end": "2026-12-16T01:00:00+00:00",
 "now": true,
 "kind": "awaryjne"
 },
@@ -122,25 +122,25 @@
 },
 {
 "zone": "FR",
-"unit": "GRAVELINES 1",
+"unit": "CHINON 3",
 "psr": "nuclear",
-"nominal_mw": 910,
-"unavail_mw": 550,
-"start": "2026-12-13T19:00:00+00:00",
-"end": "2026-12-16T12:00:00+00:00",
+"nominal_mw": 905,
+"unavail_mw": 665,
+"start": "2026-12-14T18:42:00+00:00",
+"end": "2026-12-17T23:00:00+00:00",
 "now": true,
-"kind": "planowe"
+"kind": "awaryjne"
 },
 {
 "zone": "FR",
-"unit": "CHINON 4",
+"unit": "GRAVELINES 1",
 "psr": "nuclear",
-"nominal_mw": 905,
-"unavail_mw": 490,
-"start": "2026-12-09T23:00:00+00:00",
-"end": "2026-12-14T09:00:00+00:00",
+"nominal_mw": 910,
+"unavail_mw": 540,
+"start": "2026-12-13T19:00:00+00:00",
+"end": "2026-12-17T07:00:00+00:00",
 "now": true,
-"kind": "planowe"
+"kind": "awaryjne"
 },
 {
 "zone": "FR",
@@ -177,12 +177,12 @@
 },
 {
 "zone": "FR",
-"unit": "TRICASTIN 3",
+"unit": "PENLY 1",
 "psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 565,
-"start": "2026-12-14T22:30:00+00:00",
-"end": "2026-12-14T23:00:00+00:00",
+"nominal_mw": 1330,
+"unavail_mw": 670,
+"start": "2026-12-16T03:30:00+00:00",
+"end": "2026-12-16T04:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -205,6 +205,17 @@
 "unavail_mw": 465,
 "start": "2026-12-24T23:00:00+00:00",
 "end": "2026-12-27T23:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "DAMPIERRE 4",
+"psr": "nuclear",
+"nominal_mw": 890,
+"unavail_mw": 442,
+"start": "2026-12-16T00:45:00+00:00",
+"end": "2026-12-16T01:30:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -276,17 +287,6 @@
 },
 {
 "zone": "ES",
-"unit": "CARTAGENA3",
-"psr": "gas",
-"nominal_mw": 413,
-"unavail_mw": 413,
-"start": "2026-12-07T23:00:00+00:00",
-"end": "2026-12-14T23:00:00+00:00",
-"now": true,
-"kind": "awaryjne"
-},
-{
-"zone": "ES",
 "unit": "ESCCC2",
 "psr": "gas",
 "nominal_mw": 401,
@@ -316,6 +316,39 @@
 "start": "2026-08-28T08:00:00+00:00",
 "end": "2026-12-18T23:00:00+00:00",
 "now": true,
+"kind": "planowe"
+},
+{
+"zone": "NL",
+"unit": "Unit 10",
+"psr": "gas",
+"nominal_mw": 435,
+"unavail_mw": 435,
+"start": "2026-12-15T04:45:00+00:00",
+"end": "2026-12-15T11:00:00+00:00",
+"now": true,
+"kind": "awaryjne"
+},
+{
+"zone": "NL",
+"unit": "ENECOGEN-U10",
+"psr": "gas",
+"nominal_mw": 464,
+"unavail_mw": 464,
+"start": "2026-12-19T04:00:00+00:00",
+"end": "2026-12-19T18:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "NL",
+"unit": "ENECOGEN-U20",
+"psr": "gas",
+"nominal_mw": 464,
+"unavail_mw": 464,
+"start": "2026-12-19T04:00:00+00:00",
+"end": "2026-12-19T18:00:00+00:00",
+"now": false,
 "kind": "planowe"
 },
 {
