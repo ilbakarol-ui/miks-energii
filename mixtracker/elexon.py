@@ -231,7 +231,7 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
     return daily[store.COLUMNS], names
 
 
-def gap_note(df: pd.DataFrame, min_cov: float, lookback_days: int = 14) -> str | None:
+def gap_note(df: pd.DataFrame, min_cov: float, lookback_days: int = 45) -> str | None:   # B-20261216-3: 14 -> 45 dni
     """B-20261205-2: doby bez danych (cov 0), za którymi są już nowsze doby z danymi – źródło wróciło, ale nie
     uzupełniło przerwy (GB 28.11–3.12.2026: FUELHH pusty, 4.12 znów cov 0,604).
     B-20261206-2: przerwę szukamy w oknie `lookback_days` dni, także gdy po niej przyszły już pełne doby

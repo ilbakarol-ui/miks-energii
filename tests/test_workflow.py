@@ -69,7 +69,7 @@ def test_daily_night_backup_gate(tmp_path):
     late = _repo(tmp_path / "b", [f"Dane z {(_today() - dt.timedelta(days=1)).isoformat()}", f"Dane z {t} (popołudnie)"])
     assert _gate(script, late, SCHEDULE="23 3 * * *") == "1"
     # B-20261119-1: także główny start nocny pomija się, gdy dzisiejsze dane już są (spóźnione zdarzenie)
-    assert _gate(script, done, SCHEDULE="53 0 * * *") == "0"
+    assert _gate(script, done, SCHEDULE="53 0 * * *", GATE_HM="0600") == "0"   # B-20261216-2: rano
     assert _gate(script, late, SCHEDULE="53 0 * * *") == "1"
     assert _gate(script, done, SCHEDULE="") == "1"                # start ręczny zawsze liczy
 

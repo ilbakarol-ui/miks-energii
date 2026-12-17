@@ -82,9 +82,23 @@ jobs:
                 echo "run=0" >> "$GITHUB_OUTPUT"; exit 0
               fi ;;
           esac
+          afternoon=0
           if [ "$SCHEDULE" = "53 0 * * *" ] || [ "$SCHEDULE" = "23 3 * * *" ]; then
             # przebieg nocny i jego zapas: tylko gdy dziś nie ma jeszcze „Dane z <dziś>”
-            if has "Dane z $t"; then run=0; echo "Przebieg nocny już był („Dane z $t”) – $SCHEDULE pominięty."; fi
+            if has "Dane z $t"; then
+              run=0
+              # B-20261216-2: GitHub opóźnia cron nocny o 11–19 h, więc przychodzi po południu. Gdy ceny na jutro
+              # mogą już być (od 12:30 UTC), a popołudnia jeszcze nie było albo brakuje cen – liczy popołudnie
+              hm=$((10#${GATE_HM:-$(date -u +%H%M)}))
+              if [ "$SCHEDULE" = "53 0 * * *" ] && [ "$hm" -ge 1230 ]; then
+                b=$(prices_missing)
+                if ! has "Dane z $t (popołudnie)" || [ -n "$b" ]; then
+                  run=1; afternoon=1
+                  echo "Spóźniony start nocny ($SCHEDULE) o $(date -u +%H:%M) UTC – noc już była, liczy przebieg popołudniowy (B-20261216-2)."
+                fi
+              fi
+              if [ "$run" = "0" ]; then echo "Przebieg nocny już był („Dane z $t”) – $SCHEDULE pominięty."; fi
+            fi
           elif [ "$SCHEDULE" = "37 12 * * *" ]; then
             # popołudnie: pomijany, gdy popołudniowy commit już jest i wszystkie strefy mają cenę na jutro
             b=$(prices_missing)
@@ -94,6 +108,7 @@ jobs:
             if [ -z "$b" ]; then run=0; echo "Wszystkie strefy mają cenę na $tm – przebieg uzupełniający pominięty."; else echo "Bez ceny na $tm:$b"; fi
           fi
           echo "run=$run" >> "$GITHUB_OUTPUT"
+          echo "afternoon=$afternoon" >> "$GITHUB_OUTPUT"
           # przebieg liczy na aktualnym stanie gałęzi, nie na checkoucie sprzed opóźnienia (B-20261119-1)
           if [ "$run" = "1" ] && [ "$REF" = "origin/main" ]; then git reset -q --hard origin/main; fi
 
@@ -120,7 +135,7 @@ jobs:
         env:
           BUDGET: ${{ github.event.inputs.budget || '80' }}
           ONLY: ${{ github.event.inputs.only || '' }}
-          AFTERNOON: ${{ github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' || github.event.inputs.afternoon == 'true' }}
+          AFTERNOON: ${{ steps.need.outputs.afternoon == '1' || github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' || github.event.inputs.afternoon == 'true' }}
           ONLY_MISSING: ${{ github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' }}
           FIRST_AFTERNOON: ${{ github.event.schedule == '37 12 * * *' }}   # B-20261103-2: bez ponowień – braki uzupełnia przebieg 14:07
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}   # U-20261027: zużycie UK/NI i dane NL z ENTSO-E (bez sekretu – pominięte)
@@ -136,7 +151,7 @@ jobs:
       - name: Zapis danych w repozytorium
         if: always() && steps.need.outputs.run == '1'
         env:
-          SUFFIX: ${{ (github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' || github.event.inputs.afternoon == 'true') && ' (popołudnie)' || '' }}
+          SUFFIX: ${{ (steps.need.outputs.afternoon == '1' || github.event.schedule == '37 12 * * *' || github.event.schedule == '7 14 * * *' || github.event.schedule == '13 15 * * *' || github.event.schedule == '41 16 * * *' || github.event.inputs.afternoon == 'true') && ' (popołudnie)' || '' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

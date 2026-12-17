@@ -16,8 +16,9 @@ def test_gap_note_after_full_day():
 
 
 def test_gap_note_outside_window_is_quiet():
-    d = _df([1, 0, 0] + [1] * 20)
+    d = _df([1, 0, 0] + [1] * 50)          # B-20261216-3: okno 45 dni (wcześniej 14)
     assert elexon.gap_note(d, 0.8) is None
+    assert elexon.gap_note(_df([1, 0, 0] + [1] * 20), 0.8)   # przerwa sprzed 3 tygodni – nadal zgłaszana
 
 
 def test_summary_line_with_gap_range():
