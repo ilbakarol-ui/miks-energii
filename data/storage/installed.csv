@@ -3,8 +3,8 @@ EU,2019,42.32,,,
 EU,2020,42.67,,,
 EU,2021,42.54,,,
 EU,2022,41.0,8.232,12.431,"Eurostat, Niemcy wg MaStR"
-EU,2023,41.13,13.709,21.781,"Eurostat, Niemcy wg MaStR"
-EU,2024,40.98,21.857,37.089,"Eurostat, Niemcy wg MaStR"
+EU,2023,41.13,13.717,21.791,"Eurostat, Niemcy wg MaStR"
+EU,2024,40.98,21.864,37.11,"Eurostat, Niemcy wg MaStR"
 EU,2025,40.58,,,
 AT,2019,3.12,,,Eurostat
 AT,2020,3.46,0.008,0.014,Eurostat
@@ -85,7 +85,7 @@ ES,2021,5.7,,,Eurostat
 ES,2022,3.42,0.007,0.007,Eurostat
 ES,2023,3.42,0.019,0.038,Eurostat
 ES,2024,3.42,0.025,0.056,Eurostat
-ES,2025,3.42,,,
+ES,2025,3.42,0.037,0.093,Eurostat
 NL,2019,0.0,,,Eurostat
 NL,2020,0.0,,,Eurostat
 NL,2021,0.0,,,Eurostat
@@ -99,7 +99,7 @@ IE,2021,0.29,0.266,0.164,Eurostat
 IE,2022,0.29,0.414,0.328,Eurostat
 IE,2023,0.29,0.549,0.508,Eurostat
 IE,2024,0.29,0.754,0.943,Eurostat
-IE,2025,0.29,,,
+IE,2025,0.29,0.837,1.203,Eurostat
 IE,2026,0.29,,,
 LT,2019,0.9,,,Eurostat
 LT,2020,0.9,,,Eurostat
@@ -114,7 +114,7 @@ LU,2021,0.0,,,Eurostat
 LU,2022,0.0,0.0,0.0,Eurostat
 LU,2023,0.0,0.0,0.0,Eurostat
 LU,2024,0.0,0.0,0.0,Eurostat
-LU,2025,0.0,,,
+LU,2025,0.0,0.0,0.101,Eurostat
 LV,2019,,,,Eurostat
 LV,2020,,,,Eurostat
 LV,2021,,,,Eurostat
@@ -122,6 +122,9 @@ LV,2022,,0.0,0.0,Eurostat
 LV,2023,,0.0,0.0,Eurostat
 LV,2024,,0.0,0.0,Eurostat
 MT,2021,,,,Eurostat
+MT,2023,,,0.008,Eurostat
+MT,2024,,,0.018,Eurostat
+MT,2025,,,0.042,Eurostat
 DE,2019,10.001,1.012,1.444,MaStR (Energy-Charts)
 DE,2020,10.001,1.562,2.334,MaStR (Energy-Charts)
 DE,2021,10.001,2.419,3.721,MaStR (Energy-Charts)
@@ -141,9 +144,9 @@ PT,2019,2.82,,,
 PT,2020,2.82,,,
 PT,2021,2.83,,,Eurostat
 PT,2022,3.71,0.0,0.0,Eurostat
-PT,2023,3.71,0.0,0.0,Eurostat
-PT,2024,3.71,0.0,0.0,Eurostat
-PT,2025,3.71,,,
+PT,2023,3.71,0.008,0.003,Eurostat
+PT,2024,3.71,0.008,0.003,Eurostat
+PT,2025,3.71,0.026,0.053,Eurostat
 RO,2019,,,,Eurostat
 RO,2020,,,,Eurostat
 RO,2021,,,,Eurostat
@@ -162,7 +165,7 @@ SI,2021,0.18,,,Eurostat
 SI,2022,0.18,0.02,0.065,Eurostat
 SI,2023,0.18,0.024,0.061,Eurostat
 SI,2024,0.18,0.037,0.078,Eurostat
-SI,2025,0.18,,,
+SI,2025,0.18,0.053,0.081,Eurostat
 SE,2019,,,,Eurostat
 SE,2020,,,,Eurostat
 SE,2021,,,,Eurostat
