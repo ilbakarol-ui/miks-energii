@@ -2,7 +2,7 @@
  "AT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:41+00:00",
+  "last_ok": "2026-12-18T05:37+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -28,7 +28,7 @@
  "BE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:42+00:00",
+  "last_ok": "2026-12-18T05:38+00:00",
   "names": [
    "Battery",
    "Biomass",
@@ -56,7 +56,7 @@
  "BG": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:42+00:00",
+  "last_ok": "2026-12-18T05:38+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -84,7 +84,7 @@
  "CH": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:55+00:00",
+  "last_ok": "2026-12-18T05:51+00:00",
   "names": [
    "Cross border electricity trading",
    "Hydro Run-of-River",
@@ -107,7 +107,7 @@
   "cursor": "2023-09-08",
   "floor": "2024-09-08",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:43+00:00",
+  "last_ok": "2026-12-18T05:39+00:00",
   "names": [
    "Biomass",
    "Fossil oil",
@@ -150,7 +150,7 @@
  "CZ": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:44+00:00",
+  "last_ok": "2026-12-18T05:40+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -181,7 +181,7 @@
  "DE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:50+00:00",
+  "last_ok": "2026-12-18T05:46+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -214,9 +214,9 @@
   "cursor": "2021-01-01",
   "energinet": {
    "from": "2026-11-01",
-   "gen_days": 40,
-   "last": "2026-12-16",
-   "load_days": 5,
+   "gen_days": 39,
+   "last": "2026-12-17",
+   "load_days": 4,
    "owned": {
     "2026-11-04": {
      "gen": 53246.0
@@ -309,52 +309,52 @@
      "gen": 88228.0
     },
     "2026-12-07": {
-     "gen": 129840.0
+     "gen": 138284.0
     },
     "2026-12-08": {
-     "gen": 105914.0
+     "gen": 106337.0
     },
     "2026-12-09": {
      "gen": 117689.0
     },
     "2026-12-10": {
-     "gen": 118019.0
+     "gen": 118080.0
     },
     "2026-12-11": {
-     "gen": 125165.0,
-     "load": 134186.0
+     "gen": 125387.0
     },
     "2026-12-12": {
-     "gen": 87226.0,
-     "load": 121479.0
+     "gen": 87690.0,
+     "load": 121943.0
     },
     "2026-12-13": {
-     "gen": 99342.0,
-     "load": 129178.0
+     "gen": 99479.0,
+     "load": 129314.0
     },
     "2026-12-14": {
-     "gen": 91987.0,
-     "load": 136527.0
+     "load": 136843.0
     },
     "2026-12-15": {
-     "gen": 126158.0,
-     "load": 131971.0
+     "gen": 126158.0
     },
     "2026-12-16": {
-     "gen": 172741.0
+     "load": 132788.0
+    },
+    "2026-12-17": {
+     "gen": 94488.0
     }
    },
-   "updated": "2026-12-17T05:58+00:00"
+   "updated": "2026-12-18T05:57+00:00"
   },
   "entsoe": {
    "from": "2026-10-25",
    "gen_days": 10,
-   "last": "2026-12-16",
-   "load_days": 47,
-   "updated": "2026-12-17T05:58+00:00"
+   "last": "2026-12-17",
+   "load_days": 48,
+   "updated": "2026-12-18T05:57+00:00"
   },
   "history_complete": true,
-  "last_ok": "2026-12-17T05:45+00:00",
+  "last_ok": "2026-12-18T05:41+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -380,7 +380,7 @@
  "EE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:45+00:00",
+  "last_ok": "2026-12-18T05:41+00:00",
   "names": [
    "Battery",
    "Biomass",
@@ -406,7 +406,7 @@
  "ES": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:47+00:00",
+  "last_ok": "2026-12-18T05:43+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -437,7 +437,7 @@
  "EU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:41+00:00",
+  "last_ok": "2026-12-18T05:37+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -474,7 +474,7 @@
  "FI": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:45+00:00",
+  "last_ok": "2026-12-18T05:41+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -503,7 +503,7 @@
  "FR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:46+00:00",
+  "last_ok": "2026-12-18T05:42+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -542,7 +542,8 @@
  "GB": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:56+00:00",
+  "last_error": "GB: Elexon – 5 dób bez danych (28.11–02.12), choć nowsze doby już przychodzą (od 03.12) – źródło nie uzupełniło przerwy; ostatnia pełna doba przed przerwą 26.11",
+  "last_ok": "2026-12-18T05:52+00:00",
   "method": "fuelhh",
   "names": [
    "BIOMASS",
@@ -600,7 +601,7 @@
  "GR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:46+00:00",
+  "last_ok": "2026-12-18T05:42+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -624,7 +625,7 @@
  "HR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:43+00:00",
+  "last_ok": "2026-12-18T05:39+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -654,7 +655,7 @@
  "HU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:54+00:00",
+  "last_ok": "2026-12-18T05:50+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -688,7 +689,7 @@
  "IE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:48+00:00",
+  "last_ok": "2026-12-18T05:44+00:00",
   "names": [
    "Cross border electricity trading",
    "Fossil gas",
@@ -746,7 +747,7 @@
  "IT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:54+00:00",
+  "last_ok": "2026-12-18T05:50+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -784,7 +785,7 @@
  "LT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:49+00:00",
+  "last_ok": "2026-12-18T05:44+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -810,7 +811,7 @@
  "LU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:49+00:00",
+  "last_ok": "2026-12-18T05:45+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -832,7 +833,7 @@
  "LV": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:49+00:00",
+  "last_ok": "2026-12-18T05:46+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -856,13 +857,13 @@
   "cursor": "2021-01-01",
   "entsoe": {
    "from": "2026-09-01",
-   "gen_days": 107,
-   "last": "2026-12-16",
-   "load_days": 107,
-   "updated": "2026-12-17T05:58+00:00"
+   "gen_days": 108,
+   "last": "2026-12-17",
+   "load_days": 108,
+   "updated": "2026-12-18T05:56+00:00"
   },
   "history_complete": true,
-  "last_ok": "2026-12-17T05:47+00:00",
+  "last_ok": "2026-12-18T05:43+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -891,7 +892,7 @@
  "NO": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:55+00:00",
+  "last_ok": "2026-12-18T05:51+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -918,7 +919,7 @@
  "PL": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:50+00:00",
+  "last_ok": "2026-12-18T05:47+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -950,7 +951,7 @@
  "PT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:51+00:00",
+  "last_ok": "2026-12-18T05:47+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -976,7 +977,7 @@
  "RO": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:52+00:00",
+  "last_ok": "2026-12-18T05:48+00:00",
   "names": [
    "Battery",
    "Biomass",
@@ -1018,7 +1019,7 @@
  "SE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:53+00:00",
+  "last_ok": "2026-12-18T05:49+00:00",
   "names": [
    "Cross border electricity trading",
    "Fossil gas",
@@ -1039,7 +1040,7 @@
  "SI": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:53+00:00",
+  "last_ok": "2026-12-18T05:49+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1066,7 +1067,7 @@
  "SK": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-17T05:52+00:00",
+  "last_ok": "2026-12-18T05:48+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1107,10 +1108,10 @@
    "gen_days": 0,
    "last": null,
    "load_days": 0,
-   "updated": "2026-12-17T05:58+00:00"
+   "updated": "2026-12-18T05:56+00:00"
   },
   "history_complete": true,
-  "last_ok": "2026-12-17T05:56+00:00",
+  "last_ok": "2026-12-18T05:52+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
