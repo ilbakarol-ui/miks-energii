@@ -1,6 +1,6 @@
 ## Ceny day-ahead – przebieg popołudniowy
 
-Ceny na 2026-12-19: 13 z 15 stref (w tym przebiegu uzupełniono: HU, NL)
+Ceny na 2026-12-19: 13 z 15 stref
 
 | strefa | dzień | śr. €/MWh | min | maks |
 |---|---|---|---|---|
@@ -20,7 +20,7 @@ Ceny na 2026-12-19: 13 z 15 stref (w tym przebiegu uzupełniono: HU, NL)
 | SE4 | 2026-12-19 | 129,6 | 77,2 | 173,1 |
 | SI | 2026-12-19 | 174,1 | 137,4 | 212,5 |
 
-Dane produkcji do 2026-12-17; zapytania do Energy-Charts: 2; czas: 1 min
-- ceny: uzupełnienie stref bez ceny na jutro: HU, NL
-- BRAK cen day-ahead na jutro: HU, NL (2 z 2 stref; mapa pokaże dla nich ostatni dzień z ceną)
+Dane produkcji do 2026-12-17; zapytania do Energy-Charts: 17; czas: 18 min
+- ceny: ponowienie bez zmian dla HU, NL – koniec ponowień
+- BRAK cen day-ahead na jutro: HU, NL (2 z 15 stref; mapa pokaże dla nich ostatni dzień z ceną)
 - szczegóły braków: HU: 0 h na 19.12 (krok 15 min); NL: 0 h na 19.12 (krok 15 min)
