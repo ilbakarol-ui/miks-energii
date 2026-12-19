@@ -33,6 +33,34 @@ class Budget:
 
 REPAIR_MAX_TRIES = 3   # B-20261031-2: po 3 próbach naprawy, gdy zakres nadal jest luką – trwała luka źródła (wznowienie: usuń z repair_gave_up)
 
+PRICE_OUTAGE_ZONES = 2   # B-20261218-1: tyle stref z rzędu z HTTP 5xx / błędem połączenia = Energy-Charts niedostępne
+
+
+class _Outage:
+    """B-20261218-1: 17.12 Energy-Charts przez ponad 2 h zwracało 503 – każda strefa to 4 próby z czekaniem (ok. 5 min),
+    więc przebieg popołudniowy tracił 40 min i kończył z „0 z 15”. Po PRICE_OUTAGE_ZONES strefach z rzędu przerywamy;
+    braki uzupełni następne zdarzenie harmonogramu (bramka „Bez ceny na jutro”)."""
+
+    def __init__(self):
+        self.n, self.err, self.down = 0, "", False
+
+    def fail(self, e):
+        t = str(e)
+        if t.startswith("HTTP 5") or not (t.startswith("HTTP") or t.startswith("niepoprawny JSON")):   # 5xx albo wyjątek requests
+            self.n, self.err = self.n + 1, t[:40]
+            self.down = self.n >= PRICE_OUTAGE_ZONES
+        else:
+            self.n = 0
+
+    def ok(self):
+        self.n = 0
+
+    def note(self, zone):
+        return (f"ceny: Energy-Charts niedostępne ({self.err}) dla {self.n} stref z rzędu – pominięto strefy od {zone}; "
+                "uzupełni następny przebieg")
+
+
+
 def _today(tz: str) -> dt.date:
     return dt.datetime.now(ZoneInfo(tz)).date()
 
@@ -378,9 +406,13 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
             return {"requests": 0, "log": ["ceny na jutro: komplet stref – uzupełnienie niepotrzebne"],
                     "zones": [], "zones_all": all_zones, "missing_ahead": []}
         log.append(f"ceny: uzupełnienie stref bez ceny na jutro: {', '.join(sorted(zones))}")
+    outage = _Outage()   # B-20261218-1: Energy-Charts niedostępne (5xx / brak połączenia) – nie czekać po 5 min na każdą strefę
     for zone, tz in sorted(zones.items()):
         if not budget.can_request():
             log.append(f"ceny: limit czasu, pominięto strefy od {zone}")
+            break
+        if outage.down:
+            log.append(outage.note(zone))
             break
         today = _today(tz)
         try:
@@ -388,7 +420,9 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
             ser = prices.parse_price(client.price(zone, today, today + dt.timedelta(days=days_ahead + 1)))
         except FetchError as e:
             log.append(f"ceny {zone}: {e}")
+            outage.fail(e)
             continue
+        outage.ok()
         last_ser[zone] = ser
         zd = prices.zone_daily(ser, tz)
         if zd.empty:
@@ -401,7 +435,7 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
     prev_hrs = None
     for _ in range(retries):
         late = [z for z in zones if _last_price_day(z) < want[z]]
-        if not late or not budget.can_request():
+        if not late or not budget.can_request() or outage.down:
             break
         # B-20261026-1: gdy ponowienie nic nie zmieniło (te same godziny jutra), kolejne czekanie nic nie da
         hrs = {z: _ahead_hours(last_ser.get(z), zones[z], want[z].date())[0] for z in late}
@@ -414,11 +448,16 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
             if not budget.can_request():
                 break
             tz = zones[zone]
+            if outage.down:
+                log.append(outage.note(zone))
+                break
             try:
                 ser = prices.parse_price(client.price(zone, _today(tz), _today(tz) + dt.timedelta(days=days_ahead + 1)))
             except FetchError as e:
                 log.append(f"ceny {zone} (ponowienie): {e}")
+                outage.fail(e)
                 continue
+            outage.ok()
             extra += 1
             last_ser[zone] = ser
             zd = prices.zone_daily(ser, tz)

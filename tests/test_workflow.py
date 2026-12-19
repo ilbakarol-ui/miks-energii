@@ -132,7 +132,7 @@ def test_daily_gate_sees_origin_after_delay(tmp_path):
     script = _step(wf, "update", "need")["run"]
     clone = _late_clone(tmp_path, f"Dane z {_today().isoformat()}")
     for sched in ("53 0 * * *", "23 3 * * *"):
-        assert _gate(script, clone, SCHEDULE=sched) == "0"
+        assert _gate(script, clone, SCHEDULE=sched, GATE_HM="0600") == "0"   # B-20261217-1: rano (po 12:30 „53 0” liczy popołudnie)
 
 
 def test_shared_weather_gate_sees_origin_after_delay(tmp_path):
