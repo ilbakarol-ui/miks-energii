@@ -32,6 +32,7 @@ import requests
 from . import store
 from .categories import DETAIL_KEYS, classify
 from .energycharts import to_daily
+from .plfmt import doby
 
 BASE = "https://web-api.tp.entsoe.eu/api"
 FOLDER = store.DATA / "entsoe"
@@ -320,7 +321,7 @@ def update(settings: dict, log: list, budget_minutes: float = 15, client: Client
                    "last": raw.index.max().strftime("%Y-%m-%d") if not raw.empty else None,
                    "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")})
         cmp = compare(df[df.index >= pd.Timestamp(cfg["from"])], raw)
-        log.append(f"{code}: ENTSO-E od {cfg['from']} – zużycie {n_load} dób, produkcja {n_gen} dób"
+        log.append(f"{code}: ENTSO-E od {cfg['from']} – zużycie {doby(n_load)}, produkcja {doby(n_gen)}"
                    + (f"; wobec Energy-Charts (14 dób): {cmp}" if cmp else ""))
         res[code] = (n_load, n_gen)
         store.write_state(state)

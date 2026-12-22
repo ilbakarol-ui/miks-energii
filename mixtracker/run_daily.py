@@ -12,6 +12,8 @@ import subprocess
 import sys
 import time
 
+import pandas as pd
+
 from . import build, elexon, energinet, entsoe, eurostat, sensitivity, shared_outages, storage_cap, store, trends, update, weather
 
 
@@ -39,6 +41,18 @@ def _prices_md(run: dict) -> list[str]:
         head += f" (w tym przebiegu uzupełniono: {', '.join(sorted(run['zones']))})"
     return [f"## Ceny day-ahead – przebieg popołudniowy", "", head, "",
             "| strefa | dzień | śr. €/MWh | min | maks |", "|---|---|---|---|---|", *rows, ""]
+
+
+def _today_prices_line(today: dt.date | None = None) -> str:
+    """B-20261219-3: przebieg nocny mówi, które strefy nie mają ceny na dziś (19.12.2026: HU i NL, luka źródła)."""
+    day = pd.Timestamp(today or dt.datetime.now(dt.timezone.utc).date())
+    zones = sorted(f.stem for f in store.PRICES.glob("*.csv"))
+    if not zones:
+        return ""
+    # pusty wiersz (data bez wartości) to zapisana luka źródła, więc liczy się jako brak
+    missing = [z for z in zones if day not in store.read_zone(z).dropna(subset=["price_avg"]).index]
+    return (f"Ceny na dziś ({day:%Y-%m-%d}): {len(zones) - len(missing)} z {len(zones)} stref"
+            + (f"; brak: {', '.join(missing)}" if missing else ""))
 
 
 def summary_md(payload: dict, run: dict) -> str:
@@ -87,6 +101,7 @@ def summary_md(payload: dict, run: dict) -> str:
     missing = [k for k, v in hc.items() if not v]
     if missing:
         lines.append(f"Historia 5 lat jeszcze niekompletna dla: {', '.join(missing)} (uzupełni się w kolejnych przebiegach)")
+    lines += [x for x in (_today_prices_line(),) if x]
     lines += _partial_lines(payload)
     for msg in (run.get("log") or [])[:15]:
         lines.append(f"- {msg}")

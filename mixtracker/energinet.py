@@ -37,6 +37,7 @@ import requests
 from . import store
 from .categories import DETAIL_KEYS
 from .energycharts import to_daily
+from .plfmt import doby
 
 BASE = "https://api.energidataservice.dk/dataset/"
 DATASET = "GenerationProdTypeExchange"
@@ -289,9 +290,9 @@ def update(settings: dict, log: list, client: Client | None = None) -> dict:
                    "last": raw.index.max().strftime("%Y-%m-%d") if not raw.empty else None,
                    "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")})
         fmt = lambda ds: ", ".join(d.strftime("%d.%m") for d in ds[-8:])   # noqa: E731
-        log.append(f"{code}: Energinet (uzupełnienie od {cfg['from']}) – produkcja {len(gen_days)} dób"
+        log.append(f"{code}: Energinet (uzupełnienie od {cfg['from']}) – produkcja {doby(len(gen_days))}"
                    + (f" ({fmt(gen_days)})" if gen_days else "")
-                   + f", zużycie {len(load_days)} dób" + (f" ({fmt(load_days)})" if load_days else "")
+                   + f", zużycie {doby(len(load_days))}" + (f" ({fmt(load_days)})" if load_days else "")
                    + (f"; zużycie odrzucone jako podejrzane: {fmt(rejected)}" if rejected else ""))
         res[code] = (len(gen_days), len(load_days))
         store.write_state(state)

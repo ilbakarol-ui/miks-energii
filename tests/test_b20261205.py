@@ -23,4 +23,4 @@ def test_gap_note_quiet_without_newer_data_or_gap():
 
 def test_gap_note_without_any_full_day():
     msg = elexon.gap_note(_df([0, 0, 0.5]), 0.8)
-    assert msg and msg.startswith("GB: Elexon – 2 dób") and "ostatnia pełna" not in msg
+    assert msg and msg.startswith("GB: Elexon – 2 doby") and "ostatnia pełna" not in msg

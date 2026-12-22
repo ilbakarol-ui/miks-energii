@@ -27,6 +27,7 @@ import requests
 from . import store
 from .categories import DETAIL_KEYS
 from .energycharts import to_daily
+from .plfmt import doby
 
 BASE = "https://data.elexon.co.uk/bmrs/api/v1/datasets"
 CODE, TZ = "GB", "Europe/London"
@@ -246,7 +247,7 @@ def gap_note(df: pd.DataFrame, min_cov: float, lookback_days: int = 45) -> str |
     if not len(newer):
         return None
     good = df.index[(df["cov"] >= min_cov) & (df.index < empty.min())]
-    msg = (f"GB: Elexon – {len(empty)} dób bez danych ({empty.min():%d.%m}–{empty.max():%d.%m}), choć nowsze doby już "
+    msg = (f"GB: Elexon – {doby(len(empty))} bez danych ({empty.min():%d.%m}–{empty.max():%d.%m}), choć nowsze doby już "
            f"przychodzą (od {newer.min():%d.%m}) – źródło nie uzupełniło przerwy")
     return msg + (f"; ostatnia pełna doba przed przerwą {good.max():%d.%m}" if len(good) else "")
 
