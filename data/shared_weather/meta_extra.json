@@ -5,24 +5,24 @@
  "steps": {
   "ensemble": {
    "status": "OK",
-   "seconds": 130,
+   "seconds": 125,
    "requests": 16,
    "weighted": 93.5,
    "http429": 1,
-   "last_error": "ensemble-api.open-meteo.com: HTTP 429 {\"error\":true,\"reason\":\"Minutely API request limit exceeded. Please try again in one minute.\"}"
+   "last_error": "ensemble-api.open-meteo.com: HTTP 429 {\"reason\":\"Minutely API request limit exceeded. Please try again in one minute.\",\"error\":true}"
   },
   "seasonal": {
    "status": "OK",
-   "seconds": 6,
-   "requests": 4,
-   "weighted": 183.0,
+   "seconds": 3,
+   "requests": 1,
+   "weighted": 26.1,
    "http429": 0,
    "last_error": null
   }
  },
- "ensemble_issued": "2026-12-21",
+ "ensemble_issued": "2026-12-22",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-21T02:43Z",
- "weighted_calls": 276.5,
- "seasonal_refreshed_points": 14
+ "updated": "2026-12-22T02:43Z",
+ "weighted_calls": 119.6,
+ "seasonal_refreshed_points": 2
 }
