@@ -237,6 +237,13 @@ def apply(df: pd.DataFrame, raw: pd.DataFrame, cfg: dict, min_cov: float) -> tup
         return df, 0, 0
     frm = pd.Timestamp(cfg["from"])
     raw = raw[raw.index >= frm]
+    if cfg.get("prelim_days") and "load" in raw and "load" in df:
+        # B-20261222-1: ENTSO-E podaje dla NL przez ok. 30 dni dane wstępne (20.11: 305 → 383 GWh); świeża doba,
+        # dla której Energy-Charts ma wyraźnie wyższe zużycie, zostaje z Energy-Charts do czasu korekty
+        ec = df.reindex(raw.index)
+        young = raw.index > raw.index.max() - pd.Timedelta(days=cfg["prelim_days"])
+        keep = young & (ec["cov"] >= min_cov) & (ec["load"] > 1.05 * raw["load"])
+        raw = raw[~keep]
     df = df.copy()
     n_load = n_gen = 0
     if cfg.get("load") and "load" in raw:

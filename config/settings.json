@@ -36,6 +36,7 @@
     "NL": {
       "domain": "10YNL----------L",
       "from": "2026-09-01",
+      "prelim_days": 35,
       "load": true,
       "generation": true
     },

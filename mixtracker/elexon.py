@@ -3,7 +3,7 @@
 - FUELHH: produkcja wg paliwa co 30 min z pomiarów rozliczeniowych (elektrownie
   przyłączone do sieci przesyłowej) oraz przepływy na interkonektorach (INT*,
   import +, eksport -). Podstawowe źródło - kompletne i spójne od 2021 r.
-- AGPT (B1620): użyty tylko do słońca (szacunek NESO dla instalacji rozproszonych,
+- AGPT (B1620): uzupełnia też półgodziny, których nie ma w FUELHH (B-20261222-2); poza tym użyty tylko do słońca (szacunek NESO dla instalacji rozproszonych,
   których FUELHH nie obejmuje) i do podziału wiatru na ląd i morze.
 
 Zużycie = produkcja + saldo interkonektorów (szacunek z bilansu; pompowanie
@@ -34,6 +34,10 @@ CODE, TZ = "GB", "Europe/London"
 WINDOW_DAYS = 7
 FUEL = {"CCGT": "gas", "OCGT": "gas", "NUCLEAR": "nuclear", "COAL": "hard_coal", "OIL": "oil",
         "BIOMASS": "biomass", "NPSHYD": "hydro_ror", "PS": "hydro_pumped", "OTHER": "misc", "WIND": "wind"}
+# B-20261222-2: typy AGPT (B1620) na kategorie trackera – tylko na okresy bez FUELHH
+AGPT_FUEL = {"Fossil Gas": "gas", "Nuclear": "nuclear", "Fossil Hard coal": "hard_coal", "Fossil Oil": "oil",
+             "Biomass": "biomass", "Hydro Run-of-river and poundage": "hydro_ror",
+             "Hydro Pumped Storage": "hydro_pumped", "Other": "misc", "Wind Offshore": "wind", "Wind Onshore": "wind"}
 OFFSHORE_SHARE_DEFAULT = 0.6   # udział morskich farm w wietrze przesyłowym, gdy AGPT nie pozwala go ustalić
 OFFSHORE_SHARE_RANGE = (0.35, 0.85)   # poza tym zakresem udział z AGPT uznawany za błędny (luki w danych offshore)
 
@@ -107,12 +111,31 @@ def _latest(recs: list[dict], key: tuple, value: str) -> pd.DataFrame:
     return df
 
 
+def fill_from_agpt(mw: pd.DataFrame, g: pd.DataFrame) -> pd.DataFrame:
+    """B-20261222-2: półgodziny bez FUELHH (GB 27.11–2.12.2026) z AGPT, jeśli AGPT ma wtedy gaz, atom, biomasę i cały wiatr.
+    Saldo wymiany zostaje puste – AGPT go nie podaje."""
+    if g.empty:
+        return mw
+    if "businessType" in g:
+        g = g[g["businessType"].fillna("Production").str.lower() != "consumption"]
+    g = g.assign(cat=g["psrType"].map(AGPT_FUEL)).dropna(subset=["cat"])
+    if g.empty:
+        return mw
+    alt = g.pivot_table(index="startTime", columns="cat", values="quantity", aggfunc="sum")
+    need = ["gas", "nuclear", "biomass"]
+    if not set(need) <= set(alt.columns):
+        return mw
+    both = g[g["cat"] == "wind"].groupby("startTime")["psrType"].nunique().reindex(alt.index).fillna(0) == 2
+    alt = alt[both].dropna(subset=need)      # AGPT bywa niekompletny – brak dużego typu zaniżyłby dobę
+    return pd.concat([mw, alt.loc[alt.index.difference(mw.index)]]).sort_index()
+
+
 def to_mw(fuelhh: list[dict], agpt: list[dict]) -> tuple[pd.DataFrame, pd.Series, list[str]]:
     """(MW co 30 min w kategoriach trackera + 'xborder', udział morskiej części wiatru w AGPT, nazwy typów)."""
     f = _latest(fuelhh, ("startTime", "fuelType"), "generation")
     names: list[str] = []
     if f.empty:
-        return pd.DataFrame(), pd.Series(dtype=float), names
+        f = pd.DataFrame(columns=["startTime", "fuelType", "generation"]).astype({"startTime": "datetime64[ns, UTC]"})
     wide = f.pivot_table(index="startTime", columns="fuelType", values="generation", aggfunc="last").sort_index()
     cols: dict[str, pd.Series] = {}
     inter = [c for c in wide.columns if str(c).upper().startswith("INT")]
@@ -130,6 +153,7 @@ def to_mw(fuelhh: list[dict], agpt: list[dict]) -> tuple[pd.DataFrame, pd.Series
         mw["xborder"] = wide[inter].sum(axis=1, min_count=1)
     # słońce i podział wiatru z AGPT
     g = _latest(agpt, ("startTime", "psrType"), "quantity")
+    mw = fill_from_agpt(mw, g)
     share = pd.Series(dtype=float)
     if not g.empty:
         if "businessType" in g:
@@ -201,6 +225,10 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
     base = mw.drop(columns=[c for c in ("solar", "wind") if c in mw])
     base["wind_onshore"] = mw["wind"] if "wind" in mw else np.nan    # tymczasowo cały wiatr
     daily = to_daily(base, TZ)
+    if "xborder" in mw:   # B-20261222-2: doba częściowo z AGPT ma saldo tylko z części godzin – lepiej puste
+        miss = mw["xborder"].isna().groupby(mw.index.tz_convert(tz).date).mean()
+        miss.index = pd.to_datetime(miss.index)
+        daily.loc[miss.reindex(daily.index).fillna(0) > 0.05, "xborder"] = np.nan
     # słońce: osobne pokrycie; dzień bez danych o słońcu nie jest kompletny
     if "solar" in mw:
         sd = to_daily(mw[["solar"]], TZ)
