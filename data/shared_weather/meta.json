@@ -5,15 +5,15 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 1,
-   "requests": 9,
+   "seconds": 211,
+   "requests": 11,
    "weighted": 167.1,
    "http429": 0,
-   "last_error": null
+   "last_error": "api.open-meteo.com: ReadTimeout"
   },
   "hist": {
    "status": "OK",
-   "seconds": 5,
+   "seconds": 4,
    "requests": 7,
    "weighted": 63.0,
    "http429": 0,
@@ -21,35 +21,35 @@
   },
   "prev": {
    "status": "OK",
-   "seconds": 434,
+   "seconds": 460,
    "requests": 17,
    "weighted": 63.0,
    "http429": 0,
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-22",
- "updated": "2026-12-22T02:52Z",
+ "forecast_issued": "2026-12-23",
+ "updated": "2026-12-23T02:56Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-12-16",
-   "rows": 183141
+   "to": "2026-12-17",
+   "rows": 183204
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-21",
-   "rows": 68418
+   "to": "2026-12-22",
+   "rows": 68481
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-12-08",
-   "to": "2027-01-05",
+   "from": "2026-12-09",
+   "to": "2027-01-06",
    "rows": 1811
   }
  },
@@ -64,14 +64,14 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 2,
+    "seconds": 1,
     "requests": 2,
     "weighted": 15.0,
     "last_error": null
    },
    "prev": {
     "status": "OK",
-    "seconds": 3,
+    "seconds": 7,
     "requests": 3,
     "weighted": 15.0,
     "last_error": null
@@ -82,21 +82,21 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-12-16",
-    "rows": 43605
+    "to": "2026-12-17",
+    "rows": 43620
    },
    "prev": {
     "points": 15,
     "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-12-21",
-    "rows": 16290
+    "to": "2026-12-22",
+    "rows": 16305
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-12-08",
-    "to": "2027-01-05",
+    "from": "2026-12-09",
+    "to": "2027-01-06",
     "rows": 433
    }
   }
@@ -116,8 +116,8 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-22T02:45Z",
-  "seconds": 233,
+  "issued": "2026-12-23T02:44Z",
+  "seconds": 226,
   "requests": 9,
   "weighted": 321.3
  }
