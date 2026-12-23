@@ -177,6 +177,7 @@ ES,2022,pumped_gw,3.42
 ES,2023,pumped_gw,3.42
 ES,2024,pumped_gw,3.42
 ES,2025,pumped_gw,3.42
+ES,2026,pumped_gw,3.42
 ES,2019,wind_off_gw,0.0
 ES,2020,wind_off_gw,0.0
 ES,2021,wind_off_gw,0.0
@@ -184,6 +185,7 @@ ES,2022,wind_off_gw,0.0
 ES,2023,wind_off_gw,0.0
 ES,2024,wind_off_gw,0.0
 ES,2025,wind_off_gw,0.0
+ES,2026,wind_off_gw,0.0
 ES,2019,wind_on_gw,24.45
 ES,2020,wind_on_gw,26.66
 ES,2021,wind_on_gw,27.73
@@ -191,6 +193,7 @@ ES,2022,wind_on_gw,29.32
 ES,2023,wind_on_gw,30.16
 ES,2024,wind_on_gw,30.93
 ES,2025,wind_on_gw,32.45
+ES,2026,wind_on_gw,32.18
 EU,2019,pumped_gw,42.32
 EU,2020,pumped_gw,42.67
 EU,2021,pumped_gw,42.54
@@ -362,6 +365,7 @@ NL,2022,pumped_gw,0.0
 NL,2023,pumped_gw,0.0
 NL,2024,pumped_gw,0.0
 NL,2025,pumped_gw,0.0
+NL,2026,pumped_gw,0.0
 NL,2019,wind_off_gw,2.46
 NL,2020,wind_off_gw,2.46
 NL,2021,wind_off_gw,2.46
@@ -369,6 +373,7 @@ NL,2022,wind_off_gw,4.74
 NL,2023,wind_off_gw,4.74
 NL,2024,wind_off_gw,4.74
 NL,2025,wind_off_gw,4.74
+NL,2026,wind_off_gw,4.75
 NL,2019,wind_on_gw,4.19
 NL,2020,wind_on_gw,5.21
 NL,2021,wind_on_gw,5.31
@@ -376,6 +381,7 @@ NL,2022,wind_on_gw,6.76
 NL,2023,wind_on_gw,6.96
 NL,2024,wind_on_gw,7.18
 NL,2025,wind_on_gw,7.18
+NL,2026,wind_on_gw,7.1
 NO,2019,pumped_gw,1.03
 NO,2020,pumped_gw,1.06
 NO,2021,pumped_gw,1.06
