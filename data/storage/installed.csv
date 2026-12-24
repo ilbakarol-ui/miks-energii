@@ -2,9 +2,9 @@ code,year,pumped_gw,bat_gw,bat_gwh,bat_src
 EU,2019,42.32,,,
 EU,2020,42.67,,,
 EU,2021,42.54,,,
-EU,2022,41.0,8.232,12.431,"Eurostat, Niemcy wg MaStR"
-EU,2023,41.13,13.717,21.791,"Eurostat, Niemcy wg MaStR"
-EU,2024,40.98,21.864,37.11,"Eurostat, Niemcy wg MaStR"
+EU,2022,41.0,8.209,12.333,"Eurostat, Niemcy wg MaStR"
+EU,2023,41.13,13.692,21.69,"Eurostat, Niemcy wg MaStR"
+EU,2024,40.98,21.815,36.965,"Eurostat, Niemcy wg MaStR"
 EU,2025,41.5,,,
 AT,2019,3.12,,,Eurostat
 AT,2020,3.46,0.008,0.014,Eurostat
@@ -15,11 +15,11 @@ AT,2024,3.51,0.008,0.014,Eurostat
 AT,2025,4.02,,,
 BE,2019,1.31,,,Eurostat
 BE,2020,1.31,,,Eurostat
-BE,2021,1.31,0.01,0.02,Eurostat
-BE,2022,1.31,0.129,0.352,Eurostat
-BE,2023,1.31,0.129,0.352,Eurostat
-BE,2024,1.31,0.256,0.75,Eurostat
-BE,2025,1.31,,,
+BE,2021,1.31,0.012,0.021,Eurostat
+BE,2022,1.31,0.105,0.252,Eurostat
+BE,2023,1.31,0.105,0.252,Eurostat
+BE,2024,1.31,0.206,0.605,Eurostat
+BE,2025,1.31,0.534,1.91,Eurostat
 BE,2026,1.31,,,
 BG,2019,0.86,,,Eurostat
 BG,2020,0.86,,,Eurostat
@@ -41,6 +41,7 @@ CY,2021,,,,Eurostat
 CY,2022,,0.0,0.0,Eurostat
 CY,2023,,0.0,0.0,Eurostat
 CY,2024,,0.0,0.0,Eurostat
+CY,2025,,0.0,0.0,Eurostat
 CZ,2019,1.17,,,Eurostat
 CZ,2020,1.17,,,Eurostat
 CZ,2021,1.17,,,Eurostat
@@ -94,7 +95,7 @@ NL,2021,0.0,,,Eurostat
 NL,2022,0.0,0.132,0.157,Eurostat
 NL,2023,0.0,0.229,0.343,Eurostat
 NL,2024,0.0,0.35,0.62,Eurostat
-NL,2025,0.0,,,
+NL,2025,0.0,0.753,1.575,Eurostat
 NL,2026,0.0,,,
 IE,2019,0.29,,,Eurostat
 IE,2020,0.29,0.02,0.015,Eurostat
@@ -128,14 +129,14 @@ MT,2021,,,,Eurostat
 MT,2023,,,0.008,Eurostat
 MT,2024,,,0.018,Eurostat
 MT,2025,,,0.042,Eurostat
-DE,2019,10.001,1.012,1.444,MaStR (Energy-Charts)
-DE,2020,10.001,1.562,2.334,MaStR (Energy-Charts)
-DE,2021,10.001,2.419,3.721,MaStR (Energy-Charts)
-DE,2022,10.001,4.207,6.356,MaStR (Energy-Charts)
-DE,2023,10.001,8.379,12.483,MaStR (Energy-Charts)
-DE,2024,9.902,12.692,18.71,MaStR (Energy-Charts)
-DE,2025,9.902,16.908,25.54,MaStR (Energy-Charts)
-DE,2026,9.902,22.668,35.624,MaStR (Energy-Charts)
+DE,2019,10.001,1.011,1.442,MaStR (Energy-Charts)
+DE,2020,10.001,1.562,2.333,MaStR (Energy-Charts)
+DE,2021,10.001,2.419,3.72,MaStR (Energy-Charts)
+DE,2022,10.001,4.208,6.358,MaStR (Energy-Charts)
+DE,2023,10.001,8.378,12.481,MaStR (Energy-Charts)
+DE,2024,9.902,12.693,18.71,MaStR (Energy-Charts)
+DE,2025,9.902,16.942,25.615,MaStR (Energy-Charts)
+DE,2026,9.902,24.211,38.385,MaStR (Energy-Charts)
 PL,2019,1.78,,,Eurostat
 PL,2020,1.79,,,Eurostat
 PL,2021,1.59,,,Eurostat

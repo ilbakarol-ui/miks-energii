@@ -20,15 +20,23 @@
 - Irlandia Północna (UK): emisyjność 158 g/kWh (+38,8% r/r, lis 2026)
 - Chorwacja: emisyjność 135 g/kWh (-38,4% r/r, tydz. 51)
 
-Zapytania do Energy-Charts: 47 (public_power: 30, price: 17); czas: 26 min
+Zapytania do Energy-Charts: 88 (public_power: 85, price: 3); czas: 297 min
 Prognozy pobrane dla: AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, EU, FI, FR, GB, GR, HR, HU, IE, IT, LT, LU, LV, NL, NO, PL, PT, RO, SE, SI, SK, UK
-Ceny na dziś (2026-12-23): 15 z 15 stref
+Ceny na dziś (2026-12-24): 15 z 15 stref
 Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): IE 12 (w tym 3 luki), UK 11 (w tym 2 luki)
 Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): IE 2
-- GB: Elexon – 5 dób bez danych (28.11–02.12), choć nowsze doby już przychodzą (od 03.12) – źródło nie uzupełniło przerwy; ostatnia pełna doba przed przerwą 26.11
-- UK: ENTSO-E od 2025-10-24 – zużycie 0 dób, produkcja 0 dób
-- NL: ENTSO-E od 2026-09-01 – zużycie 101 dób, produkcja 101 dób; wobec Energy-Charts (14 dób): load -22%, solar -95%, misc -89%
-- DK: ENTSO-E od 2026-10-25 – zużycie 54 doby, produkcja 10 dób; wobec Energy-Charts (14 dób): load -0%, solar -10%
-- DK: Energinet (uzupełnienie od 2026-11-01) – produkcja 42 doby (12.12, 13.12, 15.12, 17.12, 19.12, 20.12, 21.12, 22.12), zużycie 2 doby (17.12, 22.12)
-- Niedostępność elektrowni (ENTSO-E, dla Gaz UE): bieżące FR,BE,ES,NL; historia FR,BE,ES,NL; 8 zapytań; atom dziś niedostępny: FR 13.1 GW, BE 0.4 GW, ES 0.0 GW, NL 0.0 GW
-- Pogoda do prognoz: wspólna baza (wydanie 2026-12-23 02:44 UTC) – 30 krajów
+- EU: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- AT: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- BE: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- BG: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- HR: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- CY: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- CZ: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- DK: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 502
+- EE: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503
+- FI: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503
+- FR: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503
+- GR: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- ES: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- NL: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- IE: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503
