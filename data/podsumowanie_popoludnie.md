@@ -21,7 +21,6 @@ Ceny na 2026-12-25: 0 z 15 stref
 | SI | 2026-12-24 (brak jutra) | 136,9 | 93,8 | 167,0 |
 
 Dane produkcji do 2026-12-22; zapytania do Energy-Charts: 0; czas: 10 min
-- ceny: uzupełnienie stref bez ceny na jutro: AT, BE, CH, CZ, DE-LU, DK1, DK2, FR, HU, IT-North, NL, NO2, PL, SE4, SI
 - ceny AT: HTTP 503
 - ceny BE: HTTP 503
 - ceny: Energy-Charts niedostępne (HTTP 503) dla 2 stref z rzędu – pominięto strefy od CH; uzupełni następny przebieg
