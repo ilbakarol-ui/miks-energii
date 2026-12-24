@@ -44,6 +44,7 @@ OFFSHORE_SHARE_RANGE = (0.35, 0.85)   # poza tym zakresem udział z AGPT uznawan
 
 # B-20261201-1: kłopoty z AGPT (słońce, podział wiatru) w bieżącym przebiegu – do logu i state.json zamiast połykania
 AGPT_ERR: list[str] = []
+AGPT_LATE_DAYS = 14   # naprawa: jak długo po dobie szukać spóźnionych publikacji AGPT
 NO_SOLAR_COV = 0.79   # doba bez słońca z AGPT: poniżej min_day_coverage (0,8) – luka, ale reszta z FUELHH zostaje
 
 
@@ -204,6 +205,8 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
     fuel = fetch_fuelhh(a, b)
     start = dt.datetime.combine(a, dt.time(0), tz).astimezone(dt.timezone.utc) - dt.timedelta(hours=2)
     end = dt.datetime.combine(b + dt.timedelta(days=1), dt.time(0), tz).astimezone(dt.timezone.utc) + dt.timedelta(days=2)
+    if (dt.date.today() - b).days > 7:   # B-20261223-1: AGPT opublikowany z opóźnieniem (naprawa starej luki)
+        end += dt.timedelta(days=AGPT_LATE_DAYS)
     end = min(end, dt.datetime.now(dt.timezone.utc))
     try:
         agpt = fetch_agpt(start, end)
@@ -233,7 +236,9 @@ def fetch_days(a: dt.date, b: dt.date) -> tuple[pd.DataFrame, list[str]]:
     if "solar" in mw:
         sd = to_daily(mw[["solar"]], TZ)
         daily["solar"] = sd["solar"].reindex(daily.index)
-        daily["cov"] = np.minimum(daily["cov"], sd["cov"].reindex(daily.index).fillna(0))
+        sc = sd["cov"].reindex(daily.index).fillna(0)
+        # B-20261223-1: doba bez słońca, gdy sąsiednie doby je mają – jak przy braku całego AGPT (B-20261201-1): luka, ale FUELHH zostaje
+        daily["cov"] = np.minimum(daily["cov"], sc.where(sc > 0, NO_SOLAR_COV))
     else:
         # B-20261201-1: bez AGPT brakuje tylko słońca (w listopadzie ok. 2–3% produkcji GB) – reszta doby z FUELHH
         # zostaje, a doba jest luką (cov < min_day_coverage), więc nie wchodzi do sum i jest pobierana ponownie;

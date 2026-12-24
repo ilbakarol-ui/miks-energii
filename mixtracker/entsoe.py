@@ -264,6 +264,22 @@ def apply(df: pd.DataFrame, raw: pd.DataFrame, cfg: dict, min_cov: float) -> tup
     return df.sort_index(), n_load, n_gen
 
 
+def kept_note(df: pd.DataFrame, raw: pd.DataFrame, cfg: dict) -> str:
+    """B-20261223-2: ile świeżych dób zostało z Energy-Charts (dane wstępne ENTSO-E) i czy „inne” to wartość szacunkowa."""
+    if not cfg.get("prelim_days") or raw.empty or "load" not in raw:
+        return ""
+    r = raw["load"][raw.index > raw.index.max() - pd.Timedelta(days=cfg["prelim_days"])].dropna()
+    d = df["load"].reindex(r.index)
+    k = r.index[d > 1.05 * r]
+    if not len(k):
+        return ""
+    out = f"; {len(k)} dób ({k.min():%d.%m}–{k.max():%d.%m}) zostaje z Energy-Charts do korekty danych wstępnych ENTSO-E"
+    m = df["misc"].reindex(k).dropna().round(0)
+    if len(m) >= 5 and m.value_counts().iloc[0] >= 0.8 * len(m):
+        out += f"; „inne” stałe {m.mode().iloc[0] / 1000:.0f} GWh/d – szacunek źródła, nie pomiar"
+    return out
+
+
 def compare(ec: pd.DataFrame, raw: pd.DataFrame, cols=("load", "solar", "misc"), days: int = 14) -> str:
     """Krótkie porównanie ENTSO-E z Energy-Charts z ostatnich `days` dób wspólnych (do logu)."""
     parts = []
@@ -327,9 +343,10 @@ def update(settings: dict, log: list, budget_minutes: float = 15, client: Client
         st.update({"from": cfg["from"], "load_days": n_load, "gen_days": n_gen,
                    "last": raw.index.max().strftime("%Y-%m-%d") if not raw.empty else None,
                    "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")})
-        cmp = compare(df[df.index >= pd.Timestamp(cfg["from"])], raw)
+        kept = kept_note(df2, raw, cfg)
+        cmp = "" if kept else compare(df[df.index >= pd.Timestamp(cfg["from"])], raw)
         log.append(f"{code}: ENTSO-E od {cfg['from']} – zużycie {doby(n_load)}, produkcja {doby(n_gen)}"
-                   + (f"; wobec Energy-Charts (14 dób): {cmp}" if cmp else ""))
+                   + (f"; wobec Energy-Charts (14 dób): {cmp}" if cmp else "") + kept)
         res[code] = (n_load, n_gen)
         store.write_state(state)
     return res

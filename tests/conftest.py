@@ -10,8 +10,12 @@ import pytest
 def _fake_now():
     v = os.environ.get("FAKE_NOW")
     if not v:
-        yield
-        return
+        # B-20261223-3: 23:00–24:00 UTC to w Warszawie już następna doba – testy biorące date.today() mylą się o dzień
+        t = dt.datetime.now(dt.timezone.utc)
+        if t.hour < 22:
+            yield
+            return
+        v = t.replace(hour=12, minute=0).isoformat()
     import time_machine
     with time_machine.travel(dt.datetime.fromisoformat(v), tick=True):
         yield
