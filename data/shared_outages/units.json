@@ -122,12 +122,12 @@
 },
 {
 "zone": "FR",
-"unit": "CHINON 3",
-"psr": "nuclear",
-"nominal_mw": 905,
-"unavail_mw": 495,
-"start": "2026-12-23T19:00:00+00:00",
-"end": "2026-12-24T11:00:00+00:00",
+"unit": "MARTIGUES PONTEAU 6",
+"psr": "gas",
+"nominal_mw": 465,
+"unavail_mw": 465,
+"start": "2026-12-24T23:00:00+00:00",
+"end": "2026-12-27T23:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -177,6 +177,39 @@
 },
 {
 "zone": "FR",
+"unit": "BLAYAIS 2",
+"psr": "nuclear",
+"nominal_mw": 910,
+"unavail_mw": 910,
+"start": "2027-01-23T14:00:00+00:00",
+"end": "2027-01-23T16:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "BLAYAIS 3",
+"psr": "nuclear",
+"nominal_mw": 910,
+"unavail_mw": 910,
+"start": "2026-12-26T23:00:00+00:00",
+"end": "2027-01-01T19:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "GRAVELINES 1",
+"psr": "nuclear",
+"nominal_mw": 910,
+"unavail_mw": 910,
+"start": "2026-12-28T23:00:00+00:00",
+"end": "2026-12-31T11:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "NOGENT 2",
 "psr": "nuclear",
 "nominal_mw": 1310,
@@ -199,12 +232,12 @@
 },
 {
 "zone": "FR",
-"unit": "MARTIGUES PONTEAU 6",
-"psr": "gas",
-"nominal_mw": 465,
-"unavail_mw": 465,
-"start": "2026-12-24T23:00:00+00:00",
-"end": "2026-12-27T23:00:00+00:00",
+"unit": "DAMPIERRE 3",
+"psr": "nuclear",
+"nominal_mw": 890,
+"unavail_mw": 452,
+"start": "2026-12-26T16:30:00+00:00",
+"end": "2026-12-26T17:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -217,6 +250,28 @@
 "start": "2026-12-27T23:00:00+00:00",
 "end": "2026-12-28T16:30:00+00:00",
 "now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "CHINON 4",
+"psr": "nuclear",
+"nominal_mw": 905,
+"unavail_mw": 125,
+"start": "2026-12-26T22:00:00+00:00",
+"end": "2026-12-27T00:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "BE",
+"unit": "Flemalle CCGT",
+"psr": "gas",
+"nominal_mw": 890,
+"unavail_mw": 890,
+"start": "2026-12-24T23:00:00+00:00",
+"end": "2026-12-30T17:00:00+00:00",
+"now": true,
 "kind": "planowe"
 },
 {
@@ -303,7 +358,7 @@
 "nominal_mw": 412,
 "unavail_mw": 217,
 "start": "2026-12-14T23:25:00+00:00",
-"end": "2027-01-31T23:00:00+00:00",
+"end": "2027-03-13T23:00:00+00:00",
 "now": true,
 "kind": "awaryjne"
 },
@@ -326,17 +381,6 @@
 "unavail_mw": 440,
 "start": "2026-12-23T10:15:00+00:00",
 "end": "2026-12-28T11:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "NL",
-"unit": "Elsta 1",
-"psr": "gas",
-"nominal_mw": 455,
-"unavail_mw": 123,
-"start": "2026-12-15T15:00:00+00:00",
-"end": "2026-12-24T16:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },

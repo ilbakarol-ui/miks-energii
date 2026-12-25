@@ -2,7 +2,7 @@
  "AT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "AT: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "AT: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T02:58+00:00",
   "names": [
    "Biomass",
@@ -29,7 +29,7 @@
  "BE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "BE: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "BE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T02:58+00:00",
   "names": [
    "Battery",
@@ -58,7 +58,7 @@
  "BG": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "BG: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "BG: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T02:59+00:00",
   "names": [
    "Battery",
@@ -87,6 +87,7 @@
  "CH": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "CH: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:12+00:00",
   "names": [
    "Cross border electricity trading",
@@ -110,7 +111,7 @@
   "cursor": "2023-09-08",
   "floor": "2024-09-08",
   "history_complete": true,
-  "last_error": "CY: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "CY: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:00+00:00",
   "names": [
    "Biomass",
@@ -147,7 +148,7 @@
  "CZ": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "CZ: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "CZ: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:00+00:00",
   "names": [
    "Biomass",
@@ -179,6 +180,7 @@
  "DE": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "DE: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503",
   "last_ok": "2026-12-24T04:47+00:00",
   "names": [
    "Biomass",
@@ -212,8 +214,8 @@
   "cursor": "2021-01-01",
   "energinet": {
    "from": "2026-11-01",
-   "gen_days": 43,
-   "last": "2026-12-23",
+   "gen_days": 44,
+   "last": "2026-12-24",
    "load_days": 1,
    "owned": {
     "2026-11-04": {
@@ -340,24 +342,27 @@
      "gen": 57847.0
     },
     "2026-12-22": {
-     "gen": 75222.0,
-     "load": 129821.0
+     "gen": 75222.0
     },
     "2026-12-23": {
-     "gen": 119403.0
+     "gen": 119403.0,
+     "load": 111620.0
+    },
+    "2026-12-24": {
+     "gen": 106586.0
     }
    },
-   "updated": "2026-12-24T05:45+00:00"
+   "updated": "2026-12-25T05:27+00:00"
   },
   "entsoe": {
    "from": "2026-10-25",
    "gen_days": 10,
-   "last": "2026-12-23",
-   "load_days": 55,
-   "updated": "2026-12-24T05:45+00:00"
+   "last": "2026-12-24",
+   "load_days": 57,
+   "updated": "2026-12-25T05:27+00:00"
   },
   "history_complete": true,
-  "last_error": "DK: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 502",
+  "last_error": "DK: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:02+00:00",
   "names": [
    "Biomass",
@@ -384,7 +389,7 @@
  "EE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "EE: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503",
+  "last_error": "EE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:02+00:00",
   "names": [
    "Battery",
@@ -411,7 +416,7 @@
  "ES": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "ES: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "ES: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:04+00:00",
   "names": [
    "Battery",
@@ -443,7 +448,7 @@
  "EU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "EU: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "EU: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T02:57+00:00",
   "names": [
    "Battery",
@@ -481,7 +486,7 @@
  "FI": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "FI: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503",
+  "last_error": "FI: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:02+00:00",
   "names": [
    "Battery",
@@ -511,7 +516,7 @@
  "FR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "FR: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503",
+  "last_error": "FR: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:03+00:00",
   "names": [
    "Battery",
@@ -552,7 +557,7 @@
   "cursor": "2021-01-01",
   "history_complete": true,
   "last_error": "GB: Elexon – 5 dób bez danych (28.11–02.12), choć nowsze doby już przychodzą (od 03.12) – źródło nie uzupełniło przerwy; ostatnia pełna doba przed przerwą 26.11",
-  "last_ok": "2026-12-24T05:39+00:00",
+  "last_ok": "2026-12-25T05:23+00:00",
   "method": "fuelhh",
   "names": [
    "BIOMASS",
@@ -610,7 +615,7 @@
  "GR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "GR: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "GR: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:03+00:00",
   "names": [
    "Battery",
@@ -635,7 +640,7 @@
  "HR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "HR: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "HR: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T02:59+00:00",
   "names": [
    "Battery",
@@ -666,6 +671,7 @@
  "HU": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "HU: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:11+00:00",
   "names": [
    "Biomass",
@@ -700,7 +706,7 @@
  "IE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "IE: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503",
+  "last_error": "IE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:05+00:00",
   "names": [
    "Cross border electricity trading",
@@ -754,6 +760,7 @@
  "IT": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "IT: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:11+00:00",
   "names": [
    "Battery",
@@ -795,7 +802,7 @@
  "LT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "LT: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503",
+  "last_error": "LT: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:05+00:00",
   "names": [
    "Battery",
@@ -822,7 +829,7 @@
  "LU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "LU: błąd pobierania produkcji 2026-12-12..2026-12-23: HTTP 503",
+  "last_error": "LU: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:06+00:00",
   "names": [
    "Biomass",
@@ -845,6 +852,7 @@
  "LV": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "LV: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503",
   "last_ok": "2026-12-24T04:45+00:00",
   "names": [
    "Battery",
@@ -869,13 +877,13 @@
   "cursor": "2021-01-01",
   "entsoe": {
    "from": "2026-09-01",
-   "gen_days": 102,
-   "last": "2026-12-23",
-   "load_days": 102,
-   "updated": "2026-12-24T05:45+00:00"
+   "gen_days": 103,
+   "last": "2026-12-24",
+   "load_days": 103,
+   "updated": "2026-12-25T05:27+00:00"
   },
   "history_complete": true,
-  "last_error": "NL: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "NL: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:04+00:00",
   "names": [
    "Biomass",
@@ -905,6 +913,7 @@
  "NO": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "NO: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:12+00:00",
   "names": [
    "Biomass",
@@ -932,6 +941,7 @@
  "PL": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "PL: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503",
   "last_ok": "2026-12-24T04:53+00:00",
   "names": [
    "Battery",
@@ -964,7 +974,7 @@
  "PT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "PT: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "PT: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:08+00:00",
   "names": [
    "Biomass",
@@ -991,7 +1001,7 @@
  "RO": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "RO: błąd pobierania produkcji 2026-12-12..2026-12-23: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "RO: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:09+00:00",
   "names": [
    "Battery",
@@ -1029,6 +1039,7 @@
  "SE": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "SE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:10+00:00",
   "names": [
    "Cross border electricity trading",
@@ -1050,6 +1061,7 @@
  "SI": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "SI: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:10+00:00",
   "names": [
    "Biomass",
@@ -1077,6 +1089,7 @@
  "SK": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "SK: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:09+00:00",
   "names": [
    "Biomass",
@@ -1116,9 +1129,10 @@
    "gen_days": 0,
    "last": null,
    "load_days": 0,
-   "updated": "2026-12-24T05:44+00:00"
+   "updated": "2026-12-25T05:26+00:00"
   },
   "history_complete": true,
+  "last_error": "UK: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503",
   "last_ok": "2026-12-23T03:13+00:00",
   "names": [
    "Biomass",
