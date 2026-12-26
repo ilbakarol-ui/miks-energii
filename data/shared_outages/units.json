@@ -56,6 +56,17 @@
 },
 {
 "zone": "FR",
+"unit": "CRUAS 2",
+"psr": "nuclear",
+"nominal_mw": 915,
+"unavail_mw": 915,
+"start": "2026-12-25T17:00:00+00:00",
+"end": "2026-12-31T13:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
 "unit": "BLAYAIS 1",
 "psr": "nuclear",
 "nominal_mw": 910,
@@ -116,7 +127,7 @@
 "nominal_mw": 880,
 "unavail_mw": 880,
 "start": "2026-12-20T23:42:00+00:00",
-"end": "2026-12-26T08:00:00+00:00",
+"end": "2026-12-26T19:00:00+00:00",
 "now": true,
 "kind": "awaryjne"
 },
@@ -151,17 +162,6 @@
 "start": "2026-12-22T19:15:00+00:00",
 "end": "2026-12-31T23:00:00+00:00",
 "now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "CRUAS 2",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 915,
-"start": "2026-12-25T17:00:00+00:00",
-"end": "2026-12-31T13:00:00+00:00",
-"now": false,
 "kind": "planowe"
 },
 {
@@ -258,8 +258,8 @@
 "psr": "nuclear",
 "nominal_mw": 905,
 "unavail_mw": 125,
-"start": "2026-12-26T22:00:00+00:00",
-"end": "2026-12-27T00:00:00+00:00",
+"start": "2026-12-27T15:30:00+00:00",
+"end": "2026-12-27T17:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
