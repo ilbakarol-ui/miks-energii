@@ -96,6 +96,7 @@ def update(log: list, afternoon: bool = False) -> dict:
     else:
         steps += [("PSE", lambda: pse.update(log)), ("ERA5", lambda: pl_weather.update_history(log)), ("kurs NBP", lambda: update_eurpln(log, today)),
                   ("paliwa", lambda: fuel.update(log))]
+        steps.append(("luki cen", lambda: pl_market.fill_price_gaps(log, (today - dt.timedelta(days=75)).isoformat())))
         if token:
             steps.append(("niedostępności", lambda: update_outages(log)))
     res = {}

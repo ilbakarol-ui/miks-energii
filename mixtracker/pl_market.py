@@ -193,6 +193,31 @@ def write(new: pd.DataFrame) -> int:
     return n
 
 
+def fill_price_gaps(log: list, since: str, fetch=None) -> int:
+    """Doby bez ceny PL w ENTSO-E (np. 20.11.2026) uzupełniane ceną SDAC z PSE (csdac-pln), przeliczoną kursem NBP."""
+    from . import pse
+    fetch = fetch or pse.get
+    d = read(4)
+    if d.empty or "price" not in d:
+        return 0
+    loc = d.index.tz_convert(TZ).strftime("%Y-%m-%d")
+    n = d.price.groupby(loc).agg(["count", "size"])
+    last = loc[d.price.notna()].max()
+    miss = [x for x in n.index[(n["count"] < 20) & (n["size"] >= 23)] if since <= x < last]
+    parts = []
+    for x in miss:
+        q = pd.DataFrame(fetch("csdac-pln", f"business_date eq '{x}'"))
+        if q.empty:
+            continue
+        s = pd.Series(q.csdac_pln.astype(float).to_numpy(), index=pd.to_datetime(q.dtime_utc, utc=True, format="mixed") - pd.Timedelta(minutes=15))
+        day = dt.date.fromisoformat(x)
+        parts.append(_hourly(s) / float(nbp_eur(day - dt.timedelta(days=1), day).iloc[-1]))
+    if parts:
+        write(pd.DataFrame({"price": pd.concat(parts)}))
+        log.append(f"Cena PL z PSE zamiast ENTSO-E: {', '.join(miss)}")
+    return len(parts)
+
+
 def update(log: list, since: str | None = None, client=None, today: dt.date | None = None) -> dict:
     token = os.environ.get("ENTSOE_TOKEN", "").strip()
     if client is None and not token:
@@ -207,13 +232,17 @@ def update(log: list, since: str | None = None, client=None, today: dt.date | No
     return {"rows": len(df), "files": n, "seconds": round(time.time() - t0), "requests": getattr(client, "requests_made", None)}
 
 
-def backfill(log: list, since: str, workers: int = 4, today: dt.date | None = None) -> dict:
-    """Historia: lata pobierane równolegle, każdy wątek ma własnego klienta."""
+def backfill(log: list, since: str, workers: int = 4, today: dt.date | None = None, year: int | None = None) -> dict:
+    """Historia: kawałki pobierane równolegle, każdy wątek ma własnego klienta. year – tylko ten rok UTC (osobne zadania)."""
     from concurrent.futures import ThreadPoolExecutor
     token = os.environ["ENTSOE_TOKEN"].strip()
     today = today or dt.datetime.now(dt.timezone.utc).date()
     t0 = time.time()
-    jobs = list(chunks(dt.date.fromisoformat(since), today + dt.timedelta(days=2), 366))
+    end = today + dt.timedelta(days=2)
+    if year:
+        jobs = list(chunks(dt.date(year, 1, 1), min(dt.date(year + 1, 1, 2), end), 92))
+    else:
+        jobs = list(chunks(dt.date.fromisoformat(since), end, 366))
 
     def one(j):
         lg: list = []
@@ -223,6 +252,8 @@ def backfill(log: list, since: str, workers: int = 4, today: dt.date | None = No
     with ThreadPoolExecutor(workers) as ex:
         for (df, lg), j in zip(ex.map(one, jobs), jobs):
             log += lg
+            if year and not df.empty:
+                df = df[df.index.year == year]
             if not df.empty:
                 files += write(df)
                 rows += len(df)
@@ -233,9 +264,10 @@ def backfill(log: list, since: str, workers: int = 4, today: dt.date | None = No
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="since", default=None)
+    ap.add_argument("--year", type=int, default=None)
     a = ap.parse_args(argv)
     log: list = []
-    print(backfill(log, a.since) if a.since else update(log))
+    print(backfill(log, a.since, year=a.year) if a.since or a.year else update(log))
     print("\n".join(log))
 
 

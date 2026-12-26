@@ -130,3 +130,16 @@ def test_block_is_json_and_survives_partial_failure(tmp_path, monkeypatch):
     out = trader.block([], ttf=pd.Series(dtype=float))
     json.dumps(out, allow_nan=False)
     assert out["today"]["days"] and out["capture"]["sources"] and not out["errors"], out["errors"]
+
+
+def test_price_gap_from_pse(tmp_path, monkeypatch):
+    monkeypatch.setattr(pl_market, "HOURLY", tmp_path)
+    monkeypatch.setattr(pl_market, "nbp_eur", lambda a, b: pd.Series([4.0]))
+    f = frame(5)[["price", "load"]]
+    day = f.index.tz_convert(trader.TZ).strftime("%Y-%m-%d") == "2026-03-03"
+    f.loc[day, "price"] = np.nan
+    pl_market.write(f)
+    q = [{"dtime_utc": str(t + pd.Timedelta(minutes=15))[:19], "csdac_pln": 400.0} for t in pd.date_range(f.index[day][0], periods=96, freq="15min")]
+    log = []
+    assert pl_market.fill_price_gaps(log, "2026-01-01", fetch=lambda ep, flt: q if "2026-03-03" in flt else []) == 1
+    assert pl_market.read().price[day].tolist() == [100.0] * 24 and "2026-03-03" in log[0]
