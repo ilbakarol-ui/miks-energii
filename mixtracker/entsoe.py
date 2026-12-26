@@ -171,6 +171,57 @@ class Client:
         raise EntsoeError(last or "błąd ENTSO-E")
 
 
+# B-20261224-1: strefy cenowe (config/price_zones.csv, cc_by) -> kod EIC do cen day-ahead (dokument A44)
+PRICE_EIC = {"AT": "10YAT-APG------L", "BE": "10YBE----------2", "CH": "10YCH-SWISSGRIDZ", "CZ": "10YCZ-CEPS-----N",
+             "DE-LU": "10Y1001A1001A82H", "DK1": "10YDK-1--------W", "DK2": "10YDK-2--------M", "FR": "10YFR-RTE------C",
+             "HU": "10YHU-MAVIR----U", "IT-North": "10Y1001A1001A73I", "NL": "10YNL----------L", "NO2": "10YNO-2--------T",
+             "PL": "10YPL-AREA-----S", "SE4": "10Y1001A1001A47J", "SI": "10YSI-ELES-----O"}
+
+
+def parse_prices(text: str) -> pd.Series:
+    """Ceny EUR/MWh z dokumentu A44 (indeks UTC). Gdy dokument ma kilka aukcji (classificationSequence), brana jest pierwsza;
+    krzywa A03: brakujące pozycje = cena z poprzedniej. Szeregi w innej walucie są pomijane."""
+    root = ET.fromstring(text)
+    if "Acknowledgement" in _strip(root.tag):
+        if _text(root, "Reason/code") == "999":
+            return pd.Series(dtype=float)
+        raise EntsoeError(f"ENTSO-E: {(_text(root, 'Reason/text') or '')[:200]}")
+    parts = []
+    for ts in root:
+        if _strip(ts.tag) != "TimeSeries" or (_text(ts, "currency_Unit.name") or "EUR") != "EUR":
+            continue
+        seq = int(_text(ts, "classificationSequence_AttributeInstanceComponent.position") or 1)
+        for per in ts:
+            step = RES.get(_text(per, "resolution") or "") if _strip(per.tag) == "Period" else None
+            if step is None:
+                continue
+            start, end = pd.Timestamp(_text(per, "timeInterval/start")), pd.Timestamp(_text(per, "timeInterval/end"))
+            vals = pd.Series(np.nan, index=pd.date_range(start, end, freq=f"{step}min", inclusive="left"))
+            for pt in per:
+                pos, p = (_text(pt, "position"), _text(pt, "price.amount")) if _strip(pt.tag) == "Point" else (None, None)
+                if pos and p is not None and 1 <= int(pos) <= len(vals):
+                    vals.iloc[int(pos) - 1] = float(p)
+            parts.append((seq, vals.ffill() if (_text(ts, "curveType") or "A01") == "A03" else vals))
+    if not parts:
+        return pd.Series(dtype=float)
+    first = min(q for q, _ in parts)
+    s = pd.concat([v for q, v in parts if q == first])
+    s = s[~s.index.duplicated(keep="last")].sort_index()
+    s.index = s.index.tz_convert("UTC") if s.index.tz is not None else s.index.tz_localize("UTC")
+    return s
+
+
+def fetch_prices(client: Client, zone: str, tz: str, a: dt.date, b: dt.date) -> pd.Series:
+    """Ceny day-ahead strefy na doby lokalne [a, b]; pusta seria, gdy strefy nie ma w PRICE_EIC."""
+    if zone not in PRICE_EIC:
+        return pd.Series(dtype=float)
+    s = pd.Timestamp(a).tz_localize(tz).tz_convert("UTC")
+    e = (pd.Timestamp(b) + pd.Timedelta(days=1)).tz_localize(tz).tz_convert("UTC")
+    ser = parse_prices(client.get({"documentType": "A44", "in_Domain": PRICE_EIC[zone], "out_Domain": PRICE_EIC[zone],
+                                   "periodStart": s.strftime("%Y%m%d%H%M"), "periodEnd": e.strftime("%Y%m%d%H%M")}))
+    return ser[(ser.index >= s) & (ser.index < e)]
+
+
 def _period(a: dt.date, b: dt.date, tz: str) -> tuple[str, str]:
     """Doby lokalne [a, b] jako okres UTC dla API (z 1 h zapasu po obu stronach)."""
     s = pd.Timestamp(a).tz_localize(tz).tz_convert("UTC") - pd.Timedelta(hours=1)
@@ -350,3 +401,92 @@ def update(settings: dict, log: list, budget_minutes: float = 15, client: Client
         res[code] = (n_load, n_gen)
         store.write_state(state)
     return res
+
+
+# B-20261225-1: obszary ENTSO-E (EIC) krajów, które na co dzień idą z Energy-Charts. Używane tylko dla dób,
+# których Energy-Charts nie podał; gdy wróci, nocne pobranie (10 dni wstecz) nadpisuje je jak zwykle.
+ZAPAS = {"AT": "10YAT-APG------L", "BE": "10YBE----------2", "BG": "10YCA-BULGARIA-R", "HR": "10YHR-HEP------M",
+         "CY": "10YCY-1001A0003J", "CZ": "10YCZ-CEPS-----N", "EE": "10Y1001A1001A39I", "FI": "10YFI-1--------U",
+         "FR": "10YFR-RTE------C", "GR": "10YGR-HTSO-----Y", "ES": "10YES-REE------0", "IE": "10YIE-1001A00010",
+         "LT": "10YLT-1001A0008Q", "LU": "10YLU-CEGEDEL-NQ", "LV": "10YLV-1001A00074", "DE": "10Y1001A1001A83F",
+         "PL": "10YPL-AREA-----S", "PT": "10YPT-REN------W", "RO": "10YRO-TEL------P", "SK": "10YSK-SEPS-----K",
+         "SI": "10YSI-ELES-----O", "SE": "10YSE-1--------K", "HU": "10YHU-MAVIR----U", "IT": "10YIT-GRTN-----B",
+         "NO": "10YNO-0--------C", "CH": "10YCH-SWISSGRIDZ"}
+
+
+def _missing(df: pd.DataFrame, days, min_cov: float) -> list:
+    ok = df["cov"].reindex(days).fillna(0) >= min_cov
+    return [d for d in days if not ok[d]]
+
+
+def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Client | None = None,
+              max_days: int = 10) -> dict:
+    """Doby (do 10 wstecz), których Energy-Charts nie podał, z ENTSO-E: produkcja i zużycie; UE-27 = suma krajów.
+    Nie zmienia dób już pobranych. Zwraca {kod: liczba uzupełnionych dób}."""
+    token = os.environ.get("ENTSOE_TOKEN", "").strip()
+    if client is None and not token:
+        return {}
+    client = client or Client(token, retries=2, timeout=60)
+    t_end = time.monotonic() + budget_minutes * 60
+    min_cov, countries, res, fails = settings["min_day_coverage"], store.load_countries(), {}, 0
+    state = store.read_state()
+
+    def mark(code, days):          # Energy-Charts po powrocie zastępuje te doby (update.save)
+        st = state.setdefault(code, {})
+        st["zapas_dni"] = sorted(set(st.get("zapas_dni", [])) | {pd.Timestamp(d).strftime("%Y-%m-%d") for d in days})
+    cols = ["cov"] + DETAIL_KEYS + ["storage_charge", "load"]
+    for c in countries:
+        code = c["code"]
+        if code not in ZAPAS or not store.has_daily(c):
+            continue
+        df = store.read_daily(code)
+        yesterday = dt.datetime.now(ZoneInfo(c["tz"])).date() - dt.timedelta(days=1)
+        miss = _missing(df, pd.date_range(yesterday - dt.timedelta(days=max_days - 1), yesterday), min_cov)
+        miss = [d for d in miss if d > df.index[df["cov"].fillna(0) >= min_cov].max()]   # tylko koniec serii, nie luki w środku
+        if not miss:
+            continue
+        if fails >= 3 or time.monotonic() > t_end:
+            break
+        try:
+            new = fetch_days(client, ZAPAS[code], c["tz"], miss[0].date(), miss[-1].date(), ["load", "generation"], min_cov)
+        except Exception as e:
+            fails += 1
+            log.append(f"{code}: zapas ENTSO-E: {type(e).__name__}: {e}"[:200])
+            continue
+        fails = 0
+        if "cov" not in new or "load" not in new:
+            continue
+        good = [d for d in miss if (new["cov"].get(d) or 0) >= min_cov and pd.notna(new["load"].get(d))]
+        if good:
+            df = df.reindex(df.index.union(good))
+            df.loc[good, cols] = new.reindex(columns=cols).loc[good].to_numpy()
+            df.index.name = "date"
+            store.write_daily(code, df)
+            res[code] = len(good)
+            mark(code, good)
+    if res:
+        eu_days = _fill_eu(countries, min_cov, max_days)
+        if eu_days:
+            res["EU"] = len(eu_days)
+            mark("EU", eu_days)
+        store.write_state(state)
+        log.append("Zastępczo z ENTSO-E (Energy-Charts bez danych): "
+                   + ", ".join(f"{k} {doby(v)}" for k, v in sorted(res.items())))
+    return res
+
+
+def _fill_eu(countries, min_cov: float, max_days: int) -> list:
+    """UE-27 jako suma krajów (różnica wobec Energy-Charts 20–22.12.2026: do 1,1%); tylko doby z kompletem krajów."""
+    eu = store.read_daily("EU")
+    last = eu.index[eu["cov"].fillna(0) >= min_cov].max()
+    fr = {c["code"]: store.read_daily(c["code"]) for c in countries if c["group"] == "UE" and store.has_daily(c)}
+    cols, n = DETAIL_KEYS + ["storage_charge", "load"], []
+    for d in pd.date_range(last + pd.Timedelta(days=1), last + pd.Timedelta(days=max_days)):
+        if any(d not in f.index or not f.at[d, "cov"] >= min_cov or pd.isna(f.at[d, "load"]) for f in fr.values()):
+            break
+        eu.loc[d, cols] = sum(f.loc[d, cols].astype(float).fillna(0) for f in fr.values())
+        eu.loc[d, "cov"] = 1.0
+        n.append(d)
+    if n:
+        store.write_daily("EU", eu.sort_index())
+    return n

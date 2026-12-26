@@ -39,6 +39,29 @@ def _run_info() -> dict:
     return {"commit": subj, "czas": when, "przebieg": "popołudniowy" if "(popołudnie)" in subj else "poranny"}
 
 
+def _pl(x, n=1):
+    return f"{x:.{n}f}".replace(".", ",")
+
+
+def ready_sentences(brief: dict, today: dt.date) -> dict:
+    """B-20261225-2: gotowe zdania z jednostką i datą – wiadomość cytuje je zamiast przeliczać liczby samodzielnie."""
+    out = {}
+    z = brief.get("UE_load") or {}
+    if z.get("biezacy") and z.get("rok_temu"):
+        out["zuzycie"] = (f'Zużycie prądu w UE-27 w {brief.get("tydzien")}: {_pl(z["biezacy"] / 1000)} TWh '
+                          f'({_pl(100 * (z["biezacy"] / z["rok_temu"] - 1)).replace("-", "−")}% r/r).')
+    d = brief.get("ceny_dzien")
+    want = brief.get("ceny_oczekiwany_dzien") or today.isoformat()
+    if d and d < want:
+        out["ceny"] = (f"Cen day-ahead na {want[8:10]}.{want[5:7]} nie ma w żadnej strefie; najnowsze są z "
+                       f"{d[8:10]}.{d[5:7]}.")
+    ref = brief.get("dane_do")
+    if ref and (today - dt.date.fromisoformat(ref)).days > 2:
+        n = (today - dt.date.fromisoformat(ref)).days
+        out["stare_dane"] = f"Uwaga: produkcja i zużycie kończą się na {ref[8:10]}.{ref[5:7]} ({n} dni temu)."
+    return out
+
+
 def main(out: Path):
     out.mkdir(parents=True, exist_ok=True)
     settings = store.load_settings()
@@ -126,6 +149,7 @@ def main(out: Path):
             brief["pogoda_do_prognoz"] = {"wydanie": m.get("issued"), "kraje": m.get("countries"), "bez": m.get("missing", [])}
         except Exception:
             pass
+    brief["zdania"] = ready_sentences(brief, dt.date.today())
     (out / "brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(brief, ensure_ascii=False, indent=1))
 

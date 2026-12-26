@@ -203,6 +203,7 @@ def refresh_afternoon_prices_note(data_dir=None, today: dt.date | None = None) -
     return True
 
 
+LATE_BUDGET_MIN = 45       # B-20261224-3: limit dociągania krajów po południu
 STALE_PREFIX = "> Nieaktualne:"
 
 
@@ -258,6 +259,13 @@ def main(argv=None):
     if args.afternoon:
         kw = {"retries": 0} if args.no_retry else {}
         run = update.update_prices_ahead(settings, args.budget, only_missing=args.only_missing, **kw)
+        if not args.only_missing:
+            # B-20261224-3: kraje, których nocny przebieg nie pobrał (awaria Energy-Charts), dociągane po południu
+            late = update.late_countries()
+            if late:
+                more = update.update_all(settings, LATE_BUDGET_MIN, late, recent_only=True)
+                run["log"] += [f"dociąganie po nocnym przebiegu: {', '.join(late)}"] + more["log"]
+                run["requests"] += more["requests"]
     elif not args.skip_fetch:
         run = update.update_all(settings, args.budget, only)
     # B-20261027-1: przy komplecie cen drugi przebieg nie nadpisuje podsumowania z 12:37 (strona i tak jest budowana – Pages)
@@ -284,6 +292,12 @@ def main(argv=None):
             energinet.update({**settings, "energinet": conf}, run.setdefault("log", []))
         except Exception as e:
             run.setdefault("log", []).append(f"Energinet: {type(e).__name__}: {e}"[:300])
+    # B-20261225-1: doby, których Energy-Charts nie podał (awaria 23–25.12.2026) – z ENTSO-E; także po południu
+    if not only and (args.afternoon or not args.skip_fetch):
+        try:
+            entsoe.fill_gaps(settings, run.setdefault("log", []))
+        except Exception as e:
+            run.setdefault("log", []).append(f"Zapas ENTSO-E: {type(e).__name__}: {e}"[:300])
     # niedostępność elektrowni (ENTSO-E A80) – wspólne dane dla dashboardu „Gaz UE” (data/shared_outages)
     if not args.skip_fetch and not only and settings.get("outages"):
         try:

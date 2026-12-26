@@ -11,13 +11,14 @@ ponownie w ramach backfillu.
 from __future__ import annotations
 
 import datetime as dt
+import os
 import time
 from zoneinfo import ZoneInfo
 
 import numpy as np
 import pandas as pd
 
-from . import forecast, prices, store
+from . import entsoe, forecast, prices, store
 from .energycharts import Client, FetchError, parse_public_power, to_daily, unknown_names
 
 
@@ -59,6 +60,35 @@ class _Outage:
         return (f"ceny: Energy-Charts niedostępne ({self.err}) dla {self.n} stref z rzędu – pominięto strefy od {zone}; "
                 "uzupełni następny przebieg")
 
+
+
+DEGRADED = {"max_retries": 1, "timeout": 60.0}
+
+
+class _Degraded:
+    """B-20261224-2: w nocy 24.12 Energy-Charts działało tylko chwilami. Każdy kraj to 4 próby po 180 s, więc 15 nieudanych
+    krajów zajęło prawie cały limit 240 min, a 12 nie doczekało się próby. Po PRICE_OUTAGE_ZONES krajach z rzędu z błędem
+    5xx albo sieci kolejne dostają jedną próbę z limitem 60 s; pierwszy sukces przywraca zwykłe ustawienia."""
+
+    def __init__(self, client):
+        self.client, self.outage = client, _Outage()
+        self.normal = {k: getattr(client, k) for k in DEGRADED if hasattr(client, k)}
+
+    def _set(self, values):
+        for k in self.normal:
+            setattr(self.client, k, values[k])
+
+    def result(self, ok: bool, err: str = ""):
+        if ok:
+            self.outage = _Outage()
+            self._set(self.normal)
+            return
+        self.outage.fail(err.split(": ", 2)[-1])          # „KOD: błąd pobierania … a..b: <błąd>”
+        if self.outage.down:
+            self._set(DEGRADED)
+
+    def close(self):
+        self._set(self.normal)
 
 
 def _today(tz: str) -> dt.date:
@@ -203,8 +233,20 @@ def _cursor(st: dict, df: pd.DataFrame, zones: list[dict], c: dict) -> dt.date:
     return ec
 
 
+def late_countries() -> list[str]:
+    """B-20261224-3: kraje z Energy-Charts, które mają dane, ale bez wczorajszej doby."""
+    out = []
+    for c in store.load_countries():
+        df = store.read_daily(c["code"]) if c["ec"] else None
+        if df is not None and not df.empty and df["cov"].notna().any():
+            last = df.index[df["cov"].fillna(0) > 0].max()
+            if pd.isna(last) or last.date() < _today(c["tz"]) - dt.timedelta(days=1):
+                out.append(c["code"])
+    return out
+
+
 def update_all(settings: dict, budget_minutes: float | None = None, only: list[str] | None = None,
-               client: Client | None = None, with_forecasts: bool = True) -> dict:
+               client: Client | None = None, with_forecasts: bool = True, recent_only: bool = False) -> dict:
     countries = [c for c in store.load_countries() if c["ec"]]
     if only:
         countries = [c for c in countries if c["code"] in only]
@@ -221,9 +263,18 @@ def update_all(settings: dict, budget_minutes: float | None = None, only: list[s
 
     def save(c, new, names, zd):
         code = c["code"]
+        st = state.setdefault(code, {})
+        if st.get("zapas_dni") and not new.empty:
+            # B-20261225-1: doba zastępcza z ENTSO-E ustępuje Energy-Charts także przy nieco gorszym pokryciu (ma ceny i saldo)
+            back_days = [d for d in new.index[new["cov"].fillna(0) >= settings["min_day_coverage"]]
+                         if d.strftime("%Y-%m-%d") in st["zapas_dni"]]
+            data[code] = data[code].drop(index=[d for d in back_days if d in data[code].index])
+            left = [d for d in st["zapas_dni"] if pd.Timestamp(d) not in back_days]
+            st.pop("zapas_dni")
+            if left:
+                st["zapas_dni"] = left
         data[code] = store.merge_daily(data[code], new)
         store.write_daily(code, data[code])
-        st = state.setdefault(code, {})
         if names:
             st["names"] = sorted(set(st.get("names", [])) | set(names))
             st["unknown"] = unknown_names(st["names"])
@@ -240,7 +291,9 @@ def update_all(settings: dict, budget_minutes: float | None = None, only: list[s
     weekly = dt.date.today().weekday() == settings["weekly_refetch_weekday"]
     back = settings["refetch_days_weekly"] if weekly else settings["refetch_days"]
     forecasts = {}
-    for c in countries:
+    slow = _Degraded(client)
+
+    def recent(c) -> bool:
         code = c["code"]
         df = data[code]
         yesterday = _today(c["tz"]) - dt.timedelta(days=1)
@@ -249,15 +302,23 @@ def update_all(settings: dict, budget_minutes: float | None = None, only: list[s
         start = (last - dt.timedelta(days=back)) if last else yesterday - dt.timedelta(days=35)
         st = state.setdefault(code, {})
         zones = zones_by_country.get(code, [])
+        all_ok = True
         for a, b in chunks(start, yesterday, settings["backfill_chunk_days"]):
+            n_log = len(log)
+            tried = budget.can_request()
             new, names, ok, zd = fetch_range(client, c, zones, a, b, settings, budget, log,
                                              price_ahead=2 if b == yesterday else 0)
             save(c, new, names, zd)
+            all_ok = all_ok and ok
             if ok:
+                slow.result(True)
                 st["last_ok"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")
                 st.pop("last_error", None)
-            elif budget.can_request():
-                st["last_error"] = log[-1] if log else "błąd"
+            elif len(log) > n_log:
+                slow.result(False, log[-1])
+                st["last_error"] = log[-1]
+            elif tried:
+                st["last_error"] = "błąd"
         if with_forecasts and settings.get("forecasts_energycharts", False) and code != "EU":
             try:
                 fc = forecast.update_country(client, c, state, log, budget.can_request)
@@ -266,6 +327,18 @@ def update_all(settings: dict, budget_minutes: float | None = None, only: list[s
             except Exception as e:  # prognozy są dodatkiem - błąd nie zatrzymuje przebiegu
                 log.append(f"{code}: błąd prognoz: {type(e).__name__}: {e}")
         store.write_state(state)
+        return all_ok
+
+    failed = [c for c in countries if not recent(c)]
+    if failed and budget.can_request():                  # B-20261224-2: druga próba po obejściu pozostałych krajów
+        failed = [c for c in failed if not recent(c)]
+    slow.close()
+    if failed:
+        log.append(f"Energy-Charts: bez świeżych danych po dwóch próbach albo z braku czasu: {', '.join(c['code'] for c in failed)}")
+
+    if recent_only:                                      # B-20261224-3: bez historii i naprawy luk (limit czasu popołudnia)
+        store.write_state(state)
+        return {"requests": client.requests_made, "log": log, "forecasts": sorted(forecasts)}
 
     # 2) historia wstecz (round-robin, aż do wyczerpania limitu czasu)
     target = dt.date(dt.date.today().year - settings["history_years"], 1, 1)
@@ -372,7 +445,7 @@ def _ahead_hours(ser, tz: str, day: dt.date) -> tuple[float, int | None]:
 
 def update_prices_ahead(settings: dict, budget_minutes: float | None = None, client: Client | None = None,
                         days_ahead: int = 1, retries: int = 2, retry_wait: float = 600,
-                        only_missing: bool = False) -> dict:
+                        only_missing: bool = False, entsoe_client=None) -> dict:
     """Przebieg popołudniowy: tylko ceny day-ahead stref (dziś i jutro - aukcja ok. 12:45 publikuje ceny
     na następny dzień). Bez produkcji, pogody i prognoz; jedno zapytanie na strefę."""
     client = client or Client(base_url=settings["energycharts_base_url"],
@@ -465,6 +538,7 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
                 _merge_zone(zone, zd)
                 if zone not in done:
                     done.append(zone)
+    done += _prices_entsoe([z for z in sorted(zones) if _last_price_day(z) < want[z]], zones, want, log, entsoe_client)
     missing = sorted(z for z in zones if _last_price_day(z) < want[z])
     if missing:
         log.append(f"BRAK cen day-ahead na jutro: {', '.join(missing)} ({len(missing)} z {len(zones)} stref; "
@@ -483,6 +557,41 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
         log.append("szczegóły braków: " + "; ".join(det))
     return {"requests": len(done) + extra, "log": log, "zones": done, "zones_all": all_zones,
             "only_missing": bool(only_missing), "missing_ahead": missing}
+
+
+def _prices_from(zone: str, today: dt.date) -> dt.date:
+    """Pierwsza brakująca doba ceny (najwyżej 10 dni wstecz), żeby po kilkudniowej awarii nie zostały luki."""
+    last = _last_price_day(zone).date()
+    return max(today - dt.timedelta(days=10), min(today, last + dt.timedelta(days=1)))
+
+
+def _prices_entsoe(late: list[str], tz_of: dict, want: dict, log: list, client=None) -> list[str]:
+    """B-20261224-1: strefy bez ceny na jutro w Energy-Charts – ta sama aukcja wprost z ENTSO-E (24.12: Energy-Charts HTTP 503,
+    0 z 15 stref, a ENTSO-E miało już ceny). Zwraca uzupełnione strefy; bez sekretu ENTSOE_TOKEN nic nie robi."""
+    token = os.environ.get("ENTSOE_TOKEN", "").strip()
+    if not late or (client is None and not token):
+        return []
+    client = client or entsoe.Client(token)
+    got, fails = [], 0
+    for z in late:
+        if fails >= PRICE_OUTAGE_ZONES:
+            log.append(f"ceny ENTSO-E: przerwane po {fails} błędach z rzędu (od {z})")
+            break
+        try:
+            ser = entsoe.fetch_prices(client, z, tz_of[z], _prices_from(z, _today(tz_of[z])), want[z].date())
+            zd = prices.zone_daily(ser, tz_of[z])
+        except Exception as e:
+            fails += 1
+            log.append(f"ceny ENTSO-E {z}: {type(e).__name__}: {e}"[:200])
+            continue
+        fails = 0
+        if not zd.empty:
+            _merge_zone(z, zd)
+        if _last_price_day(z) >= want[z]:
+            got.append(z)
+    if got:
+        log.append(f"ceny na jutro z ENTSO-E (brak w Energy-Charts): {', '.join(got)}")
+    return got
 
 
 def _merge_zone(zone: str, zd: pd.DataFrame):

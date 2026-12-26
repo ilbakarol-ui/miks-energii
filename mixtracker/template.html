@@ -725,6 +725,13 @@ const DATA = /*__DATA__*/null;
   const m = DATA.meta;
   $("stamp").textContent = `Dane do ${fdate(m.ref)} · wygenerowano ${m.generated.replace("T", " ").replace("Z", " UTC")}` +
     (m.run && m.run.kind === "popołudniowy" ? " (przebieg popołudniowy: ceny day-ahead na jutro)" : "");
+  // B-20261225-3: wiek danych liczony w przeglądarce, więc pasek pojawi się także wtedy, gdy przebiegi stoją
+  const ageD = Math.floor((Date.now() - new Date(m.ref + "T00:00:00Z")) / 864e5);
+  if (!m.demo && ageD > 2) {
+    $("demo").hidden = false;
+    $("demo").textContent = `Dane kończą się na ${fdate(m.ref)} (${ageD} dni temu), bo źródło nie podało nowszych. ` +
+      "Prognozy zużycia liczone są od tej daty, a ceny day-ahead mogą być starsze niż dzisiejsze.";
+  }
   if (m.demo) {
     $("demo").hidden = false;
     $("demo").textContent = "Podgląd na danych demonstracyjnych: dzienne wartości zostały wygenerowane z miesięcznych danych Eurostatu z losową zmiennością wiatru i słońca. Prawdziwe dane dzienne pojawią się po pierwszym przebiegu automatu.";
