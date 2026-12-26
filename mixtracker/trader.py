@@ -287,7 +287,7 @@ def backtest(d: pd.DataFrame, days: int = 45, leads=(1, 3, 5)) -> dict:
                 continue
             f = np.nanmean(c(g.resid_fc.to_numpy(float), g.h.to_numpy(float)))
             prev = (pd.Timestamp(x) - pd.Timedelta(days=L)).strftime("%Y-%m-%d")
-            if prev in dl.index and np.isfinite(f):
+            if prev in dl.index and np.isfinite(f) and dl.loc[prev, "count"] >= 23:
                 e.append(f - dl.loc[x, "mean"])
                 b.append(dl.loc[prev, "mean"] - dl.loc[x, "mean"])
         if e:
@@ -427,6 +427,11 @@ def res_models(d: pd.DataFrame, wx: pd.DataFrame, hist: pd.DataFrame) -> pd.Data
     kS = float((hs.solar * hs.ghi).sum() / (hs.ghi ** 2).sum())
     for m, q in wx.groupby("model"):
         w = pd.DataFrame({"model": m, "wind": np.clip(X(q) @ bw, 0, None), "solar": np.clip(kS * q.ghi.to_numpy(float), 0, None), "temp": q.temp}, index=q.index)
+        # modele różnią się systematycznie siłą wiatru – korekta na produkcji z ostatnich 2 tygodni (najwyżej ±40%)
+        for k in ("wind", "solar"):
+            j = pd.concat([w[k], d[k]], axis=1, keys=["m", "a"]).dropna()
+            if len(j) >= 120 and j.m.sum() > 0 and m != "n":
+                w[k] *= float(np.clip(j.a.sum() / j.m.sum(), 0.6, 1.4))
         out.append(w)
     return pd.concat(out)
 
