@@ -68,7 +68,7 @@ def test_ready_sentences():
          "UE_load": {"biezacy": 55694, "rok_temu": 52827}}
     z = ready_sentences(b, dt.date(2026, 12, 25))
     assert "55,7 TWh (5,4% r/r)" in z["zuzycie"]
-    assert z["ceny"].startswith("Cen day-ahead na 25.12 nie ma") and "z 24.12" in z["ceny"]
+    assert z["ceny"].startswith("Cen day-ahead na 25.12 w danych europejskich jeszcze nie ma") and "z 24.12" in z["ceny"]
     assert "22.12 (3 dni temu)" in z["stare_dane"]
     b.update(dane_do="2026-12-24", ceny_dzien="2026-12-25")
     assert set(ready_sentences(b, dt.date(2026, 12, 25))) == {"zuzycie"}

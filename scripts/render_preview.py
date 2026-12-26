@@ -53,7 +53,7 @@ def ready_sentences(brief: dict, today: dt.date) -> dict:
     d = brief.get("ceny_dzien")
     want = brief.get("ceny_oczekiwany_dzien") or today.isoformat()
     if d and d < want:
-        out["ceny"] = (f"Cen day-ahead na {want[8:10]}.{want[5:7]} nie ma w żadnej strefie; najnowsze są z "
+        out["ceny"] = (f"Cen day-ahead na {want[8:10]}.{want[5:7]} w danych europejskich jeszcze nie ma; najnowsze są z "
                        f"{d[8:10]}.{d[5:7]}.")
     ref = brief.get("dane_do")
     if ref and (today - dt.date.fromisoformat(ref)).days > 2:
