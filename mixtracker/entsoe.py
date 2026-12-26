@@ -178,9 +178,9 @@ PRICE_EIC = {"AT": "10YAT-APG------L", "BE": "10YBE----------2", "CH": "10YCH-SW
              "PL": "10YPL-AREA-----S", "SE4": "10Y1001A1001A47J", "SI": "10YSI-ELES-----O"}
 
 
-def parse_prices(text: str) -> pd.Series:
+def parse_prices(text: str, currency: str = "EUR") -> pd.Series:
     """Ceny EUR/MWh z dokumentu A44 (indeks UTC). Gdy dokument ma kilka aukcji (classificationSequence), brana jest pierwsza;
-    krzywa A03: brakujące pozycje = cena z poprzedniej. Szeregi w innej walucie są pomijane."""
+    krzywa A03: brakujące pozycje = cena z poprzedniej. Szeregi w walucie innej niż `currency` są pomijane."""
     root = ET.fromstring(text)
     if "Acknowledgement" in _strip(root.tag):
         if _text(root, "Reason/code") == "999":
@@ -188,7 +188,7 @@ def parse_prices(text: str) -> pd.Series:
         raise EntsoeError(f"ENTSO-E: {(_text(root, 'Reason/text') or '')[:200]}")
     parts = []
     for ts in root:
-        if _strip(ts.tag) != "TimeSeries" or (_text(ts, "currency_Unit.name") or "EUR") != "EUR":
+        if _strip(ts.tag) != "TimeSeries" or (_text(ts, "currency_Unit.name") or "EUR") != currency:
             continue
         seq = int(_text(ts, "classificationSequence_AttributeInstanceComponent.position") or 1)
         for per in ts:
