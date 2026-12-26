@@ -43,3 +43,11 @@ def _no_real_weather(monkeypatch, tmp_path):
         raise RuntimeError("sieć wyłączona w testach")
     monkeypatch.setattr(weather, "_get", no_network)
     monkeypatch.setattr(weather, "WEATHER", tmp_path / "weather_cache")
+
+
+@pytest.fixture(autouse=True)
+def _bez_sieci_polska(monkeypatch):
+    """D-20261226-1: testy przebiegu dziennego nie pobierają danych Polski ani nie liczą zakładek tradera (własne testy: test_trader.py)."""
+    from mixtracker import build, pl_daily
+    monkeypatch.setattr(pl_daily, "update", lambda log, afternoon=False: {})
+    monkeypatch.setattr(build, "_poland", lambda *a: {})
