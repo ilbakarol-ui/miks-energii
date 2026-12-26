@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from . import forecast, model, prices, storage_cap, store, trends, verify, weather, weather_tab
+from . import forecast, model, prices, storage_cap, store, trader, trends, verify, weather, weather_tab
 from .categories import DETAIL, DETAIL_KEYS, GROUPS, GROUP_KEYS
 
 TEMPLATE = Path(__file__).with_name("template.html")
@@ -404,6 +404,7 @@ def build(settings: dict, eurostat_df: pd.DataFrame | None = None, run_info: dic
                           {c["code"] for c in countries if c.get("group") == "UE"}),
         "factors": {k: v for k, v in trends.emission_factors().items() if v > 0},
         "control": control,
+        "pl": _poland(settings, folder, run_info),
     }
     return payload
 
@@ -511,6 +512,19 @@ def wind_tab(fcs: dict, winds: dict[str, pd.Series], n_years: int, min_years: in
     return out
 
 
+def _poland(settings: dict, folder, run_info) -> dict:
+    """D-20261226-1: zakładki tradera; przy danych testowych (folder) i błędzie – pusty blok, reszta strony działa."""
+    if folder is not None or not settings.get("poland", True):
+        return {}
+    log = (run_info or {}).get("log")
+    log = log if log is not None else []
+    try:
+        return trader.block(log)
+    except Exception as e:
+        log.append(f"Zakładki tradera: {type(e).__name__}: {e}"[:300])
+        return {}
+
+
 def _weather_tab(derived, fcs, codes, ref, n_years, min_years, settings) -> dict:
     """Zakładka „Pogoda” (weather_tab.py); jej błąd nie może zatrzymać budowy strony."""
     try:
@@ -613,6 +627,8 @@ def render(payload: dict, out_dir: Path | None = None, fragment: bool = False) -
     out_dir = out_dir or SITE
     out_dir.mkdir(parents=True, exist_ok=True)
     html = TEMPLATE.read_text(encoding="utf-8")
+    html = html.replace("<!--PL_TABS-->", TEMPLATE.with_name("template_pl.html").read_text(encoding="utf-8"))
+    html = html.replace("/*__PL_JS__*/", TEMPLATE.with_name("template_pl.js").read_text(encoding="utf-8"))
     data = json.dumps(payload, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     data = data.replace("</", "<\\/")
     html = html.replace("/*__DATA__*/null", data)

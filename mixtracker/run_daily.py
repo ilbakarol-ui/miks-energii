@@ -323,6 +323,13 @@ def main(argv=None):
             sensitivity.update(run.setdefault("log", []))
         except Exception as e:
             run.setdefault("log", []).append(f"Wrażliwość na temperaturę: {type(e).__name__}: {e}")
+    # D-20261226-1: godzinowe dane rynkowe Polski (zakładki tradera) – noc pełny zakres, popołudnie ceny, plan i pogoda
+    if not only and (args.afternoon or not args.skip_fetch) and settings.get("poland", True):
+        try:
+            from . import pl_daily
+            print("Polska:", pl_daily.update(run.setdefault("log", []), args.afternoon))
+        except Exception as e:
+            run.setdefault("log", []).append(f"Polska: {type(e).__name__}: {e}"[:300])
     es_df, es_err = (None, None) if args.skip_eurostat else eurostat.update(settings["history_years"])
     if args.skip_eurostat:
         import pandas as pd

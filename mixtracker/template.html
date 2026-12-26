@@ -31,6 +31,9 @@
   --neg: #f2a37f;
   --m1: #cde2fb; --m2: #9ec5f4; --m3: #6da7ec; --m4: #3987e5; --m5: #2a78d6; --m6: #1c5cab; --m7: #104281; --m8: #0d2f55;
   --dv-3: #a8312f; --dv-2: #e34948; --dv-1: #f3aaa9; --dv0: #e6e8e9; --dv1: #9ec5f4; --dv2: #3987e5; --dv3: #1c5cab;
+  --p-lignite: #9c4a00; --p-hard-coal: #e34948; --p-gas: #eb6834; --p-other: #e87ba4; --p-biomass: #008300; --p-hydro: #2a78d6; --p-storage: #6250d6;
+  --p-wind-onshore: #1baf7a; --p-wind-offshore: #0079a8; --p-solar: #eda100; --p-load: #4a535b; --p-resid: #134a66; --p-price: #134a66;
+  --p-de: #b3401f; --p-cz: #6250d6; --p-day: #eda100; --p-night: #2a78d6; --p-above: #7a1f5c;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -44,6 +47,9 @@
     --land: #20272c; --nodata: #3a434a; --neg: #c86a45;
     --m1: #173a66; --m2: #1c5cab; --m3: #256abf; --m4: #2a78d6; --m5: #3987e5; --m6: #6da7ec; --m7: #9ec5f4; --m8: #cde2fb;
     --dv-3: #f08a89; --dv-2: #c44a49; --dv-1: #6e3534; --dv0: #383d41; --dv1: #1f4a7c; --dv2: #3987e5; --dv3: #9ec5f4;
+    --p-lignite: #a5560a; --p-hard-coal: #e66767; --p-gas: #d95926; --p-other: #d55181; --p-biomass: #008300; --p-hydro: #3987e5; --p-storage: #9085e9;
+    --p-wind-onshore: #199e70; --p-wind-offshore: #2a9fd0; --p-solar: #c98500; --p-load: #b3bcc2; --p-resid: #8cc8e4; --p-price: #8cc8e4;
+    --p-de: #ef8a68; --p-cz: #9085e9; --p-day: #c98500; --p-night: #3987e5; --p-above: #c065a0;
     color-scheme: dark;
   }
 }
@@ -57,6 +63,9 @@
     --land: #20272c; --nodata: #3a434a; --neg: #c86a45;
     --m1: #173a66; --m2: #1c5cab; --m3: #256abf; --m4: #2a78d6; --m5: #3987e5; --m6: #6da7ec; --m7: #9ec5f4; --m8: #cde2fb;
     --dv-3: #f08a89; --dv-2: #c44a49; --dv-1: #6e3534; --dv0: #383d41; --dv1: #1f4a7c; --dv2: #3987e5; --dv3: #9ec5f4;
+  --p-lignite: #a5560a; --p-hard-coal: #e66767; --p-gas: #d95926; --p-other: #d55181; --p-biomass: #008300; --p-hydro: #3987e5; --p-storage: #9085e9;
+    --p-wind-onshore: #199e70; --p-wind-offshore: #2a9fd0; --p-solar: #c98500; --p-load: #b3bcc2; --p-resid: #8cc8e4; --p-price: #8cc8e4;
+    --p-de: #ef8a68; --p-cz: #9085e9; --p-day: #c98500; --p-night: #3987e5; --p-above: #c065a0;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -205,6 +214,20 @@ td.na, .na { color: var(--muted); }
 @media (max-width: 560px) { #x-kpis { grid-template-columns: 1fr; } }
 #x-table th.grp { text-align: center; color: var(--ink-2); font-weight: 600; border-bottom: 0; padding-bottom: 0; }
 [hidden] { display: none !important; }
+.plt { display: grid; gap: 28px; min-width: 0; }
+.stackg { display: grid; gap: 10px; }
+.brief { margin: 0; padding: 14px 18px 14px 34px; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
+.ro tbody tr { cursor: default; }
+.ro th[scope="row"] { font-weight: 500; font-size: 13.5px; color: var(--ink); }
+.ro thead th { white-space: normal; min-width: 58px; }
+.hbox { overflow-x: auto; }
+.hm { font-size: 12px; }
+.hm th, .hm td { padding: 4px 5px; text-align: center; border: 1px solid var(--surface); min-width: 30px; }
+.hm tbody tr { cursor: default; }
+.hm th:first-child { text-align: left; }
+.ctl2 { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { background: var(--surface); border: 1px solid var(--axis); border-radius: 8px; padding: 7px 12px; cursor: pointer; font-size: 14px; }
+.tabs { flex-wrap: wrap; }
 .method { display: grid; gap: 10px; max-width: 78ch; font-size: 14.5px; line-height: 1.55; }
 .method h3 { color: var(--ink); font-size: 17px; margin-top: 6px; }
 .method p, .method li { color: var(--ink-2); }
@@ -256,8 +279,8 @@ footer a, .notes a { color: var(--accent); }
 <div class="wrap">
   <header class="top">
     <div style="display:grid;gap:4px">
-      <span class="eyebrow">UE-27 · Norwegia · Szwajcaria · Wielka Brytania</span>
-      <h1>Miks energii w Europie</h1>
+      <span class="eyebrow">Polska i Europa · ceny, miks, prognozy</span>
+      <h1>Rynek energii elektrycznej</h1>
     </div>
     <p class="stamp" id="stamp"></p>
   </header>
@@ -265,10 +288,17 @@ footer a, .notes a { color: var(--accent); }
 
   <div class="controls" role="group" aria-label="Wybór kraju, okresu i zakładki">
     <div class="tabs" role="tablist" aria-label="Zakładki">
-      <button type="button" role="tab" id="tab-btn-mix" data-tab="mix" aria-selected="true" aria-controls="tab-mix">Miks i ceny</button>
-      <button type="button" role="tab" id="tab-btn-wind" data-tab="wind" aria-selected="false" aria-controls="tab-wind">Prognozy wiatru</button>
-      <button type="button" role="tab" id="tab-btn-wx" data-tab="wx" aria-selected="false" aria-controls="tab-wx">Pogoda</button>
-      <button type="button" role="tab" id="tab-btn-ver" data-tab="ver" aria-selected="false" aria-controls="tab-ver">Weryfikacja prognoz</button>
+      <button type="button" role="tab" id="tab-btn-today" data-tab="today" aria-selected="true" aria-controls="tab-today">Dziś</button>
+      <button type="button" role="tab" id="tab-btn-drivers" data-tab="drivers" aria-selected="false" aria-controls="tab-drivers">Cenotwórczość</button>
+      <button type="button" role="tab" id="tab-btn-plmix" data-tab="plmix" aria-selected="false" aria-controls="tab-plmix">Miks Polski</button>
+      <button type="button" role="tab" id="tab-btn-capture" data-tab="capture" aria-selected="false" aria-controls="tab-capture">Capture i profile</button>
+      <button type="button" role="tab" id="tab-btn-mix" data-tab="mix" aria-selected="false" aria-controls="tab-mix">Europa</button>
+      <button type="button" role="tab" id="tab-btn-wx" data-tab="wx" aria-selected="false" aria-controls="tab-wx">Pogoda i prognozy</button>
+    </div>
+    <div class="seg" id="wx-sub" role="group" aria-label="Widok prognoz" hidden>
+      <button type="button" data-w="wx">Pogoda i temperatura</button>
+      <button type="button" data-w="wind">Wiatr w krajach</button>
+      <button type="button" data-w="ver">Trafność prognoz</button>
     </div>
     <select id="country" aria-label="Kraj"></select>
     <div class="seg" id="period" role="group" aria-label="Okres">
@@ -279,6 +309,7 @@ footer a, .notes a { color: var(--accent); }
     <span class="period-label" id="period-label"></span>
   </div>
 
+<!--PL_TABS-->
   <div id="tab-mix" role="tabpanel" aria-labelledby="tab-btn-mix" style="display:grid;gap:28px">
 
   <div id="daily-part" style="display:grid;gap:28px">
@@ -433,7 +464,7 @@ footer a, .notes a { color: var(--accent); }
 
   </div>
 
-  <div id="tab-wind" role="tabpanel" aria-labelledby="tab-btn-wind" style="display:grid;gap:28px" hidden>
+  <div id="tab-wind" role="tabpanel" aria-labelledby="tab-btn-wx" style="display:grid;gap:28px" hidden>
     <section aria-labelledby="h-w">
       <div class="head">
         <h2 id="h-w">Prognoza produkcji z wiatru</h2>
@@ -555,7 +586,7 @@ footer a, .notes a { color: var(--accent); }
     </section>
   </div>
 
-  <div id="tab-ver" role="tabpanel" aria-labelledby="tab-btn-ver" style="display:grid;gap:28px" hidden>
+  <div id="tab-ver" role="tabpanel" aria-labelledby="tab-btn-wx" style="display:grid;gap:28px" hidden>
     <section aria-labelledby="h-v">
       <div class="head">
         <h2 id="h-v">Weryfikacja prognoz</h2>
@@ -1112,7 +1143,7 @@ const DATA = /*__DATA__*/null;
       });
       h += `<div class="r"><span><b>${esc(opts.totalLabel || "Produkcja")}</b></span><span><b>${(opts.fmt || energy)(t)}</b></span></div>`;
       if (opts.extra) h += opts.extra(i);
-      if (opts.line && isNum(opts.line.values[i])) h += `<div class="r"><span>${esc(opts.line.label)}</span><span>${energy(opts.line.values[i])}</span></div>`;
+      if (opts.line && opts.line.label && isNum(opts.line.values[i])) h += `<div class="r"><span>${esc(opts.line.label)}</span><span>${energy(opts.line.values[i])}</span></div>`;
       placeTip(tip, el, ((L + slot * i + slot) / W) * r.width, 10, h);
     };
     hit.addEventListener("pointermove", show);
@@ -2192,24 +2223,33 @@ const DATA = /*__DATA__*/null;
   document.querySelectorAll("#v-kind button").forEach((b) => b.addEventListener("click", () => { VS.k = b.dataset.k; store.set("vkind", VS.k); renderVer(); }));
 
   // ---------- zakładki ----------
-  let TAB = ["mix", "wind", "wx", "ver"].includes(store.get("tab", "mix")) ? store.get("tab", "mix") : "mix";
+/*__PL_JS__*/
+  const TABS = ["today", "drivers", "plmix", "capture", "mix", "wind", "wx", "ver"], HAS_PL = !!(PL.today || PL.mix);
+  const WXT = ["wx", "wind", "ver"];
+  let TAB = store.get("tab2", HAS_PL ? "today" : "mix");
+  if (!TABS.includes(TAB) || (PLR[TAB] && !HAS_PL)) TAB = "mix";
+  if (codes.includes(hash)) TAB = "mix";
   if (hash === "WIATR") TAB = "wind";
   if (hash === "WERYFIKACJA") TAB = "ver";
   if (hash === "POGODA") TAB = "wx";
   function setTab(t) {
-    TAB = t; store.set("tab", t);
-    document.querySelectorAll(".tabs button").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.tab === t)));
-    $("tab-mix").hidden = t !== "mix";
-    $("tab-wind").hidden = t !== "wind";
-    $("tab-wx").hidden = t !== "wx";
-    $("tab-ver").hidden = t !== "ver";
+    TAB = t; store.set("tab2", t);
+    if (WXT.includes(t)) store.set("wxsub", t);
+    document.querySelectorAll(".tabs button").forEach((b) => { b.hidden = !!PLR[b.dataset.tab] && !HAS_PL; b.setAttribute("aria-selected", String(b.dataset.tab === t || (b.dataset.tab === "wx" && WXT.includes(t)))); });
+    document.querySelectorAll("#wx-sub button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.w === t)));
+    TABS.forEach((k) => { $("tab-" + k).hidden = k !== t; });
+    $("wx-sub").hidden = !WXT.includes(t);
+    $("country").hidden = !!PLR[t];
     $("period").hidden = t !== "mix";
     $("period-label").hidden = t !== "mix";
+    if (PLR[t]) renderPl(t);
+    if (t === "mix") { renderCountry(); renderMap(); }
     if (t === "wind") renderWind();
     if (t === "wx") renderWx();
     if (t === "ver") renderVer();
   }
-  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab)));
+  document.querySelectorAll("#wx-sub button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.w)));
+  document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => setTab(b.dataset.tab === "wx" ? store.get("wxsub", "wx") : b.dataset.tab)));
 
   // ---------- tabela krajów ----------
   const COLS = [
@@ -2458,10 +2498,10 @@ const DATA = /*__DATA__*/null;
   renderCountry(); renderTable(); renderMap(); renderMovers(); renderControl();
   setTab(TAB);
   let rt;
-  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (DATA.summary[S.country]) { renderTrend(); renderPrices(); renderForecast(); renderDaily(); renderMonthly(); } if (TAB === "wind") renderWindCharts(); if (TAB === "wx") { renderWxCharts(); renderWxImpact(); } if (TAB === "ver") renderVerCharts(); renderEurostat(); renderStorage(); }, 150); });
+  window.addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(() => { if (PLR[TAB]) renderPl(TAB); if (DATA.summary[S.country]) { renderTrend(); renderPrices(); renderForecast(); renderDaily(); renderMonthly(); } if (TAB === "wind") renderWindCharts(); if (TAB === "wx") { renderWxCharts(); renderWxImpact(); } if (TAB === "ver") renderVerCharts(); renderEurostat(); renderStorage(); }, 150); });
   try {
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { renderCountry(); renderTable(); renderMap(); renderMovers(); if (TAB === "wind") renderWind(); if (TAB === "wx") renderWx(); if (TAB === "ver") renderVer(); });
-    new MutationObserver(() => { renderCountry(); renderTable(); renderMap(); renderMovers(); if (TAB === "wind") renderWind(); if (TAB === "wx") renderWx(); if (TAB === "ver") renderVer(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { if (PLR[TAB]) renderPl(TAB); renderCountry(); renderTable(); renderMap(); renderMovers(); if (TAB === "wind") renderWind(); if (TAB === "wx") renderWx(); if (TAB === "ver") renderVer(); });
+    new MutationObserver(() => { if (PLR[TAB]) renderPl(TAB); renderCountry(); renderTable(); renderMap(); renderMovers(); if (TAB === "wind") renderWind(); if (TAB === "wx") renderWx(); if (TAB === "ver") renderVer(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   } catch (e) { /* starsze przeglądarki */ }
 })();
 </script>
