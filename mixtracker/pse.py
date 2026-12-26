@@ -2,14 +2,12 @@
 
 data/pl/pse/plan.csv         plan pracy systemu na kolejne dni (pk5l-wp): zapotrzebowanie, wiatr, PV, wymiana, rezerwa – kolejne dni
 data/pl/pse/plan_runs.csv    sumy dobowe planu z kolejnych pobrań (zmiana prognozy PSE)
-data/pl/pse/units.json       zgłoszone niedostępności jednostek (unav-pk5l): trwające i przyszłe
 data/pl/pse/h-RRRR-MM.csv.gz godzinowo: cena niezbilansowania (cen, PLN/MWh), stan zakontraktowania (sk, MW), redukcje wiatru i PV (MW)
 data/pl/pse/co2.csv          referencyjna cena uprawnień CO₂ (rcco2, EUR/t)
 """
 from __future__ import annotations
 
 import datetime as dt
-import json
 import time
 
 import pandas as pd
@@ -78,25 +76,6 @@ def update_plan(log: list, today: dt.date, fetch=get, now: pd.Timestamp | None =
     if p.exists():
         r = pd.concat([pd.read_csv(p), r])
     r[r.issued >= (now - pd.Timedelta(days=45)).strftime("%Y-%m-%dT%H:%MZ")].to_csv(p, index=False)
-    return True
-
-
-def update_units(log: list, today: dt.date, fetch=get) -> bool:
-    b = today + dt.timedelta(days=PLAN_DAYS + 20)
-    rows = fetch("unav-pk5l", f"business_date ge '{today}' and business_date le '{b}'")
-    best: dict[tuple, dict] = {}
-    for r in rows:
-        if r.get("state") not in (None, "AK"):
-            continue
-        k = (r["unit_code"], r["start_dtime_utc"][:16], r["end_dtime_utc"][:16])
-        if k not in best or r["snd_dtime_utc"] > best[k]["snd_dtime_utc"]:
-            best[k] = r
-    out = [{"unit": r["unit_code"], "plant": r["power_plant"], "start": r["start_dtime_utc"][:16], "end": r["end_dtime_utc"][:16],
-            "reason": r.get("reason"), "type": r.get("type"), "direction": r.get("direction"), "sent": r["snd_dtime_utc"][:16]}
-           for r in best.values()]
-    out.sort(key=lambda r: (r["start"], r["unit"]))
-    FOLDER.mkdir(parents=True, exist_ok=True)
-    (FOLDER / "units.json").write_text(json.dumps({"updated": today.isoformat(), "rows": out}, ensure_ascii=False, indent=0), encoding="utf-8")
     return True
 
 
@@ -169,7 +148,7 @@ def update(log: list, since: str | None = None, today: dt.date | None = None) ->
     today = today or pd.Timestamp.now(tz="Europe/Warsaw").date()
     a = dt.date.fromisoformat(since) if since else today - dt.timedelta(days=RECENT_DAYS)
     res = {}
-    for name, fn in (("plan", lambda: update_plan(log, today)), ("units", lambda: update_units(log, today)),
+    for name, fn in (("plan", lambda: update_plan(log, today)),
                      ("balance", lambda: update_balance(log, a, today)), ("co2", lambda: update_co2(log, a))):
         try:
             res[name] = fn()

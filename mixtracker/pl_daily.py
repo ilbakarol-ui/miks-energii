@@ -1,7 +1,7 @@
 """Codzienne odświeżenie danych rynkowych Polski (D-20261226-1) – wywoływane przez run_daily.
 
 Noc: godziny ENTSO-E z ostatnich 10 dni, PSE, pogoda (3 modele + ERA5), niedostępność bloków, paliwa i kurs.
-Popołudnie: ceny i prognozy na jutro (ENTSO-E z 3 dni), plan i niedostępności PSE, pogoda.
+Popołudnie: ceny i prognozy na jutro (ENTSO-E z 3 dni), plan PSE, pogoda.
 Błąd jednego źródła trafia do logu i nie zatrzymuje pozostałych.
 
 python -m mixtracker.pl_daily [--afternoon]
@@ -92,7 +92,7 @@ def update(log: list, afternoon: bool = False) -> dict:
     steps = [("ENTSO-E", lambda: pl_market.update(log, (today - dt.timedelta(days=3)).isoformat() if afternoon else None)),
              ("pogoda", lambda: pl_weather.update_forecast(log))]
     if afternoon:
-        steps += [("plan PSE", lambda: pse.update_plan(log, today)), ("bloki PSE", lambda: pse.update_units(log, today))]
+        steps += [("plan PSE", lambda: pse.update_plan(log, today))]
     else:
         steps += [("PSE", lambda: pse.update(log)), ("ERA5", lambda: pl_weather.update_history(log)), ("kurs NBP", lambda: update_eurpln(log, today)),
                   ("paliwa", lambda: fuel.update(log))]

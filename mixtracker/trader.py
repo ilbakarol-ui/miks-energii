@@ -87,7 +87,7 @@ def daily(d: pd.DataFrame) -> pd.DataFrame:
     o = pd.DataFrame({"base": g.price.mean(), "n": g.price.count(), "min": g.price.min(), "max": g.price.max(),
                       "neg": g.price.apply(lambda s: int((s < 0).sum())), "tb2": g.price.apply(tb, n=2), "tb4": g.price.apply(tb, n=4)})
     wd = pd.to_datetime(o.index).weekday
-    pk = d[(d.h >= 8) & (d.h < 20)].groupby("date").price.mean()
+    pk = d[(d.h >= 8) & (d.h < 20)].groupby("date").price.mean().reindex(o.index)
     op = d[(d.h < 8) | (d.h >= 20)].groupby("date").price.mean()
     o["day"], o["night"] = pk, op
     o["peak"] = pk.where(wd < 5)
@@ -498,24 +498,24 @@ def outlook_block(d: pd.DataFrame, dl: pd.DataFrame) -> dict:
 
 # ---------- rynek bilansujący, niedostępności ----------
 
-def balance_block(d: pd.DataFrame, fx: float | None) -> dict:
+def balance_block(d: pd.DataFrame) -> dict:
     b = pse.read_balance()
     if b.empty:
         return {}
     j = b.join(d[["price", "date", "month"]], how="left").dropna(subset=["date"])
     fxd = _fx_daily()
-    rate = fxd.reindex(sorted(set(fxd.index) | set(j.date))).ffill().reindex(j.date).to_numpy() if len(fxd) else np.full(len(j), fx or np.nan)
+    rate = fxd.reindex(sorted(set(fxd.index) | set(j.date))).ffill().reindex(j.date).to_numpy() if len(fxd) else np.full(len(j), np.nan)
     j["cen_eur"] = j.cen / rate
     for c in ("wi_rb", "wi_rn", "pv_rb", "pv_rn"):
         if c not in j:
             j[c] = 0.0
+    # PSE podaje redukcje ze znakiem minus; „bilans” i „sieć” razem
+    j["wred"], j["pred"] = j[["wi_rb", "wi_rn"]].abs().sum(axis=1), j[["pv_rb", "pv_rn"]].abs().sum(axis=1)
     g = j.groupby("date")
-    dd = pd.DataFrame({"cen": g.cen_eur.mean(), "da": g.price.mean(), "max": g.cen_eur.max(), "min": g.cen_eur.min(), "sk": g.sk.mean() / 1000, "n": g.cen.count(),
-                       "wr": g[["wi_rb", "wi_rn"]].sum().sum(axis=1) / 1000, "pr": g[["pv_rb", "pv_rn"]].sum().sum(axis=1) / 1000})
+    dd = pd.DataFrame({"cen": g.cen_eur.mean(), "da": g.price.mean(), "max": g.cen_eur.max(), "min": g.cen_eur.min(), "sk": g.sk.mean() / 1000, "n": g.cen.count()})
     dd = dd[dd.n >= 23].tail(45)
     m = j.groupby("month")
-    mm = pd.DataFrame({"cen": m.cen_eur.mean(), "da": m.price.mean(), "wr": m[["wi_rb", "wi_rn"]].sum().sum(axis=1) / 1000,
-                       "prb": m.pv_rb.sum() / 1000, "prn": m.pv_rn.sum() / 1000, "absd": (j.cen_eur - j.price).abs().groupby(j.month).mean()})
+    mm = pd.DataFrame({"cen": m.cen_eur.mean(), "da": m.price.mean(), "wr": m.wred.sum() / 1000, "pr": m.pred.sum() / 1000, "absd": (j.cen_eur - j.price).abs().groupby(j.month).mean()})
     f = lambda t, n1=1: {c: rl(t[c], n1) for c in t if c != "n"}  # noqa: E731
     return {"daily": {"idx": list(dd.index), **f(dd, 2)}, "monthly": {"idx": list(mm.index), **f(mm)}}
 
@@ -546,7 +546,7 @@ def block(log: list | None = None, ttf: pd.Series | None = None) -> dict:
     for k, fn in (("today", lambda: today_block(d, dl)), ("daily", lambda: daily_block(dl, cur, ttf)),
                   ("drivers", lambda: drivers_block(d, dl, fuel.read(), cur, ttf)), ("mix", lambda: mix_block(d)),
                   ("capture", lambda: capture_block(d, today)), ("profiles", lambda: profile_block(d)),
-                  ("outlook", lambda: outlook_block(d, dl)), ("balance", lambda: balance_block(d, None)), ("outages", outages_block)):
+                  ("outlook", lambda: outlook_block(d, dl)), ("balance", lambda: balance_block(d)), ("outages", outages_block)):
         try:
             out[k] = fn()
         except Exception as e:

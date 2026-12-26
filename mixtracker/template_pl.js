@@ -150,7 +150,7 @@
     const B = PL.balance || {};
     if (B.daily) {
       const y = B.daily; lines("d-cn", y.idx, [{ label: "Niezbilansowanie (CEN)", values: y.cen, color: css("--up") }, { label: "Day-ahead", values: y.da, color: A }], { unit: "€/MWh", xlab: (i) => dayLab(y.idx[i]), tlab: (i) => dshort(y.idx[i]), more: (i) => [["CEN min–maks", `${n0(y.min[i])}–${n0(y.max[i])}`], ["Zakontraktowanie", `${sg(y.sk[i], fmt2)} GW`]] });
-      const q = B.monthly, z = [{ key: "w", label: "Wiatr", color: PLC("wind_onshore"), values: q.wr }, { key: "b", label: "PV, bilans", color: PLC("solar"), values: q.prb }, { key: "n", label: "PV, sieć", color: css("--p-above"), values: q.prn }];
+      const q = B.monthly, z = [{ key: "w", label: "Wiatr", color: PLC("wind_onshore"), values: q.wr }, { key: "p", label: "Fotowoltaika", color: PLC("solar"), values: q.pr }];
       legend($("d-cu-l"), z.map((t) => ({ color: t.color, label: t.label })));
       stacked($("d-cu"), q.idx, z, { xlab: (i) => mlab(q.idx[i]), tlab: (i) => mlab(q.idx[i]), totalLabel: "Razem", fmt: (v) => fmt0.format(v) + " GWh" });
     } else ["d-cn", "d-cu"].forEach(failed);
