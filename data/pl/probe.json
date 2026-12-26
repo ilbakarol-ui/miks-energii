@@ -1,0 +1,316 @@
+{
+ "meta": [
+  404,
+  "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: $metadata.\",\"status\":404}}"
+ ],
+ "root": [
+  404,
+  "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: .\",\"status\":404}}"
+ ],
+ "his-wlk-cal": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"jg\":8856.72500,\"pv\":0.00000,\"wi\":3867.23400,\"jga\":null,\"jgm\":-333.82600,\"jgo\":null,\"jgm1\":32.25900,\"jgm2\":12.33100,\"jgw1\":8336.92000,\"jgw2\":434.51400,\"jgz1\":null,\"jgz2\":40.70000,\"jgz3\":null,\"dtime\":\"2026-12-24 00:15:00\",\"jnwrb\":7915.89000,\"swm_p\":-168.60000,\"demand\":16081.82200,\"period\":\"00:00 - 00:15\",\"swm_np\":-214.60900,\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 02:52:11.941\",\"publication_ts_utc\":\"2026-12-25 01:52:11.941\"},{\"jg\":8441.53700,\"pv\":0.00000,\"wi\":3895.73100,\"jga\":null,\"jgm\":-334.50700,\"jgo\":null,\"jgm1\":57.50100,\"jgm2\":12.33100,\"jgw1\":7926.25900,\"jgw2\":404.64500,\"jgz1\":null,\"jgz2\":40.80000,\"jgz3\":null,\"dtime\":\"2026-12-24 00:30:00\",\"jnwrb\":7955.51000,\"swm_p\":153.70000,\"demand\":15896.15100,\"period\":\"00:15 - 00:30\",\"swm_np\":-314.93900,\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 02:52:11.941\",\"publication_ts_utc\":\"2026-12-25 01:52:11.941\"},{\"jg\":8282.48000,\"pv\":0.00000,\"wi\":3983.62900,\"jga\":null,\"jgm\":-336.43500,\"jgo\":null,\"jgm1\":0.00000,\"jgm2\":12.33100,\"jgw1\":7819.51300,\"jgw2\":406.13600,\"jgz1\":null,\"jgz2\":44.50000,\"jgz3\":null,\"dtime\":\"2026-12-24 00:45:00\",\"jnwrb\":8025.44100,\"swm_p\":-227.70000,\"demand\":15566.72600,\"period\":\"00:30 - 00:45\",\"swm_np\":-166.97500,\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 02:52:11.941\",\"publication_"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "rce-pln": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"period\":\"00:00 - 00:15\",\"rce_pln\":481.99000,\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 13:52:19.285\",\"publication_ts_utc\":\"2026-12-23 12:52:19.285\"},{\"dtime\":\"2026-12-24 00:30:00\",\"period\":\"00:15 - 00:30\",\"rce_pln\":465.77000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 13:52:19.285\",\"publication_ts_utc\":\"2026-12-23 12:52:19.285\"},{\"dtime\":\"2026-12-24 00:45:00\",\"period\":\"00:30 - 00:45\",\"rce_pln\":445.60000,\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 13:52:19.285\",\"publication_ts_utc\":\"2026-12-23 12:52:19.285\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/rce-pln?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InJjZS1wbG4iLCJGaWVsZE5hbWUiOiJkdGltZV91dGMiLCJGaWVsZFZhbHVlIjoiMjAyNi0xMi0yMyAyMzo0NTowMCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "crb-rozl": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15\",\"period\":\"00:00 - 00:15\",\"cen_cost\":639.50000,\"dtime_utc\":\"2026-12-23 23:15:00\",\"ckoeb_cost\":632.41000,\"period_utc\":\"23:00 - 23:15\",\"ceb_pp_cost\":643.23000,\"ceb_sr_cost\":639.50000,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:13:24.062\",\"ceb_mfrrdp_cost\":174.38000,\"ceb_mfrrddb_cost\":null,\"ceb_mfrrdgb_cost\":null,\"ceb_sr_afrrd_cost\":275.69000,\"ceb_sr_afrrg_cost\":637.98000,\"publication_ts_utc\":\"2026-12-25 13:13:24.062\"},{\"dtime\":\"2026-12-24 00:30\",\"period\":\"00:15 - 00:30\",\"cen_cost\":624.13000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"ckoeb_cost\":536.94000,\"period_utc\":\"23:15 - 23:30\",\"ceb_pp_cost\":547.76000,\"ceb_sr_cost\":624.13000,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:13:24.062\",\"ceb_mfrrdp_cost\":203.37000,\"ceb_mfrrddb_cost\":null,\"ceb_mfrrdgb_cost\":null,\"ceb_sr_afrrd_cost\":null,\"ceb_sr_afrrg_cost\":644.53000,\"publication_ts_utc\":\"2026-12-25 13:13:24.062\"},{\"dtime\":\"2026-12-24 00:45\",\"period\":\"00:30 - 00:45\",\"cen_cost\":549.08000,\"dtime_utc\":\"2026-12-23 23:45:00\",\"ckoeb_cost\":506.45000,\"period_utc\":\"23:30 - 23:45\",\"ceb_pp_cost\":517.27000,\"ceb_sr_cost\":549.08000,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:13:24.062\",\"ceb_mfrrdp_cost\":299.89000,\"ceb_mfrrddb_cost\":null,\"ceb_mfrrdgb_cost\":null,\"ceb_sr_afrrd_cost\":null,\"ceb_sr_afrrg_cost\":550.23000,\"publication_ts_utc\":\"2026-12-25 13:13:24.062\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/crb-rozl?$filter=business_date%20eq%20%272026-12-24%27&$first=3&"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "crb-prog": {
+  "2026-12-24": [
+   404,
+   "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: crb-prog.\",\"status\":404}}"
+  ]
+ },
+ "csdac-pln": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15\",\"period\":\"00:00 - 00:15\",\"csdac_pln\":481.92000,\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 13:52:09.345\",\"publication_ts_utc\":\"2026-12-23 12:52:09.345\"},{\"dtime\":\"2026-12-24 00:30\",\"period\":\"00:15 - 00:30\",\"csdac_pln\":481.92000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 13:52:09.345\",\"publication_ts_utc\":\"2026-12-23 12:52:09.345\"},{\"dtime\":\"2026-12-24 00:45\",\"period\":\"00:30 - 00:45\",\"csdac_pln\":479.92000,\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 13:52:09.345\",\"publication_ts_utc\":\"2026-12-23 12:52:09.345\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/csdac-pln?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6ImNzZGFjLXBsbiIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDIzOjQ1OjAwIiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "poze-redoze": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 00:10:13.986\",\"pv_red_balance\":null,\"pv_red_network\":null,\"wi_red_balance\":null,\"wi_red_network\":null,\"publication_ts_utc\":\"2026-12-22 23:10:13.986\"},{\"dtime\":\"2026-12-24 00:30:00\",\"period\":\"00:15 - 00:30\",\"dtime_utc\":\"2026-12-23 23:30\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 00:10:13.986\",\"pv_red_balance\":null,\"pv_red_network\":null,\"wi_red_balance\":null,\"wi_red_network\":null,\"publication_ts_utc\":\"2026-12-22 23:10:13.986\"},{\"dtime\":\"2026-12-24 00:45:00\",\"period\":\"00:30 - 00:45\",\"dtime_utc\":\"2026-12-23 23:45\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 00:10:13.986\",\"pv_red_balance\":null,\"pv_red_network\":null,\"wi_red_balance\":null,\"wi_red_network\":null,\"publication_ts_utc\":\"2026-12-22 23:10:13.986\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/poze-redoze?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InBvemUtcmVkb3plIiwiRmllbGROYW1lIjoiYnVzaW5lc3NfZGF0ZSIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTI0IiwiRGlyZWN0aW9uIjowfSx7IkVudGl0eU5hbWUiOiJwb3plLXJlZG96ZSIsIkZpZWxkTmFtZSI6InBlcmlvZCIsIkZpZWxkVmFsdWUiOiIwMDozMCAtIDAwOjQ1IiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-27 00:15:00\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-26 23:15\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-27\",\"publication_ts\":\"2026-12-26 00:10:15.180\",\"pv_red_balance\":null,\"pv_red_network\":null,\"wi_red_balance\":null,\"wi_red_network\":null,\"publication_ts_utc\":\"2026-12-25 23:10:15.180\"},{\"dtime\":\"2026-12-27 00:30:00\",\"period\":\"00:15 - 00:30\",\"dtime_utc\":\"2026-12-26 23:30\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-27\",\"publication_ts\":\"2026-12-26 00:10:15.180\",\"pv_red_balance\":null,\"pv_red_network\":null,\"wi_red_balance\":null,\"wi_red_network\":null,\"publication_ts_utc\":\"2026-12-25 23:10:15.180\"},{\"dtime\":\"2026-12-27 00:45:00\",\"period\":\"00:30 - 00:45\",\"dtime_utc\":\"2026-12-26 23:45\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-27\",\"publication_ts\":\"2026-12-26 00:10:15.180\",\"pv_red_balance\":null,\"pv_red_network\":null,\"wi_red_balance\":null,\"wi_red_network\":null,\"publication_ts_utc\":\"2026-12-25 23:10:15.180\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/poze-redoze?$filter=business_date%20eq%20%272026-12-27%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InBvemUtcmVkb3plIiwiRmllbGROYW1lIjoiYnVzaW5lc3NfZGF0ZSIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTI3IiwiRGlyZWN0aW9uIjowfSx7IkVudGl0eU5hbWUiOiJwb3plLXJlZG96ZSIsIkZpZWxkTmFtZSI6InBlcmlvZCIsIkZpZWxkVmFsdWUiOiIwMDozMCAtIDAwOjQ1IiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ]
+ },
+ "kse-load": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"load_fcst\":16000.00000,\"period_utc\":\"23:00 - 23:15\",\"load_actual\":16081.82200,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 03:05:08.379\",\"publication_ts_utc\":\"2026-12-25 02:05:08.379\"},{\"dtime\":\"2026-12-24 00:30:00\",\"period\":\"00:15 - 00:30\",\"dtime_utc\":\"2026-12-23 23:30:00\",\"load_fcst\":15600.00000,\"period_utc\":\"23:15 - 23:30\",\"load_actual\":15896.15100,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 03:05:08.379\",\"publication_ts_utc\":\"2026-12-25 02:05:08.379\"},{\"dtime\":\"2026-12-24 00:45:00\",\"period\":\"00:30 - 00:45\",\"dtime_utc\":\"2026-12-23 23:45:00\",\"load_fcst\":15250.00000,\"period_utc\":\"23:30 - 23:45\",\"load_actual\":15566.72600,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 03:05:08.379\",\"publication_ts_utc\":\"2026-12-25 02:05:08.379\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/kse-load?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6ImtzZS1sb2FkIiwiRmllbGROYW1lIjoiZHRpbWVfdXRjIiwiRmllbGRWYWx1ZSI6IjIwMjYtMTItMjMgMjM6NDU6MDAiLCJEaXJlY3Rpb24iOjB9XQ==\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "pk5l-wp": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"period\":\"00 - 01\",\"plan_dtime\":\"2026-12-24 01:00:00\",\"req_pow_res\":1514.00000,\"business_date\":\"2026-12-24\",\"plan_dtime_utc\":\"2026-12-24 00:00:00\",\"publication_ts\":\"2026-12-24 07:38:11.749\",\"fcst_pv_tot_gen\":0.00000,\"fcst_wi_tot_gen\":3988.00000,\"fcst_unav_energy\":11.00000,\"grid_demand_fcst\":15227.00000,\"planned_exchange\":-588.00000,\"publication_ts_utc\":\"2026-12-24 06:38:11.749\",\"sum_unav_oper_cond\":4123.00000,\"pred_gen_res_not_cov\":15834.00000,\"cap_market_obligation\":0.00000,\"surplus_cap_avail_tso\":7639.00000,\"fcst_gen_unit_stor_prov\":8574.00000,\"fcst_gen_unit_stor_non_prov\":7241.00000,\"gen_surplus_avail_tso_above\":6125.00000,\"avail_cap_gen_units_stor_prov\":16837.00000,\"planned_restr_mwe_avail_shutdown\":8553.00000,\"avail_cap_gen_units_stor_prov_tso\":16136.00000},{\"period\":\"01 - 02\",\"plan_dtime\":\"2026-12-24 02:00:00\",\"req_pow_res\":1417.00000,\"business_date\":\"2026-12-24\",\"plan_dtime_utc\":\"2026-12-24 01:00:00\",\"publication_ts\":\"2026-12-24 07:38:11.749\",\"fcst_pv_tot_gen\":0.00000,\"fcst_wi_tot_gen\":4273.00000,\"fcst_unav_energy\":0.00000,\"grid_demand_fcst\":15012.00000,\"planned_exchange\":-560.00000,\"publication_ts_utc\":\"2026-12-24 06:38:11.749\",\"sum_unav_oper_cond\":4195.00000,\"pred_gen_res_not_cov\":15525.00000,\"cap_market_obligation\":0.00000,\"surplus_cap_avail_tso\":7892.00000,\"fcst_gen_unit_stor_prov\":8094.00000,\"fcst_gen_unit_stor_non_prov\":7478.00000,\"gen_surplus_avail_tso_above\":6475.00000,\"avail_cap_gen_units_stor_prov\":16711.00000,\"planned_restr_mwe_avail_shutdown\":868"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[{\"period\":\"00 - 01\",\"plan_dtime\":\"2026-12-27 01:00:00\",\"req_pow_res\":1390.00000,\"business_date\":\"2026-12-27\",\"plan_dtime_utc\":\"2026-12-27 00:00:00\",\"publication_ts\":\"2026-12-26 06:57:36.528\",\"fcst_pv_tot_gen\":0.00000,\"fcst_wi_tot_gen\":5837.00000,\"fcst_unav_energy\":46.00000,\"grid_demand_fcst\":13061.00000,\"planned_exchange\":-144.00000,\"publication_ts_utc\":\"2026-12-26 05:57:36.528\",\"sum_unav_oper_cond\":4456.00000,\"pred_gen_res_not_cov\":7156.00000,\"cap_market_obligation\":0.00000,\"surplus_cap_avail_tso\":12368.00000,\"fcst_gen_unit_stor_prov\":3774.00000,\"fcst_gen_unit_stor_non_prov\":9431.00000,\"gen_surplus_avail_tso_above\":10978.00000,\"avail_cap_gen_units_stor_prov\":17057.00000,\"planned_restr_mwe_avail_shutdown\":8490.00000,\"avail_cap_gen_units_stor_prov_tso\":16121.00000},{\"period\":\"01 - 02\",\"plan_dtime\":\"2026-12-27 02:00:00\",\"req_pow_res\":1340.00000,\"business_date\":\"2026-12-27\",\"plan_dtime_utc\":\"2026-12-27 01:00:00\",\"publication_ts\":\"2026-12-26 06:57:36.528\",\"fcst_pv_tot_gen\":0.00000,\"fcst_wi_tot_gen\":6129.00000,\"fcst_unav_energy\":0.00000,\"grid_demand_fcst\":13372.00000,\"planned_exchange\":-141.00000,\"publication_ts_utc\":\"2026-12-26 05:57:36.528\",\"sum_unav_oper_cond\":4454.00000,\"pred_gen_res_not_cov\":7444.00000,\"cap_market_obligation\":0.00000,\"surplus_cap_avail_tso\":12368.00000,\"fcst_gen_unit_stor_prov\":3809.00000,\"fcst_gen_unit_stor_non_prov\":9704.00000,\"gen_surplus_avail_tso_above\":11028.00000,\"avail_cap_gen_units_stor_prov\":17096.00000,\"planned_restr_mwe_avail_shutdown\":8"
+  ]
+ },
+ "pdgsz": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:00\",\"dtime_utc\":\"2026-12-23 23:00\",\"is_active\":false,\"usage_fcst\":1,\"valid_to_ts\":\"2026-12-23 18:53:49.953\",\"business_date\":\"2026-12-24\",\"valid_from_ts\":\"2026-12-23 15:40:10.452\",\"publication_ts\":\"2026-12-23 15:40:10.452\",\"publication_ts_utc\":\"2026-12-23 14:40:10.452\",\"total_power_demand\":null},{\"dtime\":\"2026-12-24 00:00\",\"dtime_utc\":\"2026-12-23 23:00\",\"is_active\":false,\"usage_fcst\":1,\"valid_to_ts\":\"2026-12-23 19:49:32.211\",\"business_date\":\"2026-12-24\",\"valid_from_ts\":\"2026-12-23 18:53:49.953\",\"publication_ts\":\"2026-12-23 18:53:49.953\",\"publication_ts_utc\":\"2026-12-23 17:53:49.953\",\"total_power_demand\":null},{\"dtime\":\"2026-12-24 00:00\",\"dtime_utc\":\"2026-12-23 23:00\",\"is_active\":false,\"usage_fcst\":1,\"valid_to_ts\":\"2026-12-23 20:48:39.174\",\"business_date\":\"2026-12-24\",\"valid_from_ts\":\"2026-12-23 19:49:32.211\",\"publication_ts\":\"2026-12-23 19:49:32.211\",\"publication_ts_utc\":\"2026-12-23 18:49:32.211\",\"total_power_demand\":null}],\"nextLink\":\"https://api.raporty.pse.pl/api/pdgsz?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InBkZ3N6IiwiRmllbGROYW1lIjoiZHRpbWVfdXRjIiwiRmllbGRWYWx1ZSI6IjIwMjYtMTItMjMgMjM6MDAiLCJEaXJlY3Rpb24iOjB9LHsiRW50aXR5TmFtZSI6InBkZ3N6IiwiRmllbGROYW1lIjoidmFsaWRfZnJvbV90cyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDE5OjQ5OjMyLjIxMSIsIkRpcmVjdGlvbiI6MH0seyJFbnRpdHlOYW1lIjoicGRnc3oiLCJGaWVsZE5hbWUiOiJ2YWxpZF90b190cyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDIwOjQ4OjM5LjE3NCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "sk": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"period\":\"00:00 - 00:15\",\"sk_cost\":-182.44200,\"dtime_utc\":\"2026-12-23 23:15:00\",\"sk_d_fcst\":-218.37500,\"period_utc\":\"23:00 - 23:15\",\"sk_d1_fcst\":56.71000,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:25.823\",\"publication_ts_utc\":\"2026-12-25 13:12:25.823\"},{\"dtime\":\"2026-12-24 00:30:00\",\"period\":\"00:15 - 00:30\",\"sk_cost\":-228.31000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"sk_d_fcst\":-140.94800,\"period_utc\":\"23:15 - 23:30\",\"sk_d1_fcst\":146.30700,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:25.823\",\"publication_ts_utc\":\"2026-12-25 13:12:25.823\"},{\"dtime\":\"2026-12-24 00:45:00\",\"period\":\"00:30 - 00:45\",\"sk_cost\":-167.55700,\"dtime_utc\":\"2026-12-23 23:45:00\",\"sk_d_fcst\":-104.09000,\"period_utc\":\"23:30 - 23:45\",\"sk_d1_fcst\":153.66200,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:25.823\",\"publication_ts_utc\":\"2026-12-25 13:12:25.823\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/sk?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InNrIiwiRmllbGROYW1lIjoiZHRpbWVfdXRjIiwiRmllbGRWYWx1ZSI6IjIwMjYtMTItMjMgMjM6NDU6MDAiLCJEaXJlY3Rpb24iOjB9XQ==\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-27 00:15:00\",\"period\":\"00:00 - 00:15\",\"sk_cost\":null,\"dtime_utc\":\"2026-12-26 23:15:00\",\"sk_d_fcst\":null,\"period_utc\":\"23:00 - 23:15\",\"sk_d1_fcst\":null,\"business_date\":\"2026-12-27\",\"publication_ts\":null,\"publication_ts_utc\":null},{\"dtime\":\"2026-12-27 00:30:00\",\"period\":\"00:15 - 00:30\",\"sk_cost\":null,\"dtime_utc\":\"2026-12-26 23:30:00\",\"sk_d_fcst\":null,\"period_utc\":\"23:15 - 23:30\",\"sk_d1_fcst\":null,\"business_date\":\"2026-12-27\",\"publication_ts\":null,\"publication_ts_utc\":null},{\"dtime\":\"2026-12-27 00:45:00\",\"period\":\"00:30 - 00:45\",\"sk_cost\":null,\"dtime_utc\":\"2026-12-26 23:45:00\",\"sk_d_fcst\":null,\"period_utc\":\"23:30 - 23:45\",\"sk_d1_fcst\":null,\"business_date\":\"2026-12-27\",\"publication_ts\":null,\"publication_ts_utc\":null}],\"nextLink\":\"https://api.raporty.pse.pl/api/sk?$filter=business_date%20eq%20%272026-12-27%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InNrIiwiRmllbGROYW1lIjoiZHRpbWVfdXRjIiwiRmllbGRWYWx1ZSI6IjIwMjYtMTItMjYgMjM6NDU6MDAiLCJEaXJlY3Rpb24iOjB9XQ==\"}"
+  ]
+ },
+ "en-rozl": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"en_d\":239.61900,\"en_w\":-457.99400,\"dtime\":\"2026-12-24 00:15\",\"period\":\"00:00 - 00:15\",\"balance\":-218.37500,\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:20.826\",\"publication_ts_utc\":\"2026-12-25 13:12:20.826\"},{\"en_d\":260.22100,\"en_w\":-401.16900,\"dtime\":\"2026-12-24 00:30\",\"period\":\"00:15 - 00:30\",\"balance\":-140.94800,\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:20.826\",\"publication_ts_utc\":\"2026-12-25 13:12:20.826\"},{\"en_d\":242.74400,\"en_w\":-346.83400,\"dtime\":\"2026-12-24 00:45\",\"period\":\"00:30 - 00:45\",\"balance\":-104.09000,\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:20.826\",\"publication_ts_utc\":\"2026-12-25 13:12:20.826\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/en-rozl?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6ImVuLXJvemwiLCJGaWVsZE5hbWUiOiJkdGltZV91dGMiLCJGaWVsZFZhbHVlIjoiMjAyNi0xMi0yMyAyMzo0NTowMCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "ro-rozl": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15\",\"period\":\"00:00 - 00:15\",\"ro_cost\":4202.89000,\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:18.398\",\"publication_ts_utc\":\"2026-12-25 13:12:18.398\"},{\"dtime\":\"2026-12-24 00:30\",\"period\":\"00:15 - 00:30\",\"ro_cost\":3880.32900,\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:18.398\",\"publication_ts_utc\":\"2026-12-25 13:12:18.398\"},{\"dtime\":\"2026-12-24 00:45\",\"period\":\"00:30 - 00:45\",\"ro_cost\":4213.94100,\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:18.398\",\"publication_ts_utc\":\"2026-12-25 13:12:18.398\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/ro-rozl?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InJvLXJvemwiLCJGaWVsZE5hbWUiOiJkdGltZV91dGMiLCJGaWVsZFZhbHVlIjoiMjAyNi0xMi0yMyAyMzo0NTowMCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "zmb": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 01:00:00\",\"period\":\"00:00 - 01:00\",\"zmb_rrd\":0.00000,\"zmb_rrg\":336.00000,\"zmb_fcrd\":155.00000,\"zmb_fcrg\":197.00000,\"zmb_frrd\":90.00000,\"zmb_frrg\":496.00000,\"dtime_utc\":\"2026-12-24 00:00:00\",\"zmb_afrrd\":327.00000,\"zmb_afrrg\":400.00000,\"period_utc\":\"23:00 - 24:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:11.401\",\"publication_ts_utc\":\"2026-12-23 08:10:11.401\",\"is_competition_rr_d\":\"T\",\"is_competition_rr_g\":\"T\",\"is_competition_fcr_d\":\"N\",\"is_competition_fcr_g\":\"T\",\"is_competition_frr_d\":\"T\",\"is_competition_frr_g\":\"N\",\"is_competition_afrr_d\":\"N\",\"is_competition_afrr_g\":\"T\"},{\"dtime\":\"2026-12-24 02:00:00\",\"period\":\"01:00 - 02:00\",\"zmb_rrd\":0.00000,\"zmb_rrg\":239.00000,\"zmb_fcrd\":187.00000,\"zmb_fcrg\":197.00000,\"zmb_frrd\":90.00000,\"zmb_frrg\":499.00000,\"dtime_utc\":\"2026-12-24 01:00:00\",\"zmb_afrrd\":400.00000,\"zmb_afrrg\":400.00000,\"period_utc\":\"00:00 - 01:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:11.401\",\"publication_ts_utc\":\"2026-12-23 08:10:11.401\",\"is_competition_rr_d\":\"T\",\"is_competition_rr_g\":\"T\",\"is_competition_fcr_d\":\"N\",\"is_competition_fcr_g\":\"T\",\"is_competition_frr_d\":\"T\",\"is_competition_frr_g\":\"N\",\"is_competition_afrr_d\":\"T\",\"is_competition_afrr_g\":\"T\"},{\"dtime\":\"2026-12-24 03:00:00\",\"period\":\"02:00 - 03:00\",\"zmb_rrd\":0.00000,\"zmb_rrg\":185.00000,\"zmb_fcrd\":187.00000,\"zmb_fcrg\":197.00000,\"zmb_frrd\":90.00000,\"zmb_frrg\":499.00000,\"dtime_utc\":\"2026-12-24 02:00:00\",\"zmb_afrrd\":400.00000,\"zmb_afrrg\":400.0"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "cmbp-tp": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"onmb\":\"00 - 01\",\"rr_d\":null,\"rr_g\":10.00000,\"dtime\":\"2026-12-24 01:00:00\",\"fcr_d\":116.51000,\"fcr_g\":23.78000,\"afrr_d\":81.06000,\"afrr_g\":36.70000,\"mfrrd_d\":10.00000,\"mfrrd_g\":19.96000,\"mfrrn_d\":9.90000,\"mfrrn_g\":36.36000,\"dtime_utc\":\"2026-12-24 00:00:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:24.251\",\"publication_ts_utc\":\"2026-12-23 08:10:24.251\"},{\"onmb\":\"01 - 02\",\"rr_d\":null,\"rr_g\":5.50000,\"dtime\":\"2026-12-24 02:00:00\",\"fcr_d\":177.34000,\"fcr_g\":20.53000,\"afrr_d\":157.60000,\"afrr_g\":36.71000,\"mfrrd_d\":10.00000,\"mfrrd_g\":19.96000,\"mfrrn_d\":9.90000,\"mfrrn_g\":35.22000,\"dtime_utc\":\"2026-12-24 01:00:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:24.251\",\"publication_ts_utc\":\"2026-12-23 08:10:24.251\"},{\"onmb\":\"02 - 03\",\"rr_d\":null,\"rr_g\":5.50000,\"dtime\":\"2026-12-24 03:00:00\",\"fcr_d\":229.19000,\"fcr_g\":19.96000,\"afrr_d\":198.26000,\"afrr_g\":36.75000,\"mfrrd_d\":null,\"mfrrd_g\":19.96000,\"mfrrn_d\":166.74000,\"mfrrn_g\":34.84000,\"dtime_utc\":\"2026-12-24 02:00:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:24.251\",\"publication_ts_utc\":\"2026-12-23 08:10:24.251\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/cmbp-tp?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6ImNtYnAtdHAiLCJGaWVsZE5hbWUiOiJkdGltZV91dGMiLCJGaWVsZFZhbHVlIjoiMjAyNi0xMi0yNCAwMjowMDowMCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "price-fcst": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"period\":\"00:00 - 00:15\",\"cen_fcst\":639.41000,\"cor_fcst\":10.82000,\"dtime_utc\":\"2026-12-23 23:15:00\",\"ckoeb_fcst\":632.41000,\"imb_energy\":-218.37500,\"period_utc\":\"23:00 - 23:15\",\"ceb_sr_fcst\":639.41000,\"contracting\":\"short\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-24 00:28:12.802\",\"publication_ts_utc\":\"2026-12-23 23:28:12.802\"},{\"dtime\":\"2026-12-24 00:30:00\",\"period\":\"00:15 - 00:30\",\"cen_fcst\":624.27000,\"cor_fcst\":10.82000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"ckoeb_fcst\":536.94000,\"imb_energy\":-140.94800,\"period_utc\":\"23:15 - 23:30\",\"ceb_sr_fcst\":624.27000,\"contracting\":\"short\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-24 00:44:17.506\",\"publication_ts_utc\":\"2026-12-23 23:44:17.506\"},{\"dtime\":\"2026-12-24 00:45:00\",\"period\":\"00:30 - 00:45\",\"cen_fcst\":549.69000,\"cor_fcst\":10.82000,\"dtime_utc\":\"2026-12-23 23:45:00\",\"ckoeb_fcst\":506.45000,\"imb_energy\":-104.09000,\"period_utc\":\"23:30 - 23:45\",\"ceb_sr_fcst\":549.69000,\"contracting\":\"short\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-24 00:59:17.778\",\"publication_ts_utc\":\"2026-12-23 23:59:17.778\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/price-fcst?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InByaWNlLWZjc3QiLCJGaWVsZE5hbWUiOiJkdGltZV91dGMiLCJGaWVsZFZhbHVlIjoiMjAyNi0xMi0yMyAyMzo0NTowMCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "rce-kb": {
+  "2026-12-24": [
+   404,
+   "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: rce-kb.\",\"status\":404}}"
+  ]
+ },
+ "pdgopkd": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"gen_fv\":0.00000,\"gen_wi\":3977.00000,\"period\":\"00:00 - 00:15\",\"gen_jga\":0.00000,\"gen_jgo\":null,\"ogr_mwe\":10370.00000,\"dtime_utc\":\"2026-12-23 23:15:00\",\"rez_under\":1029.00000,\"period_utc\":\"23:00 - 23:15\",\"kse_pow_dem\":15800.00000,\"capacity_jga\":14.00000,\"capacity_jgo\":null,\"business_date\":\"2026-12-24\",\"gen_jgm_zak_1\":0.00000,\"gen_jgm_zak_2\":0.00000,\"gen_jgw_zak_1\":7593.00000,\"gen_jgw_zak_2\":443.00000,\"gen_jgz_zak_1\":null,\"gen_jgz_zak_2\":59.00000,\"gen_jgz_zak_3\":0.00000,\"publication_ts\":\"2026-12-23 15:40:08.003\",\"rez_over_demand\":5434.00000,\"tot_jgm_char_pow\":323.00000,\"capacity_jgm_zak_1\":0.00000,\"capacity_jgm_zak_2\":0.00000,\"capacity_jgw_zak_1\":15792.00000,\"capacity_jgw_zak_2\":584.00000,\"capacity_jgz_zak_1\":null,\"capacity_jgz_zak_2\":59.00000,\"capacity_jgz_zak_3\":0.00000,\"gen_not_activ_part\":8291.00000,\"publication_ts_utc\":\"2026-12-23 14:40:08.003\",\"gen_jgw_jgm_jgz_jga\":8036.00000,\"capacity_jgw_jgm_jgz_jga\":16449.00000,\"dom_balance_exchange_par\":-128.00000,\"dom_balance_exchange_non_par\":-76.00000},{\"dtime\":\"2026-12-24 00:30:00\",\"gen_fv\":0.00000,\"gen_wi\":4034.00000,\"period\":\"00:15 - 00:30\",\"gen_jga\":0.00000,\"gen_jgo\":null,\"ogr_mwe\":10366.00000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"rez_under\":976.00000,\"period_utc\":\"23:15 - 23:30\",\"kse_pow_dem\":15400.00000,\"capacity_jga\":14.00000,\"capacity_jgo\":null,\"business_date\":\"2026-12-24\",\"gen_jgm_zak_1\":0.00000,\"gen_jgm_zak_2\":0.00000,\"gen_jgw_zak_1\":7188.00000,\"gen_jgw_zak_2\":424.00000,\"gen_jgz_zak_1"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "his-gen-pal": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"date\":\"2026-12-24\",\"dtime\":\"2026-12-24 00:15:00\",\"value\":\"332,849\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"2026-12-23 23:15:00\",\"alias_entsoe\":\"B01\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 02:52:09.938\",\"publication_ts_utc\":\"2026-12-25 01:52:09.938\"},{\"date\":\"2026-12-24\",\"dtime\":\"2026-12-24 00:15:00\",\"value\":\"2945,969\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"2026-12-23 23:15:00\",\"alias_entsoe\":\"B02\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 02:52:09.938\",\"publication_ts_utc\":\"2026-12-25 01:52:09.938\"},{\"date\":\"2026-12-24\",\"dtime\":\"2026-12-24 00:15:00\",\"value\":\"203,512\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"2026-12-23 23:15:00\",\"alias_entsoe\":\"B03\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 02:52:09.938\",\"publication_ts_utc\":\"2026-12-25 01:52:09.938\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/his-gen-pal?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6Imhpcy1nZW4tcGFsIiwiRmllbGROYW1lIjoiYnVzaW5lc3NfZGF0ZSIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTI0IiwiRGlyZWN0aW9uIjowfSx7IkVudGl0eU5hbWUiOiJoaXMtZ2VuLXBhbCIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDIzOjE1OjAwIiwiRGlyZWN0aW9uIjowfSx7IkVudGl0eU5hbWUiOiJoaXMtZ2VuLXBhbCIsIkZpZWxkTmFtZSI6ImFsaWFzX2VudHNvZSIsIkZpZWxkVmFsdWUiOiJCMDMiLCJEaXJlY3Rpb24iOjB9XQ==\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "gen-jw": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"value\":34.49500,\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"power_plant\":\"FW Biały Bór\",\"business_date\":\"2026-12-24\",\"resource_code\":\"BBR_1P01\",\"operating_mode\":\"Generacja\",\"publication_ts\":\"2026-12-25 01:18:23.850\",\"operating_mode_eng\":\"Generation\",\"publication_ts_utc\":\"2026-12-25 00:18:23.850\"},{\"dtime\":\"2026-12-24 00:15:00\",\"value\":0.00000,\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"power_plant\":\"Bełchatów\",\"business_date\":\"2026-12-24\",\"resource_code\":\"BEL 2-02\",\"operating_mode\":\"Generacja\",\"publication_ts\":\"2026-12-25 01:18:23.850\",\"operating_mode_eng\":\"Generation\",\"publication_ts_utc\":\"2026-12-25 00:18:23.850\"},{\"dtime\":\"2026-12-24 00:15:00\",\"value\":271.09950,\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"power_plant\":\"Bełchatów\",\"business_date\":\"2026-12-24\",\"resource_code\":\"BEL 2-03\",\"operating_mode\":\"Generacja\",\"publication_ts\":\"2026-12-25 01:18:23.850\",\"operating_mode_eng\":\"Generation\",\"publication_ts_utc\":\"2026-12-25 00:18:23.850\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/gen-jw?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6Imdlbi1qdyIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDIzOjE1OjAwIiwiRGlyZWN0aW9uIjowfSx7IkVudGl0eU5hbWUiOiJnZW4tanciLCJGaWVsZE5hbWUiOiJyZXNvdXJjZV9jb2RlIiwiRmllbGRWYWx1ZSI6IkJFTCAyLTAzIiwiRGlyZWN0aW9uIjowfSx7IkVudG"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "ogr-oper": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"node\":\"BYC32, BYC34, MSW31\",\"add_cond\":\"Niezawodność pracy KSE Niezawodność pracy KSE\",\"to_dtime\":\"2026-12-26 00:00\",\"direction\":\"G\",\"from_dtime\":\"2026-12-24 00:00\",\"to_dtime_utc\":\"2026-12-25 23:00\",\"business_date\":\"2026-12-24\",\"resource_code\":\"Jaworzno 2  B7, Jaworzno 3 B1, Jaworzno 3 B2, Jaworzno 3 B3, Jaworzno 3 B4, Jaworzno 3 B5, Jaworzno 3 B6\",\"resource_name\":\"JW2_4S07, JW3_1S03, JW3_2S01, JW3_2S02, JW3_2S04, JW3_2S05, JW3_2S06\",\"from_dtime_utc\":\"2026-12-23 23:00\",\"publication_ts\":\"2026-12-24 23:16:48.893\",\"time_conditions\":null,\"limiting_element\":null,\"publication_ts_utc\":\"2026-12-24 22:16:48.893\",\"pol_max_power_of_unit\":null,\"pol_min_power_of_unit\":null,\"pol_max_power_of_unit_plant\":null,\"pol_min_power_of_unit_plant\":1},{\"node\":\"BYC34\",\"add_cond\":null,\"to_dtime\":\"2026-12-25 00:00\",\"direction\":\"G\",\"from_dtime\":\"2026-12-24 00:00\",\"to_dtime_utc\":\"2026-12-24 23:00\",\"business_date\":\"2026-12-24\",\"resource_code\":\"Jaworzno 2  B7\",\"resource_name\":\"JW2_4S07\",\"from_dtime_utc\":\"2026-12-23 23:00\",\"publication_ts\":\"2026-12-24 23:16:48.893\",\"time_conditions\":null,\"limiting_element\":null,\"publication_ts_utc\":\"2026-12-24 22:16:48.893\",\"pol_max_power_of_unit\":null,\"pol_min_power_of_unit\":null,\"pol_max_power_of_unit_plant\":null,\"pol_min_power_of_unit_plant\":1},{\"node\":\"BYC34\",\"add_cond\":null,\"to_dtime\":\"2026-12-26 00:00\",\"direction\":\"G\",\"from_dtime\":\"2026-12-25 00:00\",\"to_dtime_utc\":\"2026-12-25 23:00\",\"business_date\":\"2026-12-24\",\"resource_code\":\"Jaworzno 2  B7\",\"resource_nam"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "przeplywy-mocy": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"value\":19.70000,\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"section_code\":\"CZ-PL\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 01:18:22.550\",\"publication_ts_utc\":\"2026-12-25 00:18:22.550\"},{\"dtime\":\"2026-12-24 00:15:00\",\"value\":2146.30000,\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"section_code\":\"DE-PL\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 01:18:22.550\",\"publication_ts_utc\":\"2026-12-25 00:18:22.550\"},{\"dtime\":\"2026-12-24 00:15:00\",\"value\":0.00000,\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"section_code\":\"LT-PL\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 01:18:22.550\",\"publication_ts_utc\":\"2026-12-25 00:18:22.550\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/przeplywy-mocy?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InByemVwbHl3eS1tb2N5IiwiRmllbGROYW1lIjoiZHRpbWVfdXRjIiwiRmllbGRWYWx1ZSI6IjIwMjYtMTItMjMgMjM6MTU6MDAiLCJEaXJlY3Rpb24iOjB9LHsiRW50aXR5TmFtZSI6InByemVwbHl3eS1tb2N5IiwiRmllbGROYW1lIjoic2VjdGlvbl9jb2RlIiwiRmllbGRWYWx1ZSI6IkxULVBMIiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "popmb-rmb": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"com\":5.00000,\"pom\":1.00000,\"comrr\":5.00000,\"dtime\":\"2026-12-24 01:00:00\",\"onmbp\":\"01\",\"dtime_utc\":\"2026-12-24 00:00:00\",\"reserve_type\":\"aFRRᴳ\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:03:10.893\",\"publication_ts_utc\":\"2026-12-23 08:03:10.893\"},{\"com\":7.90000,\"pom\":1.00000,\"comrr\":null,\"dtime\":\"2026-12-24 01:00:00\",\"onmbp\":\"01\",\"dtime_utc\":\"2026-12-24 00:00:00\",\"reserve_type\":\"mFRRnᴰ\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:03:10.893\",\"publication_ts_utc\":\"2026-12-23 08:03:10.893\"},{\"com\":10.86000,\"pom\":1.00000,\"comrr\":10.86000,\"dtime\":\"2026-12-24 01:00:00\",\"onmbp\":\"01\",\"dtime_utc\":\"2026-12-24 00:00:00\",\"reserve_type\":\"mFRRdᴳ\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:03:10.893\",\"publication_ts_utc\":\"2026-12-23 08:03:10.893\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/popmb-rmb?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6InBvcG1iLXJtYiIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTI0IDAwOjAwOjAwIiwiRGlyZWN0aW9uIjowfSx7IkVudGl0eU5hbWUiOiJwb3BtYi1ybWIiLCJGaWVsZE5hbWUiOiJwb20iLCJGaWVsZFZhbHVlIjoxLCJEaXJlY3Rpb24iOjB9LHsiRW50aXR5TmFtZSI6InBvcG1iLXJtYiIsIkZpZWxkTmFtZSI6ImNvbSIsIkZpZWxkVmFsdWUiOjEwLjg2LCJEaXJlY3Rpb24iOjB9LHsiRW50aXR5TmFtZSI6InBvcG1iLXJtYiIsIkZpZWxkTmFtZSI6ImNvbXJyIiwiRmllbGRWYWx1ZSI6MTAuODYsIkRpcmVjdGlvbiI6MH0seyJFbnRpdHlOYW1lIjoicG9wbWItcm1iIiwiRmllbGROYW1lIjoicmVzZXJ2ZV90eXBlIiwiRmllbGRWYWx1ZSI6Im1GUlJkXHUxRDMzIiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "kmb-kro-rozl": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"kmb\":26344.03000,\"kro\":7097.07000,\"dtime\":\"2026-12-24 00:15\",\"period\":\"00:00 - 00:15\",\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:22.067\",\"publication_ts_utc\":\"2026-12-25 13:12:22.067\"},{\"kmb\":23980.13000,\"kro\":7474.21000,\"dtime\":\"2026-12-24 00:30\",\"period\":\"00:15 - 00:30\",\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:22.067\",\"publication_ts_utc\":\"2026-12-25 13:12:22.067\"},{\"kmb\":24029.68000,\"kro\":7904.86000,\"dtime\":\"2026-12-24 00:45\",\"period\":\"00:30 - 00:45\",\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:22.067\",\"publication_ts_utc\":\"2026-12-25 13:12:22.067\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/kmb-kro-rozl?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6ImttYi1rcm8tcm96bCIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDIzOjQ1OjAwIiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "eb-rozl": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15\",\"period\":\"00:00 - 00:15\",\"eb_d_pp\":299.30000,\"eb_w_pp\":-57.56800,\"eb_afrrd\":-36.88900,\"eb_afrrg\":13.53200,\"dtime_utc\":\"2026-12-23 23:15:00\",\"eb_mfrrddb\":null,\"eb_mfrrddp\":null,\"eb_mfrrdgb\":null,\"eb_mfrrdgp\":null,\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:15.942\",\"publication_ts_utc\":\"2026-12-25 13:12:15.942\"},{\"dtime\":\"2026-12-24 00:30\",\"period\":\"00:15 - 00:30\",\"eb_d_pp\":128.51300,\"eb_w_pp\":-82.02100,\"eb_afrrd\":0.00000,\"eb_afrrg\":94.45600,\"dtime_utc\":\"2026-12-23 23:30:00\",\"eb_mfrrddb\":null,\"eb_mfrrddp\":null,\"eb_mfrrdgb\":null,\"eb_mfrrdgp\":null,\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:15.942\",\"publication_ts_utc\":\"2026-12-25 13:12:15.942\"},{\"dtime\":\"2026-12-24 00:45\",\"period\":\"00:30 - 00:45\",\"eb_d_pp\":117.98800,\"eb_w_pp\":-67.44000,\"eb_afrrd\":0.00000,\"eb_afrrg\":53.54200,\"dtime_utc\":\"2026-12-23 23:45:00\",\"eb_mfrrddb\":null,\"eb_mfrrddp\":null,\"eb_mfrrdgb\":null,\"eb_mfrrdgp\":null,\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 14:12:15.942\",\"publication_ts_utc\":\"2026-12-25 13:12:15.942\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/eb-rozl?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6ImViLXJvemwiLCJGaWVsZE5hbWUiOiJkdGltZV91dGMiLCJGaWVsZFZhbHVlIjoiMjAyNi0xMi0yMyAyMzo0NTowMCIsIkRpcmVjdGlvbiI6MH1d\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "unav-pk5l": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"type\":\"POS\",\"state\":\"AK\",\"reason\":\"WE\",\"mrid_zas\":\"_0e52f384-5e6e-445e-8e0b-cf207cc60656\",\"direction\":\"C\",\"end_dtime\":\"2026-12-27 00:00:00\",\"snd_dtime\":\"2026-12-25 07:58:12\",\"unit_code\":\"BEL 4-10\",\"power_plant\":\"Bełchatów\",\"start_dtime\":\"2026-12-25 00:05:00\",\"business_date\":\"2026-12-24\",\"end_dtime_utc\":\"2026-12-26 23:00:00\",\"snd_dtime_utc\":\"2026-12-25 06:58:12\",\"publication_ts\":\"2026-12-25 07:58:16.579\",\"start_dtime_utc\":\"2026-12-24 23:05:00\",\"publication_ts_utc\":\"2026-12-25 06:58:16.579\"},{\"type\":\"POS\",\"state\":\"AK\",\"reason\":\"RA\",\"mrid_zas\":\"_2af6b985-23a5-44b9-be9a-a4015f6a48bf\",\"direction\":\"C\",\"end_dtime\":\"2026-12-25 11:00:00\",\"snd_dtime\":\"2026-12-25 10:59:10\",\"unit_code\":\"TUR 4-11\",\"power_plant\":\"Turów\",\"start_dtime\":\"2026-12-24 07:13:00\",\"business_date\":\"2026-12-24\",\"end_dtime_utc\":\"2026-12-25 10:00:00\",\"snd_dtime_utc\":\"2026-12-25 09:59:10\",\"publication_ts\":\"2026-12-25 10:59:23.108\",\"start_dtime_utc\":\"2026-12-24 06:13:00\",\"publication_ts_utc\":\"2026-12-25 09:59:23.108\"}]}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[{\"type\":\"POS\",\"state\":\"AK\",\"reason\":\"RB\",\"mrid_zas\":\"_66580428-2343-493e-9105-4ba2f8b5df90\",\"direction\":\"C\",\"end_dtime\":\"2026-12-30 00:00:00\",\"snd_dtime\":\"2026-12-22 14:53:08\",\"unit_code\":\"RYB 2-06\",\"power_plant\":\"Rybnik\",\"start_dtime\":\"2026-12-28 00:00:00\",\"business_date\":\"2026-12-27\",\"end_dtime_utc\":\"2026-12-29 23:00:00\",\"snd_dtime_utc\":\"2026-12-22 13:53:08\",\"publication_ts\":\"2026-12-22 14:53:12.580\",\"start_dtime_utc\":\"2026-12-27 23:00:00\",\"publication_ts_utc\":\"2026-12-22 13:53:12.580\"}]}"
+  ]
+ },
+ "his-obc": {
+  "2026-12-24": [
+   404,
+   "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: his-obc.\",\"status\":404}}"
+  ]
+ },
+ "rcco2": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"rcco2_eur\":88.33000,\"rcco2_pln\":392.10000,\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-25 11:53:13.993\",\"publication_ts_utc\":\"2026-12-25 10:53:13.993\"}]}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "rozl-oze": {
+  "2026-12-24": [
+   404,
+   "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: rozl-oze.\",\"status\":404}}"
+  ]
+ },
+ "mbu-tu": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"dtime\":\"2026-12-24 00:15:00\",\"fcr_d\":42.00000,\"fcr_g\":null,\"afrr_d\":82.00000,\"afrr_g\":208.00000,\"period\":\"00:00 - 00:15\",\"mfrrd_d\":null,\"mfrrd_g\":65.00000,\"mfrrn_d\":null,\"mfrrn_g\":null,\"dtime_utc\":\"2026-12-23 23:15:00\",\"period_utc\":\"23:00 - 23:15\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-24 00:16:21.327\",\"publication_ts_utc\":\"2026-12-23 23:16:21.327\"},{\"dtime\":\"2026-12-24 00:30:00\",\"fcr_d\":42.00000,\"fcr_g\":null,\"afrr_d\":91.00000,\"afrr_g\":172.00000,\"period\":\"00:15 - 00:30\",\"mfrrd_d\":null,\"mfrrd_g\":70.00000,\"mfrrn_d\":null,\"mfrrn_g\":32.00000,\"dtime_utc\":\"2026-12-23 23:30:00\",\"period_utc\":\"23:15 - 23:30\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-24 00:31:14.829\",\"publication_ts_utc\":\"2026-12-23 23:31:14.829\"},{\"dtime\":\"2026-12-24 00:45:00\",\"fcr_d\":43.00000,\"fcr_g\":null,\"afrr_d\":92.00000,\"afrr_g\":172.00000,\"period\":\"00:30 - 00:45\",\"mfrrd_d\":null,\"mfrrd_g\":70.00000,\"mfrrn_d\":null,\"mfrrn_g\":32.00000,\"dtime_utc\":\"2026-12-23 23:45:00\",\"period_utc\":\"23:30 - 23:45\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-24 00:46:14.394\",\"publication_ts_utc\":\"2026-12-23 23:46:14.394\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/mbu-tu?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6Im1idS10dSIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTIzIDIzOjQ1OjAwIiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "mbp-tp": {
+  "2026-12-24": [
+   200,
+   "{\"value\":[{\"rr_d\":null,\"rr_g\":336.00000,\"dtime\":\"2026-12-24 01:00:00\",\"fcr_d\":155.00000,\"fcr_g\":197.00000,\"onmbp\":\"00 - 01\",\"afrr_d\":327.00000,\"afrr_g\":402.00000,\"mfrrd_d\":2.00000,\"mfrrd_g\":114.00000,\"mfrrn_d\":88.00000,\"mfrrn_g\":380.00000,\"dtime_utc\":\"2026-12-24 00:00:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:22.977\",\"publication_ts_utc\":\"2026-12-23 08:10:22.977\"},{\"rr_d\":null,\"rr_g\":239.00000,\"dtime\":\"2026-12-24 02:00:00\",\"fcr_d\":187.00000,\"fcr_g\":197.00000,\"onmbp\":\"01 - 02\",\"afrr_d\":400.00000,\"afrr_g\":400.00000,\"mfrrd_d\":2.00000,\"mfrrd_g\":118.00000,\"mfrrn_d\":88.00000,\"mfrrn_g\":381.00000,\"dtime_utc\":\"2026-12-24 01:00:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:22.977\",\"publication_ts_utc\":\"2026-12-23 08:10:22.977\"},{\"rr_d\":null,\"rr_g\":185.00000,\"dtime\":\"2026-12-24 03:00:00\",\"fcr_d\":187.00000,\"fcr_g\":197.00000,\"onmbp\":\"02 - 03\",\"afrr_d\":401.00000,\"afrr_g\":400.00000,\"mfrrd_d\":0.00000,\"mfrrd_g\":118.00000,\"mfrrn_d\":89.00000,\"mfrrn_g\":381.00000,\"dtime_utc\":\"2026-12-24 02:00:00\",\"business_date\":\"2026-12-24\",\"publication_ts\":\"2026-12-23 09:10:22.977\",\"publication_ts_utc\":\"2026-12-23 08:10:22.977\"}],\"nextLink\":\"https://api.raporty.pse.pl/api/mbp-tp?$filter=business_date%20eq%20%272026-12-24%27&$first=3&$after=W3siRW50aXR5TmFtZSI6Im1icC10cCIsIkZpZWxkTmFtZSI6ImR0aW1lX3V0YyIsIkZpZWxkVmFsdWUiOiIyMDI2LTEyLTI0IDAyOjAwOjAwIiwiRGlyZWN0aW9uIjowfV0=\"}"
+  ],
+  "2026-12-27": [
+   200,
+   "{\"value\":[]}"
+  ]
+ },
+ "kmb-tp": {
+  "2026-12-24": [
+   404,
+   "{\"error\":{\"code\":\"EntityNotFound\",\"message\":\"Invalid Entity path: kmb-tp.\",\"status\":404}}"
+  ]
+ },
+ "om_fc": [
+  200,
+  "[{\"latitude\":55.0,\"longitude\":17.5,\"generationtime_ms\":103.08706760406494,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":0.0,\"hourly_units\":{\"time\":\"iso8601\",\"wind_speed_100m_ecmwf_ifs025\":\"km/h\",\"wind_gusts_10m_ecmwf_ifs025\":\"km/h\",\"shortwave_radiation_ecmwf_ifs025\":\"W/m²\",\"global_tilted_irradiance_ecmwf_ifs025\":\"W/m²\",\"temperature_2m_ecmwf_ifs025\":\"°C\",\"cloud_cover_ecmwf_ifs025\":\"%\",\"precipitation_ecmwf_ifs025\":\"mm\",\"snow_depth_ecmwf_ifs025\":\"m\",\"wind_speed_100m_icon_eu\":\"km/h\",\"wind_gusts_10m_icon_eu\":\"km/h\",\"shortwave_radiation_icon_eu\":\"W/m²\",\"global_tilted_irradiance_icon_eu\":\"W/m²\",\"temperature_2m_icon_eu\":\"°C\",\"cloud_cover_icon_eu\":\"%\",\"precipitation_icon_eu\":\"mm\",\"snow_depth_icon_eu\":\"m\",\"wind_speed_100m_gfs_seamless\":\"km/h\",\"wind_gusts_10m_gfs_seamless\":\"km/h\",\"shortwave_radiation_gfs_seamless\":\"W/m²\",\"global_tilted_irradiance_gfs_seamless\":\"W/m²\",\"temperature_2m_gfs_seamless\":\"°C\",\"cloud_cover_gfs_seamless\":\"%\",\"precipitation_gfs_seamless\":\"mm\",\"snow_depth_gfs_seamless\":\"m\",\"wind_speed_100m_icon_seamless\":\"km/h\",\"wind_gusts_10m_icon_seamless\":\"km/h\",\"shortwave_radiation_icon_seamless\":\"W/m²\",\"global_tilted_irradiance_icon_seamless\":\"W/m²\",\"temperature_2m_icon_seamless\":\"°C\",\"cloud_cover_icon_seamless\":\"%\",\"precipitation_icon_seamless\":\"mm\",\"snow_depth_icon_seamless\":\"m\"},\"hourly\":{\"time\":[\"2026-12-26T00:00\",\"2026-12-26T01:00\",\"2026-12-26T02:00\",\"2026-12-26T03:00\",\"2026-12-26T04:00\",\"2026-12-26T05:00\",\"2026-12-26T06:00\",\"2026-12-26T07:00\",\"2026-12-26T08:00\",\"2026-12-26T09:00\",\"2026-12-26T10:00\",\"2026-12-26T11:00\",\"2026-12-26T12:00\",\"2026-12-26T13:00\",\"2026-12-26T14:00\",\"2026-12-26T15:00\",\"2026-12-26T16:00\",\"2026-12-26T17:00\",\"2026-12-26T18:00\",\"2026-12-26T19:00\",\"2026-12-26T20:00\",\"2026-12-26T21:00\",\"2026-12-26T22:00\",\"2026-12-26T23:00\",\"2026-12-27T00:00\",\"2026-12-27T01:00\",\"2026-12-27T02:00\",\"2026-12-27T03:00\",\"2026-12-27T04:00\",\"2026-12-27T05:00\",\"2026-12-27T06:00\",\"2026-12-27T07:00\",\"2026-12-27T08:00\",\"2026-12-27T09:00\",\"2026-12-27T10:00\",\"2026-12-27T11:00\",\"2026-12-27T12:00\",\"2026-12-27T13:00\",\"2026-12-27T14:00\",\"2026-12-27T15:00\",\"2026-12-27T16:00\",\"2026-12-27T17:00\",\"2026-12-27T18:00\",\"2026-12-27T19:00\",\"2026-12-27T20:00\",\"2026-12-27T21:00\",\"2026-12-27T22:00\",\"2026-12-27T23:00\",\"2026-12-28T00:00\",\"2026-12-28T01:00\",\"2026-12-28T02:00\",\"2026-12-28T03:00\",\"2026-12-28T04:00\",\"2026-12-28T05:00\",\"2026-12-28T06:00\",\"2026-12-28T07:00\",\"2026-12-28T08:00\",\"2026-12-28T09:00\",\"2026-12-28T10:00\",\"2026-12-28T11:00\",\"2026-12-28T12:00\",\"2026-12-28T13:00\",\"2026-12-28T14:00\",\"2026-12-28T15:00\",\"2026-12-28T16:00\",\"2026-12-28T17:00\",\"2026-12-28T18:00\",\"2026-12-28T19:00\",\"2026-12-28T20:00\",\"2026-12-28T21:00\",\"2026-12-28T22:00\",\"2026-12-28T23:00\",\"2026-12-29T00:00\",\"2026-12-29T01:00\",\"2026-12-29T02:00\",\"2026-12-29T03:00\",\"2026-12-29T04:00\",\"2026-12-29T05:00\",\"2026-12-29T06:00\",\"2026-12-29T07:00\",\"2026-12-29T08:00\",\"2026-12-29T09:00\",\"2026-12-29T10:00\",\"2026-12-29T11:00\",\"2026-12-29T12:00\",\"2026-12-29T13:00\",\"2026-12-2"
+ ],
+ "om_prev": [
+  200,
+  "{\"latitude\":54.19562,\"longitude\":16.410843,\"generationtime_ms\":520.2436447143555,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":58.0,\"hourly_units\":{\"time\":\"iso8601\",\"wind_speed_100m\":\"km/h\",\"wind_speed_100m_previous_day1\":\"km/h\",\"wind_speed_100m_previous_day2\":\"km/h\"},\"hourly\":{\"time\":[\"2026-12-23T00:00\",\"2026-12-23T01:00\",\"2026-12-23T02:00\",\"2026-12-23T03:00\",\"2026-12-23T04:00\",\"2026-12-23T05:00\",\"2026-12-23T06:00\",\"2026-12-23T07:00\",\"2026-12-23T08:00\",\"2026-12-23T09:00\",\"2026-12-23T10:00\",\"2026-12-23T11:00\",\"2026-12-23T12:00\",\"2026-12-23T13:00\",\"2026-12-23T14:00\",\"2026-12-23T15:00\",\"2026-12-23T16:00\",\"2026-12-23T17:00\",\"2026-12-23T18:00\",\"2026-12-23T19:00\",\"2026-12-23T20:00\",\"2026-12-23T21:00\",\"2026-12-23T22:00\",\"2026-12-23T23:00\",\"2026-12-24T00:00\",\"2026-12-24T01:00\",\"2026-12-24T02:00\",\"2026-12-24T03:00\",\"2026-12-24T04:00\",\"2026-12-24T05:00\",\"2026-12-24T06:00\",\"2026-12-24T07:00\",\"2026-12-24T08:00\",\"2026-12-24T09:00\",\"2026-12-24T10:00\",\"2026-12-24T11:00\",\"2026-12-24T12:00\",\"2026-12-24T13:00\",\"2026-12-24T14:00\",\"2026-12-24T15:00\",\"2026-12-24T16:00\",\"2026-12-24T17:00\",\"2026-12-24T18:00\",\"2026-12-24T19:00\",\"2026-12-24T20:00\",\"2026-12-24T21:00\",\"2026-12-24T22:00\",\"2026-12-24T23:00\",\"2026-12-25T00:00\",\"2026-12-25T01:00\",\"2026-12-25T02:00\",\"2026-12-25T03:00\",\"2026-12-25T04:00\",\"2026-12-25T05:00\",\"2026-12-25T06:00\",\"2026-12-25T07:00\",\"2026-12-25T08:00\",\"2026-12-25T09:00\",\"2026-12-25T10:00\",\"2026-12-25T11:00\",\"2026-12-25T12:00\",\"2026-12-25T13:00\",\"2026-12-25T14:00\",\"2026-12-25T15:00\",\"2026-12-25T16:00\",\"2026-12-25T17:00\",\"2026-12-25T18:00\",\"2026-12-25T19:00\",\"2026-12-25T20:00\",\"2026-12-25T21:00\",\"2026-12-25T22:00\",\"2026-12-25T23:00\",\"2026-12-26T00:00\",\"2026-12-26T01:00\",\"2026-12-26T02:00\",\"2026-12-26T03:00\",\"2026-12-26T04:00\",\"2026-12-26T05:00\",\"2026-12-26T06:00\",\"2026-12-26T07:00\",\"2026-12-26T08:00\",\"2026-12-26T09:00\",\"2026-12-26T10:00\",\"2026-12-26T11:00\",\"2026-12-26T12:00\",\"2026-12-26T13:00\",\"2026-12-26T14:00\",\"2026-12-26T15:00\",\"2026-12-26T16:00\",\"2026-12-26T17:00\",\"2026-12-26T18:00\",\"2026-12-26T19:00\",\"2026-12-26T20:00\",\"2026-12-26T21:00\",\"2026-12-26T22:00\",\"2026-12-26T23:00\",\"2026-12-27T00:00\",\"2026-12-27T01:00\",\"2026-12-27T02:00\",\"2026-12-27T03:00\",\"2026-12-27T04:00\",\"2026-12-27T05:00\",\"2026-12-27T06:00\",\"2026-12-27T07:00\",\"2026-12-27T08:00\",\"2026-12-27T09:00\",\"2026-12-27T10:00\",\"2026-12-27T11:00\",\"2026-12-27T12:00\",\"2026-12-27T13:00\",\"2026-12-27T14:00\",\"2026-12-27T15:00\",\"2026-12-27T16:00\",\"2026-12-27T17:00\",\"2026-12-27T18:00\",\"2026-12-27T19:00\",\"2026-12-27T20:00\",\"2026-12-27T21:00\",\"2026-12-27T22:00\",\"2026-12-27T23:00\",\"2026-12-28T00:00\",\"2026-12-28T01:00\",\"2026-12-28T02:00\",\"2026-12-28T03:00\",\"2026-12-28T04:00\",\"2026-12-28T05:00\",\"2026-12-28T06:00\",\"2026-12-28T07:00\",\"2026-12-28T08:00\",\"2026-12-28T09:00\",\"2026-12-28T10:00\",\"2026-12-28T11:00\",\"2026-12-28T12:00\",\"2026-12-28T13:00\",\"2026-12-28T14:00\",\"2026-12-28T15:00\",\"2026-12-28T16:00\",\"2026-12-28T17:00\",\"2026-12-28T18:00\",\"2026-12-28T19:00\",\"2026-12-28T20:00"
+ ],
+ "om_arch": [
+  200,
+  "{\"latitude\":54.868187,\"longitude\":17.5,\"generationtime_ms\":270.82693576812744,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":0.0,\"hourly_units\":{\"time\":\"iso8601\",\"wind_speed_100m\":\"km/h\",\"shortwave_radiation\":\"W/m²\",\"temperature_2m\":\"°C\"},\"hourly\":{\"time\":[\"2016-01-01T00:00\",\"2016-01-01T01:00\",\"2016-01-01T02:00\",\"2016-01-01T03:00\",\"2016-01-01T04:00\",\"2016-01-01T05:00\",\"2016-01-01T06:00\",\"2016-01-01T07:00\",\"2016-01-01T08:00\",\"2016-01-01T09:00\",\"2016-01-01T10:00\",\"2016-01-01T11:00\",\"2016-01-01T12:00\",\"2016-01-01T13:00\",\"2016-01-01T14:00\",\"2016-01-01T15:00\",\"2016-01-01T16:00\",\"2016-01-01T17:00\",\"2016-01-01T18:00\",\"2016-01-01T19:00\",\"2016-01-01T20:00\",\"2016-01-01T21:00\",\"2016-01-01T22:00\",\"2016-01-01T23:00\",\"2016-01-02T00:00\",\"2016-01-02T01:00\",\"2016-01-02T02:00\",\"2016-01-02T03:00\",\"2016-01-02T04:00\",\"2016-01-02T05:00\",\"2016-01-02T06:00\",\"2016-01-02T07:00\",\"2016-01-02T08:00\",\"2016-01-02T09:00\",\"2016-01-02T10:00\",\"2016-01-02T11:00\",\"2016-01-02T12:00\",\"2016-01-02T13:00\",\"2016-01-02T14:00\",\"2016-01-02T15:00\",\"2016-01-02T16:00\",\"2016-01-02T17:00\",\"2016-01-02T18:00\",\"2016-01-02T19:00\",\"2016-01-02T20:00\",\"2016-01-02T21:00\",\"2016-01-02T22:00\",\"2016-01-02T23:00\"],\"wind_speed_100m\":[29.3,27.8,26.3,26.2,26.5,26.6,26.4,26.9,27.4,26.3,24.1,24.4,24.9,23.4,23.6,25.2,27.5,30.6,31.3,30.8,29.3,29.3,30.7,28.9,27.7,28.6,29.8,31.9,34.3,35.5,34.3,33.0,32.7,35.7,39.0,38.2,37.6,36.9,35.9,37.4,39.3,39.9,39.7,38.7,37.5,36.1,37.2,36.3],\"shortwave_radiation\":[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,10.0,61.0,110.0,134.0,129.0,102.0,49.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,8.0,55.0,97.0,116.0,117.0,87.0,48.0,4.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0],\"temperature_2m\":[-3.7,-3.9,-4.3,-4.5,-4.7,-4.8,-5.0,-5.2,-5.0,-4.6,-4.1,-3.5,-3.2,-3.0,-3.5,-3.9,-4.2,-4.6,-5.0,-5.6,-6.1,-6.7,-7.1,-7.5,-7.8,-7.9,-7.9,-7.7,-7.5,-7.4,-7.3,-7.2,-7.2,-7.1,-6.9,-6.7,-6.6,-6.6,-6.9,-7.1,-7.4,-7.8,-8.1,-8.4,-8.8,-9.1,-9.2,-9.4]}}"
+ ],
+ "om_histfc": [
+  200,
+  "{\"latitude\":54.900448,\"longitude\":17.504028,\"generationtime_ms\":197.49867916107178,\"utc_offset_seconds\":0,\"timezone\":\"GMT\",\"timezone_abbreviation\":\"GMT\",\"elevation\":0.0,\"hourly_units\":{\"time\":\"iso8601\",\"wind_speed_100m\":\"km/h\"},\"hourly\":{\"time\":[\"2022-01-01T00:00\",\"2022-01-01T01:00\",\"2022-01-01T02:00\",\"2022-01-01T03:00\",\"2022-01-01T04:00\",\"2022-01-01T05:00\",\"2022-01-01T06:00\",\"2022-01-01T07:00\",\"2022-01-01T08:00\",\"2022-01-01T09:00\",\"2022-01-01T10:00\",\"2022-01-01T11:00\",\"2022-01-01T12:00\",\"2022-01-01T13:00\",\"2022-01-01T14:00\",\"2022-01-01T15:00\",\"2022-01-01T16:00\",\"2022-01-01T17:00\",\"2022-01-01T18:00\",\"2022-01-01T19:00\",\"2022-01-01T20:00\",\"2022-01-01T21:00\",\"2022-01-01T22:00\",\"2022-01-01T23:00\",\"2022-01-02T00:00\",\"2022-01-02T01:00\",\"2022-01-02T02:00\",\"2022-01-02T03:00\",\"2022-01-02T04:00\",\"2022-01-02T05:00\",\"2022-01-02T06:00\",\"2022-01-02T07:00\",\"2022-01-02T08:00\",\"2022-01-02T09:00\",\"2022-01-02T10:00\",\"2022-01-02T11:00\",\"2022-01-02T12:00\",\"2022-01-02T13:00\",\"2022-01-02T14:00\",\"2022-01-02T15:00\",\"2022-01-02T16:00\",\"2022-01-02T17:00\",\"2022-01-02T18:00\",\"2022-01-02T19:00\",\"2022-01-02T20:00\",\"2022-01-02T21:00\",\"2022-01-02T22:00\",\"2022-01-02T23:00\"],\"wind_speed_100m\":[37.8,43.8,42.7,47.6,48.4,48.4,46.8,42.5,39.9,37.4,32.6,28.7,29.3,27.2,22.6,22.3,19.2,18.8,19.1,21.7,25.8,30.3,34.1,37.8,43.4,44.8,45.1,48.0,49.2,50.0,48.9,46.4,44.0,48.6,52.0,50.6,48.1,50.9,48.8,44.0,39.2,50.4,48.3,59.6,55.0,57.3,62.1,57.3]}}"
+ ]
+}
