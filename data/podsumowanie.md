@@ -20,23 +20,23 @@
 - Irlandia Północna (UK): emisyjność 158 g/kWh (+38,8% r/r, lis 2026)
 - Chorwacja: emisyjność 135 g/kWh (-38,4% r/r, tydz. 51)
 
-Zapytania do Energy-Charts: 120 (public_power: 120); czas: 187 min
+Zapytania do Energy-Charts: 124 (public_power: 124); czas: 194 min
 Prognozy pobrane dla: AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, EU, FI, FR, GB, GR, HR, HU, IE, IT, LT, LU, LV, NL, NO, PL, PT, RO, SE, SI, SK, UK
-Ceny na dziś (2026-12-25): 0 z 15 stref; brak: AT, BE, CH, CZ, DE-LU, DK1, DK2, FR, HU, IT-North, NL, NO2, PL, SE4, SI
+Ceny na dziś (2026-12-26): 0 z 15 stref; brak: AT, BE, CH, CZ, DE-LU, DK1, DK2, FR, HU, IT-North, NL, NO2, PL, SE4, SI
 Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): IE 12 (w tym 3 luki), UK 11 (w tym 2 luki)
 Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): IE 2
-- EU: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- AT: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- BE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- BG: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- HR: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- CY: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- CZ: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- DK: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503
-- EE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- FI: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- FR: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- GR: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- ES: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
-- NL: błąd pobierania produkcji 2026-12-13..2026-12-24: HTTP 503
-- IE: błąd pobierania produkcji 2026-12-12..2026-12-24: HTTP 503
+- EU: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- AT: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- BE: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- BG: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- HR: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- CY: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- CZ: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- DK: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503
+- EE: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- FI: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- FR: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- GR: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- ES: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+- NL: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503
+- IE: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
