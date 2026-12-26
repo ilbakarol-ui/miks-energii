@@ -53,7 +53,7 @@ Działa w chmurze GitHub (GitHub Actions), raz dziennie, bez niczego na Twoim ko
 - **Miks Polski** – godziny, doby, miesiące i lata od 2016 r., wymiana z sąsiadami.
 - **Capture i profile** – capture price i rate źródeł wobec base, profile 12 miesięcy × 24 godziny (rok = 100), kształt ceny w dobie.
 
-Dane: `data/pl/` – `h/` godziny z ENTSO-E (od 2016), `pse/` (od 14.06.2024), `wx/` pogoda Open-Meteo i ERA5, `outages.json`, `fuel_monthly.csv`, `eurpln.csv`.
+Dane: `data/pl/` – `h/` godziny z ENTSO-E (od 2016; ceny Polski w obliczeniach od III 2017, wcześniej w źródle brakuje nocy), `pse/` (od 14.06.2024), `wx/` pogoda Open-Meteo i ERA5, `outages.json`, `fuel_monthly.csv`, `eurpln.csv`.
 Odświeża je `mixtracker/pl_daily.py` w obu przebiegach dziennych; obliczenia są w `mixtracker/trader.py`. Historię można pobrać ponownie:
 `python -m mixtracker.pl_market --from 2016-01-01` (wymaga `ENTSOE_TOKEN`), PSE i pogodę: `python scripts/pl_backfill.py pse` i `wx`.
 Wyłączenie: `"poland": false` w `config/settings.json`.

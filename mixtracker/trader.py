@@ -32,6 +32,7 @@ GROUP = {"hydro_ror": "hydro", "hydro_reservoir": "hydro", "hydro_other": "hydro
          "peat_shale": "other", "nuclear": "other"}
 CAPTURE = ["solar", "wind_onshore", "wind_offshore", "gas", "hard_coal", "lignite", "biomass", "hydro", "storage", "load"]
 MIN_MW = 15                 # średnia produkcja, poniżej której capture price nie jest liczony (np. rozruch farmy)
+PRICE_FROM = pd.Timestamp("2017-02-28T23:00Z")   # wcześniej w ENTSO-E brakuje polskich cen nocnych (2016: ok. 27% godzin) – średnie byłyby zawyżone
 BORDERS = {"de": "Niemcy", "cz": "Czechy", "sk": "Słowacja", "lt": "Litwa", "se": "Szwecja", "ua": "Ukraina"}
 
 
@@ -62,6 +63,7 @@ def prepare(raw: pd.DataFrame) -> pd.DataFrame:
     for c in ("load", "storage_charge", "price", "price_de", "price_cz", "price_se4", "load_fc", "solar_fc",
               "wind_onshore_fc", "wind_offshore_fc", *[f"flow_{b}" for b in BORDERS]):
         d[c] = raw[c] if c in raw else np.nan
+    d["price"] = d.price.where(d.index >= PRICE_FROM)
     d["wind"] = d[[c for c in ("wind_onshore", "wind_offshore") if c in d]].sum(axis=1, min_count=1)
     d["wind_fc"] = d[["wind_onshore_fc", "wind_offshore_fc"]].sum(axis=1, min_count=1)
     if "solar" not in d:
@@ -132,13 +134,16 @@ def capture_block(d: pd.DataFrame, today: pd.Timestamp) -> dict:
     y = capture(d, "y")
     y = y[y.hours >= 24 * 60]
     names = [s for s in CAPTURE if s in m]
+    # rok, w którym ceny zaczynają się później (2017: od marca) – etykieta z pierwszym miesiącem
+    fm = d[d.price.notna()].groupby("y").m.min()
+    part = [int(fm[k]) if fm[k] > 1 else None for k in y.index]
 
     def tab(t, idx):
         return {"idx": idx, "base": rl(t.base, 2), "neg": rl(t.neg, 0),
                 "cp": {s: rl(t[s], 2) for s in names}, "gwh": {s: rl(t[f"{s}_gwh"], 0) for s in names},
                 "negshare": {s: rl(t[f"{s}_negshare"], 1) for s in ("solar", "wind") if f"{s}_negshare" in t}}
     last12 = d[d.index >= d.index.max() - pd.Timedelta(days=365)].assign(k="12m")
-    return {"sources": names, "month": tab(m, list(m.index)), "year": tab(y, [int(v) for v in y.index]),
+    return {"sources": names, "month": tab(m, list(m.index)), "year": {**tab(y, [int(v) for v in y.index]), "from": part},
             "last12": tab(capture(last12, "k"), ["12m"]), "partial_year": int(today.year), "partial_month": today.strftime("%Y-%m")}
 
 
@@ -208,7 +213,7 @@ def mix_block(d: pd.DataFrame) -> dict:
         cov = gg.gen.count() / gg.size()
         t = t[cov >= min_share]
         for s in src:
-            t[s] = t[s].where(gg[s].count().reindex(t.index) >= 0.5 * gg.size().reindex(t.index))
+            t[s] = t[s].where(gg[s].count().reindex(t.index) >= (0.3 if s in ("wind_offshore", "solar") else 0.5) * gg.size().reindex(t.index))
         return {"idx": [x if isinstance(x, str) else int(x) for x in t.index], "v": {c: rl(t[c], 3) for c in src + ["load", "imp", "gen"]}}
     # r/r w tym samym oknie: od 1 stycznia do ostatniej pełnej doby
     ld = pd.Timestamp(dd.index[-1])
