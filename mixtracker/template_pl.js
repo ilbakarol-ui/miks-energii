@@ -110,7 +110,7 @@
     if (P && P.rows.length) {
       const b = (O.backtest || {})["3"] || (O.backtest || {})["1"], ch = P.change ? P.change.rows : {};
       $("t-out-s").textContent = `plan PSE z ${P.published} UTC; cena to szacunek modelu`;
-      table("t-out", ["Doba", "Base: szacunek", "8–20", "Poza 8–20", "Wynik aukcji", "Zapotrz., GW", "Wiatr, GW", "PV, GW", "Rezydualne, GW", "Maks. rezyd., GW", "Zapas mocy ponad wymagany, GW"],
+      table("t-out", ["Doba", b ? `Base: szacunek, ±${n0(b.mae)}` : "Base: szacunek", "8–20", "Poza 8–20", "Wynik aukcji", "Zapotrz., GW", "Wiatr, GW", "PV, GW", "Rezydualne, GW", "Maks. rezyd., GW", "Zapas mocy ponad wymagany, GW"],
         P.rows.map((r) => { const c = ch[r.date] || {}, z = (v) => (isNum(v) && Math.abs(v) >= 0.05 ? ` <span class="muted">(${sg(v)})</span>` : "");
           return [dshort(r.date), `<b>${n0(r.base)}</b>`, n0(r.day), n0(r.night), isNum(r.actual) ? n1(r.actual) : "–", n1(r.load) + z(c.load), n1(r.wind) + z(c.wind), n1(r.solar) + z(c.solar), n1(r.resid), n1(r.resid_max), `${n1(r.margin)} <span class="muted">(godz. ${r.margin_h})</span>`]; }));
       $("t-out-n").textContent = `Szacunek ceny: krzywa cena–obciążenie rezydualne z ostatnich 8 tygodni zastosowana do planu PSE.` + (b ? ` Średni błąd base w teście na ${b.n} dobach: ${n1(b.mae)} €/MWh przy 3 dniach wyprzedzenia (przyjęcie ostatniej znanej ceny: ${n1(b.naive)}). Test korzysta z prognoz popytu i OZE na dzień następny, więc realny błąd na dalsze dni jest większy.` : "") + (P.change ? ` W nawiasach zmiana wobec planu z ${fdate(P.change.from)}.` : "");

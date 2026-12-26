@@ -287,7 +287,7 @@ def backtest(d: pd.DataFrame, days: int = 45, leads=(1, 3, 5)) -> dict:
                 continue
             f = np.nanmean(c(g.resid_fc.to_numpy(float), g.h.to_numpy(float)))
             prev = (pd.Timestamp(x) - pd.Timedelta(days=L)).strftime("%Y-%m-%d")
-            if prev in dl.index and np.isfinite(f):
+            if prev in dl.index and np.isfinite(f) and dl.loc[prev, "count"] >= 23:
                 e.append(f - dl.loc[x, "mean"])
                 b.append(dl.loc[prev, "mean"] - dl.loc[x, "mean"])
         if e:

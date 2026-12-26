@@ -201,11 +201,14 @@ def parse_prices(text: str, currency: str = "EUR") -> pd.Series:
                 pos, p = (_text(pt, "position"), _text(pt, "price.amount")) if _strip(pt.tag) == "Point" else (None, None)
                 if pos and p is not None and 1 <= int(pos) <= len(vals):
                     vals.iloc[int(pos) - 1] = float(p)
-            parts.append((seq, vals.ffill() if (_text(ts, "curveType") or "A01") == "A03" else vals))
+            parts.append((seq, start, vals.ffill() if (_text(ts, "curveType") or "A01") == "A03" else vals))
     if not parts:
         return pd.Series(dtype=float)
-    first = min(q for q, _ in parts)
-    s = pd.concat([v for q, v in parts if q == first])
+    # pierwsza aukcja osobno dla każdej doby: 20.11.2026 miała w ENTSO-E tylko pozycję 2 (D-20261226-1)
+    first: dict = {}
+    for q, t, _ in parts:
+        first[t] = min(q, first.get(t, q))
+    s = pd.concat([v for q, t, v in parts if q == first[t]])
     s = s[~s.index.duplicated(keep="last")].sort_index()
     s.index = s.index.tz_convert("UTC") if s.index.tz is not None else s.index.tz_localize("UTC")
     return s
