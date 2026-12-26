@@ -19,19 +19,15 @@ jobs:
           ENTSOE_TOKEN: ${{ secrets.ENTSOE_TOKEN }}
         run: |
           python - <<'P'
-          import time,datetime as dt,os
+          import datetime as dt,os,re
           from mixtracker import pl_market as p, entsoe
-          g=entsoe.Client.get
-          def t(self,q):
-              a=time.time()
-              try: r=g(self,q); print(q["documentType"],q.get("in_Domain") or q.get("outBiddingZone_Domain"),q["periodStart"],len(r),round(time.time()-a,1),flush=True); return r
-              except Exception as e: print("BŁĄD",q["documentType"],q["periodStart"],e,round(time.time()-a,1),flush=True); raise
-          entsoe.Client.get=t
-          log=[]; df=p.fetch(entsoe.Client(os.environ["ENTSOE_TOKEN"].strip()),dt.date(2026,9,20),dt.date(2026,12,28),log)
-          print(p.write(df),log)
+          c=entsoe.Client(os.environ["ENTSOE_TOKEN"].strip())
+          t=c.get({"documentType":"A44","in_Domain":p.PL,"out_Domain":p.PL,"periodStart":"202611192300","periodEnd":"202611202300"})
+          print(re.sub(r"<Point>.*?</Point>","",t,flags=re.S)[:3500])
+          s=p.fetch_price(c,p.PL,dt.date(2026,11,20),dt.date(2026,11,21)); print("WYNIK",len(s),s.mean())
           P
       - if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/pl && git commit -m "próba" && git push
+          true
