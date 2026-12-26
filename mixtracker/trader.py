@@ -427,6 +427,11 @@ def res_models(d: pd.DataFrame, wx: pd.DataFrame, hist: pd.DataFrame) -> pd.Data
     kS = float((hs.solar * hs.ghi).sum() / (hs.ghi ** 2).sum())
     for m, q in wx.groupby("model"):
         w = pd.DataFrame({"model": m, "wind": np.clip(X(q) @ bw, 0, None), "solar": np.clip(kS * q.ghi.to_numpy(float), 0, None), "temp": q.temp}, index=q.index)
+        # modele różnią się systematycznie siłą wiatru – korekta na produkcji z ostatnich 2 tygodni (najwyżej ±40%)
+        for k in ("wind", "solar"):
+            j = pd.concat([w[k], d[k]], axis=1, keys=["m", "a"]).dropna()
+            if len(j) >= 120 and j.m.sum() > 0 and m != "n":
+                w[k] *= float(np.clip(j.a.sum() / j.m.sum(), 0.6, 1.4))
         out.append(w)
     return pd.concat(out)
 

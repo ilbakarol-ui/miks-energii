@@ -24,6 +24,7 @@ FOLDER = store.DATA / "pl" / "wx"
 POINTS = store.ROOT / "config" / "pl_points.csv"
 MODELS = {"ecmwf_ifs025": "ECMWF", "icon_seamless": "ICON", "gfs_seamless": "GFS"}
 DAYS = 10
+PAST = 14            # wstecz – do kalibracji każdego modelu na rzeczywistej produkcji
 RUNS_KEEP = 45
 VARS = ["wind_speed_100m", "shortwave_radiation", "temperature_2m", "cloud_cover", "snow_depth"]
 FEATURES = ["cf_on", "cf_off", "ghi", "temp", "cloud", "snow"]
@@ -74,7 +75,7 @@ def update_forecast(log: list, get=_get, now: pd.Timestamp | None = None) -> boo
     parts = []
     for m, name in MODELS.items():
         try:
-            js = get(FORECAST_URL, {**_params(pts, VARS), "models": m, "forecast_days": DAYS, "past_days": 2})
+            js = get(FORECAST_URL, {**_params(pts, VARS), "models": m, "forecast_days": DAYS, "past_days": PAST})
             df = combine(_frames(js, VARS), pts).dropna(subset=["temp"])
             if df.empty:
                 raise RuntimeError("pusta odpowiedź")
@@ -91,7 +92,7 @@ def update_forecast(log: list, get=_get, now: pd.Timestamp | None = None) -> boo
     o.index.name = "utc"
     o.to_csv(FOLDER / "fc.csv.gz", compression={"method": "gzip", "mtime": 0})
     # migawka dobowa wydania
-    loc = df.copy()
+    loc = df[df.index >= now.normalize() - pd.Timedelta(days=1)].copy()
     loc["date"] = loc.index.tz_convert(TZ).strftime("%Y-%m-%d")
     g = loc.groupby(["model", "date"])[FEATURES[:4]].agg(["mean", "count"])
     full = g[("temp", "count")] >= 23
