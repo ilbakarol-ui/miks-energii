@@ -46,6 +46,18 @@ Działa w chmurze GitHub (GitHub Actions), raz dziennie, bez niczego na Twoim ko
 - **Dane oficjalne Eurostatu**: najnowszy opublikowany miesiąc (zwykle sprzed 2–3 miesięcy), r/r i względem średniej 5 lat, porównanie z danymi dziennymi. Tylko tutaj jest Malta, bo nie ma dla niej danych dziennych.
 - **Kontrola danych**: ostatni dzień z danymi dla każdego kraju, luki, źródło zużycia, ceny, prognozy, nierozpoznane typy produkcji i wykryte nagłe skoki w danych źródła (np. zmiana sposobu raportowania).
 
+### Zakładki tradera: Polska (od 26.12.2026)
+
+- **Dziś** – base/peak, ceny godzinowe Polski i sąsiadów, rozkład zmiany ceny, plan PSE na ok. 11 dni z szacunkiem ceny, wiatr, PV i temperatura z ECMWF, ICON i GFS.
+- **Cenotwórczość** – cena a obciążenie rezydualne, koszty krańcowe i czyste spready, sąsiedzi, TB2/TB4, rynek bilansujący, redukcje OZE, niedostępność bloków.
+- **Miks Polski** – godziny, doby, miesiące i lata od 2016 r., wymiana z sąsiadami.
+- **Capture i profile** – capture price i rate źródeł wobec base, profile 12 miesięcy × 24 godziny (rok = 100), kształt ceny w dobie.
+
+Dane: `data/pl/` – `h/` godziny z ENTSO-E (od 2016; ceny Polski w obliczeniach od III 2017, wcześniej w źródle brakuje nocy), `pse/` (od 14.06.2024), `wx/` pogoda Open-Meteo i ERA5, `outages.json`, `fuel_monthly.csv`, `eurpln.csv`.
+Odświeża je `mixtracker/pl_daily.py` w obu przebiegach dziennych; obliczenia są w `mixtracker/trader.py`. Historię można pobrać ponownie:
+`python -m mixtracker.pl_market --from 2016-01-01` (wymaga `ENTSOE_TOKEN`), PSE i pogodę: `python scripts/pl_backfill.py pse` i `wx`.
+Wyłączenie: `"poland": false` w `config/settings.json`.
+
 ## Uruchomienie (jednorazowo, ok. 15 minut)
 
 1. **Repozytorium**: na GitHubie kliknij **New repository**, podaj nazwę (np. `miks-energii`) i wybierz **Public**, potem **Create**.

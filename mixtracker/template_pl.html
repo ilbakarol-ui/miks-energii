@@ -1,0 +1,88 @@
+  <div id="tab-today" role="tabpanel" aria-labelledby="tab-btn-today" class="plt" hidden>
+    <section aria-labelledby="h-td"><div class="head"><h2 id="h-td">Rynek dnia następnego w Polsce</h2><span class="small muted" id="t-asof"></span></div>
+      <ul class="brief panel" id="t-brief"></ul></section>
+    <div class="kpis" id="t-kpis"></div>
+    <section aria-labelledby="h-tc"><div class="head"><h2 id="h-tc">Cena godzinowa i to, co ją ustawia</h2><div class="seg" id="t-days" role="group" aria-label="Doba"></div></div>
+      <div class="grid2">
+        <div class="panel stackg"><h3>Cena day-ahead, €/MWh</h3><div class="legend" id="t-price-l"></div><div class="chart" id="t-price"></div></div>
+        <div class="panel stackg"><h3>Prognozy sprzed aukcji, GW</h3><div class="legend" id="t-res-l"></div><div class="chart" id="t-res"></div><p class="small muted">Obciążenie rezydualne = zapotrzebowanie − wiatr − fotowoltaika. Tę część pokrywają elektrownie cieplne, woda, magazyny i import.</p></div>
+      </div></section>
+    <section aria-labelledby="h-tw"><div class="head"><h2 id="h-tw">Skąd zmiana ceny</h2><span class="small muted" id="t-why-d"></span></div>
+      <div class="tablebox"><table class="ro" id="t-why"></table></div>
+      <p class="small muted">„Obciążenie rezydualne” to zmiana ceny wynikająca z samego popytu, wiatru i słońca na krzywej z ostatnich 8 tygodni. „Reszta” to paliwa, CO₂, dostępność bloków, import i strategia ofert.</p></section>
+    <section aria-labelledby="h-to"><div class="head"><h2 id="h-to">Najbliższe dni</h2><span class="small muted" id="t-out-s"></span></div>
+      <div class="tablebox"><table class="ro" id="t-out"></table></div>
+      <p class="small muted" id="t-out-n"></p>
+      <div class="grid2">
+        <div class="panel stackg"><h3>Wiatr według trzech modeli pogody, GW</h3><div class="legend" id="t-wm-l"></div><div class="chart" id="t-wm"></div></div>
+        <div class="panel stackg"><h3>Fotowoltaika według trzech modeli pogody, GW</h3><div class="legend" id="t-sm-l"></div><div class="chart" id="t-sm"></div></div>
+      </div>
+      <div class="panel stackg"><h3>Temperatura według trzech modeli pogody, °C</h3><div class="legend" id="t-tm-l"></div><div class="chart" id="t-tm"></div><p class="small muted" id="t-wm-n"></p></div></section>
+    <section aria-labelledby="h-t14"><div class="head"><h2 id="h-t14">Ostatnie 14 dni</h2><span class="small muted">€/MWh i GW, średnio w dobie</span></div>
+      <div class="tablebox"><table class="ro" id="t-14"></table></div>
+      <p class="small muted">Peak to godziny 8–20 w dni robocze. TB2 to różnica między 2 najdroższymi a 2 najtańszymi godzinami doby. Spready czyste: gaz 55%, węgiel 40% sprawności, z kosztem CO₂.</p></section>
+  </div>
+
+  <div id="tab-drivers" role="tabpanel" aria-labelledby="tab-btn-drivers" class="plt" hidden>
+    <section aria-labelledby="h-ds"><div class="head"><h2 id="h-ds">Cena a obciążenie rezydualne</h2><span class="small muted" id="d-sc-s"></span></div>
+      <div class="panel stackg"><div class="legend" id="d-sc-l"></div><div class="chart" id="d-sc"></div>
+      <p class="small muted" id="d-sc-n"></p></div></section>
+    <section aria-labelledby="h-dm"><div class="head"><h2 id="h-dm">Cena na tle kosztów elektrowni</h2><span class="small muted" id="d-fuel"></span></div>
+      <div class="grid2">
+        <div class="panel stackg"><h3>Średnia miesięczna, €/MWh</h3><div class="legend" id="d-mc-l"></div><div class="chart" id="d-mc"></div></div>
+        <div class="panel stackg"><h3>Czyste spready base, €/MWh</h3><div class="legend" id="d-sp-l"></div><div class="chart" id="d-sp"></div></div>
+      </div>
+      <div class="panel stackg"><h3>Przy jakim koszcie zamykała się cena, % godzin</h3><div class="legend" id="d-bk-l"></div><div class="chart" id="d-bk"></div>
+      <p class="small muted">Szacunek: cena każdej godziny jest porównana z kosztem krańcowym węgla brunatnego, węgla kamiennego i gazu z danego miesiąca. To nie jest informacja o faktycznie ostatniej przyjętej ofercie. Węgiel wyceniony notowaniem australijskim (ARA nie jest publiczne), krajowy może kosztować inaczej.</p></div></section>
+    <section aria-labelledby="h-dn"><div class="head"><h2 id="h-dn">Polska a sąsiedzi</h2><span class="small muted">średnia miesięczna różnica ceny, €/MWh; dodatnia = Polska droższa</span></div>
+      <div class="grid2">
+        <div class="panel stackg"><div class="legend" id="d-nb-l"></div><div class="chart" id="d-nb"></div></div>
+        <div class="panel stackg"><h3>Godziny z ceną zrównaną (różnica do 1 €/MWh), %</h3><div class="legend" id="d-cv-l"></div><div class="chart" id="d-cv"></div></div>
+      </div></section>
+    <section aria-labelledby="h-dt"><div class="head"><h2 id="h-dt">Zmienność w dobie</h2><span class="small muted">ważna dla magazynów i elastyczności</span></div>
+      <div class="grid2">
+        <div class="panel stackg"><h3>Spread TB2 i TB4, €/MWh</h3><div class="legend" id="d-tb-l"></div><div class="chart" id="d-tb"></div></div>
+        <div class="panel stackg"><h3>Godziny z ujemną ceną w miesiącu</h3><div class="chart" id="d-ng"></div></div>
+      </div></section>
+    <section aria-labelledby="h-db"><div class="head"><h2 id="h-db">Rynek bilansujący i ograniczanie OZE</h2><span class="small muted">PSE</span></div>
+      <div class="grid2">
+        <div class="panel stackg"><h3>Cena niezbilansowania i day-ahead, €/MWh, 45 dni</h3><div class="legend" id="d-cn-l"></div><div class="chart" id="d-cn"></div></div>
+        <div class="panel stackg"><h3>Polecenia redukcji wiatru i fotowoltaiki, GWh w miesiącu</h3><div class="legend" id="d-cu-l"></div><div class="chart" id="d-cu"></div></div>
+      </div></section>
+    <section aria-labelledby="h-do"><div class="head"><h2 id="h-do">Niedostępność bloków</h2><span class="small muted" id="d-ou-s"></span></div>
+      <div class="panel stackg"><div class="legend" id="d-ou-l"></div><div class="chart" id="d-ou"></div></div>
+      <div class="tablebox"><table class="ro" id="d-un"></table></div></section>
+  </div>
+
+  <div id="tab-plmix" role="tabpanel" aria-labelledby="tab-btn-plmix" class="plt" hidden>
+    <section aria-labelledby="h-my"><div class="head"><h2 id="h-my">Miks wytwarzania w Polsce</h2><span class="small muted" id="m-ytd-s"></span></div>
+      <div class="tablebox"><table class="ro" id="m-ytd"></table></div></section>
+    <section aria-labelledby="h-mh"><div class="head"><h2 id="h-mh">Praca systemu</h2><div class="seg" id="m-res" role="group" aria-label="Rozdzielczość"><button type="button" data-k="hourly">Godziny</button><button type="button" data-k="daily">Doby</button><button type="button" data-k="monthly">Miesiące</button><button type="button" data-k="yearly">Lata</button></div>
+      <div class="seg" id="m-unit" role="group" aria-label="Jednostka"><button type="button" data-k="abs">Energia</button><button type="button" data-k="pct">Udział</button></div></div>
+      <div class="panel stackg"><div class="legend" id="m-l"></div><div class="chart" id="m-c"></div><p class="small muted" id="m-n"></p></div></section>
+    <section aria-labelledby="h-mt"><div class="head"><h2 id="h-mt">Udział źródeł w kolejnych latach</h2><span class="small muted">% produkcji</span></div>
+      <div class="tablebox"><table class="ro" id="m-yt"></table></div></section>
+    <section aria-labelledby="h-mb"><div class="head"><h2 id="h-mb">Wymiana z sąsiadami</h2><span class="small muted">GWh w miesiącu, dodatnie = import do Polski</span></div>
+      <div class="tablebox"><table class="ro" id="m-bt"></table></div></section>
+  </div>
+
+  <div id="tab-capture" role="tabpanel" aria-labelledby="tab-btn-capture" class="plt" hidden>
+    <section aria-labelledby="h-cp"><div class="head"><h2 id="h-cp">Capture price źródeł</h2><div class="seg" id="c-unit" role="group" aria-label="Miara"><button type="button" data-k="rate">% ceny base</button><button type="button" data-k="cp">€/MWh</button></div></div>
+      <div class="tablebox"><table class="ro" id="c-tab"></table></div>
+      <p class="small muted">Capture price to średnia cena day-ahead ważona produkcją źródła. 100% oznacza sprzedaż po cenie base. „Zużycie” pokazuje koszt profilu odbioru kraju. Puste pole: źródło nie było raportowane albo produkcja była śladowa.</p></section>
+    <section aria-labelledby="h-cm"><div class="head"><h2 id="h-cm">Capture rate miesiącami</h2><div class="ctl2"><select id="c-src" aria-label="Źródło"></select></div></div>
+      <div class="grid2">
+        <div class="panel stackg"><h3 id="c-line-h"></h3><div class="legend" id="c-line-l"></div><div class="chart" id="c-line"></div></div>
+        <div class="panel stackg"><h3 id="c-heat-h"></h3><div class="hbox"><table class="hm" id="c-heat"></table></div></div>
+      </div>
+      <div class="panel stackg"><h3>Kanibalizacja: udział w produkcji a capture rate, miesiące</h3><div class="legend" id="c-can-l"></div><div class="chart" id="c-can"></div></div></section>
+    <section aria-labelledby="h-pf"><div class="head"><h2 id="h-pf">Standardowe profile</h2><div class="ctl2"><select id="p-src" aria-label="Profil"></select><select id="p-var" aria-label="Okres"></select><button type="button" class="btn" id="p-csv">Kopiuj jako tabelę</button></div></div>
+      <div class="panel stackg"><h3 id="p-h"></h3><div class="hbox"><table class="hm" id="p-heat"></table></div>
+      <p class="small muted" id="p-n"></p></div>
+      <div class="grid2">
+        <div class="panel stackg"><h3>Dobowy kształt w porach roku</h3><div class="legend" id="p-se-l"></div><div class="chart" id="p-se"></div></div>
+        <div class="panel stackg"><h3>Kształt ceny w dobie, % base roku</h3><div class="legend" id="p-pr-l"></div><div class="chart" id="p-pr"></div></div>
+      </div></section>
+    <section aria-labelledby="h-md"><div class="head"><h2 id="h-md">Metoda i źródła danych polskich</h2></div>
+      <div class="panel method" id="p-method"></div></section>
+  </div>
