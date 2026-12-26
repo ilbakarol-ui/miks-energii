@@ -182,9 +182,8 @@
     const ld = v.load.slice(cut).map((q) => (isNum(q) ? q / kf : null)), im = v.imp.slice(cut);
     legend($("m-l"), se.map((s) => ({ color: s.color, label: s.label })).concat(PLS.unit === "abs" ? [{ line: 1, color: css("--ink"), label: "Zużycie" }] : []));
     const ff = (q) => `${(un === "GWh" ? fmt0 : fmt1).format(q)} ${un}`;
-    stacked($("m-c"), ix, se, { unit: un, pct: PLS.unit === "pct", H: 320, xlab: lab[0], tlab: lab[1], fmt: ff, line: { label: "", values: ld, color: css("--ink") },
+    stacked($("m-c"), ix, se, { unit: un, pct: PLS.unit === "pct", H: 320, tight: PLS.res === "hourly", per: PLS.res === "hourly" ? 24 : 0, xlab: lab[0], tlab: lab[1], fmt: ff, line: { label: "", values: ld, color: css("--ink") },
       extra: (i) => `<div class="r"><span>Zużycie</span><span>${isNum(ld[i]) ? ff(ld[i]) : "–"}</span></div><div class="r"><span>Import netto</span><span>${isNum(im[i]) ? sg(im[i] / kf) + " " + un : "–"}</span></div>` + (PLS.res === "hourly" ? `<div class="r"><span>Cena</span><span>${n1(v.price[i])} €/MWh</span></div>` : "") });
-    // podpis linii zużycia jest w „extra”, więc pusty wiersz etykiety z linii nie jest potrzebny
     $("m-n").textContent = "Produkcja według ENTSO-E (jednostki objęte raportowaniem). Fotowoltaika jest raportowana od 2020 r., więc wcześniejsze lata jej nie zawierają.";
     const yy = M.yearly; table("m-yt", ["Rok", ...src.map((k) => M.sources[k]), "Produkcja, TWh", "Import netto, TWh"], yy.idx.map((y, i) => [String(y), ...src.map((k) => (isNum(yy.v[k][i]) ? fmt1.format((100 * yy.v[k][i]) / yy.v.gen[i]) : "–")), fmt1.format(yy.v.gen[i]), sg(yy.v.imp[i])]).reverse());
     const B = M.borders, bk = Object.keys(B.names); table("m-bt", ["Miesiąc", ...bk.map((k) => B.names[k]), "Razem"], B.idx.map((x, i) => [mlab(x), ...bk.map((k) => sg(B.v[k][i], fmt0)), `<b>${sg(bk.reduce((q, k) => q + (B.v[k][i] || 0), 0), fmt0)}</b>`]).reverse().slice(0, 18));
@@ -195,6 +194,10 @@
     if (!isNum(v)) return '<td class="na">–</td>';
     const t = v < mid ? (mid - v) / (mid - lo || 1) : (v - mid) / (hi - mid || 1), q = Math.min(1, Math.max(0, t)), c = v < mid ? "--dv-2" : "--dv2";
     return `<td style="background:color-mix(in srgb, var(${c}) ${Math.round(q * 62)}%, var(--surface))">${txt}</td>`;
+  }
+  function seqCell(v, lo, hi, txt) {
+    if (!isNum(v)) return '<td class="na">–</td>';
+    return `<td style="background:color-mix(in srgb, var(--dv2) ${Math.round((65 * (v - lo)) / (hi - lo || 1))}%, var(--surface))">${txt}</td>`;
   }
   function renderCapture() {
     const C = PL.capture; if (!C) { failed("c-tab"); return; }
@@ -227,7 +230,7 @@
     s2.innerHTML = vs.map((k) => `<option value="${k}"${k === PLS.pvar ? " selected" : ""}>${vn(k)}</option>`).join("");
     const f = X[PLS.pvar].f, all = f.flat().filter(isNum), hi = Math.max(...all), lo = Math.min(...all);
     $("p-h").textContent = `${PLN[PLS.psrc]}, ${vn(PLS.pvar).toLowerCase()}: miesiąc × godzina, 100 = średnia roczna`;
-    $("p-heat").innerHTML = `<thead><tr><th></th>${f[0].map((_, h) => `<th>${h}</th>`).join("")}<th>Śr.</th></tr></thead><tbody>${f.map((r, i) => `<tr><th>${MONTHS[i]}</th>${r.map((v) => heatCell(v, Math.min(lo, 0.5), 1, Math.max(hi, 1.5), n0(v * 100))).join("")}<td><b>${n0(avgOf(r) * 100)}</b></td></tr>`).join("")}</tbody>`;
+    $("p-heat").innerHTML = `<thead><tr><th></th>${f[0].map((_, h) => `<th>${h}</th>`).join("")}<th>Śr.</th></tr></thead><tbody>${f.map((r, i) => `<tr><th>${MONTHS[i]}</th>${r.map((v) => seqCell(v, lo, hi, n0(v * 100))).join("")}<td><b>${n0(avgOf(r) * 100)}</b></td></tr>`).join("")}</tbody>`;
     $("p-n").textContent = `Godziny czasu polskiego (0 = 0:00–1:00).` + (isNum(X[PLS.pvar].avg) ? ` Średnia: ${fmt0.format(X[PLS.pvar].avg)} ${PLS.psrc === "price" ? "€/MWh" : "MW"}.` : "") + " Aby dostać profil wolumenu, pomnóż wartość/100 przez średnią moc roczną.";
     const mean = (ms) => f[0].map((_, h) => avgOf(ms.map((q) => f[q][h])) * 100), S4 = [["Zima (XII–II)", [11, 0, 1], "--p-de"], ["Wiosna (III–V)", [2, 3, 4], "--p-wind-onshore"], ["Lato (VI–VIII)", [5, 6, 7], "--p-solar"], ["Jesień (IX–XI)", [8, 9, 10], "--p-gas"]];
     lines("p-se", f[0], S4.map(([l, q, c]) => ({ label: l, values: mean(q), color: css(c) })), { unit: "%", fmt: n0, xlab: (i) => String(i), tlab: (i) => `${i}:00–${i + 1}:00` });

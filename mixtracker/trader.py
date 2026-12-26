@@ -193,7 +193,8 @@ def mix_block(d: pd.DataFrame) -> dict:
     cols = src + ["load", "imp", "price"]
     act = d[d.gen.notna()]
     last = act.index.max()
-    h = d[(d.index > last - pd.Timedelta(days=10)) & (d.index <= last)]
+    a = (last - pd.Timedelta(days=9)).tz_convert(TZ).normalize()
+    h = d[(d.index >= a) & (d.index <= last)]          # od północy, żeby podpisy osi wypadały na początku dób
     hourly = {"start": h.index[0].strftime("%Y-%m-%dT%H:%MZ"), "n": len(h), "v": {c: rl(h[c], 1 if c == "price" else 0) for c in cols}}
     g = d.groupby("date")
     dd = g[src + ["load", "imp", "gen"]].mean() * g.size().to_numpy()[:, None] / 1000

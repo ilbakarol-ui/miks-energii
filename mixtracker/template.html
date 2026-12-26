@@ -214,6 +214,7 @@ td.na, .na { color: var(--muted); }
 @media (max-width: 560px) { #x-kpis { grid-template-columns: 1fr; } }
 #x-table th.grp { text-align: center; color: var(--ink-2); font-weight: 600; border-bottom: 0; padding-bottom: 0; }
 [hidden] { display: none !important; }
+.demo.off { display: none; }
 .plt { display: grid; gap: 28px; min-width: 0; }
 .stackg { display: grid; gap: 10px; }
 .brief { margin: 0; padding: 14px 18px 14px 34px; display: grid; gap: 6px; font-size: 15px; line-height: 1.5; }
@@ -664,6 +665,7 @@ footer a, .notes a { color: var(--accent); }
     </section>
   </div>
 
+  <p class="small muted" id="pl-foot" hidden>Źródła: ENTSO-E, PSE (raporty.pse.pl), Open-Meteo (CC BY 4.0), EEX, FRED, NBP. Opis metody jest na dole zakładki „Capture i profile”. Materiał informacyjny, nie rekomendacja.</p>
   <footer>
     <p>Dane dzienne: <a href="https://energy-charts.info" target="_blank" rel="noopener">Energy-Charts.info</a> (Fraunhofer ISE, licencja CC BY 4.0), na podstawie ENTSO-E Transparency Platform i operatorów sieci. Dane miesięczne oficjalne: <a href="https://ec.europa.eu/eurostat/databrowser/view/nrg_cb_pem/default/table" target="_blank" rel="noopener">Eurostat nrg_cb_pem i nrg_cb_em</a>.</p>
     <p>Produkcja = publiczna produkcja netto (bez części autoprodukcji przemysłowej). Zużycie = obciążenie sieci według ENTSO-E (z pompowaniem i stratami). Saldo wymiany wyliczone z bilansu: zużycie − (produkcja − pompowanie). Dni z pokryciem danych poniżej 80% są pomijane.</p>
@@ -1097,8 +1099,8 @@ const DATA = /*__DATA__*/null;
     const y = (v) => B - (v / y1) * (B - T);
     yAxis(svg, ticks, y, L, R, opts.pct ? "%" : (opts.unit || "GWh"));
     const slot = (R - L) / n;
-    const bw = Math.min(opts.maxBar || 24, Math.max(1.5, slot - (slot > 6 ? 2 : 1)));
-    const gap = slot > 6 ? 2 : 0.6;
+    const bw = opts.tight ? slot + 0.3 : Math.min(opts.maxBar || 24, Math.max(1.5, slot - (slot > 6 ? 2 : 1)));
+    const gap = opts.tight ? 0 : slot > 6 ? 2 : 0.6;
     const x = (i) => L + slot * i + (slot - bw) / 2;
     for (let i = 0; i < n; i++) {
       if (!(totals[i] > 0)) continue;
@@ -1124,7 +1126,8 @@ const DATA = /*__DATA__*/null;
       opts.line.values.forEach((v, i) => { if (isNum(v)) { d += (pen ? "L" : "M") + (x(i) + bw / 2).toFixed(1) + "," + y(v).toFixed(1); pen = true; } else pen = false; });
       if (d) mk("path", { d, fill: "none", stroke: opts.line.color, "stroke-width": 2, "stroke-linejoin": "round" }, svg);
     }
-    const step = Math.ceil(n / Math.max(3, Math.floor((R - L) / 70)));
+    let step = Math.ceil(n / Math.max(3, Math.floor((R - L) / 70)));
+    if (opts.per) step = Math.ceil(step / opts.per) * opts.per;
     for (let i = 0; i < n; i += step) { const t = mk("text", { x: x(i), y: H - 6, "text-anchor": "start" }, svg); t.textContent = opts.xlab(i); }
     const hl = mk("rect", { x: 0, y: T, width: slot, height: B - T, fill: css("--band"), visibility: "hidden" }, svg);
     svg.insertBefore(hl, svg.firstChild.nextSibling);
@@ -2242,6 +2245,10 @@ const DATA = /*__DATA__*/null;
     $("country").hidden = !!PLR[t];
     $("period").hidden = t !== "mix";
     $("period-label").hidden = t !== "mix";
+    document.querySelector("footer").hidden = !!PLR[t];
+    $("pl-foot").hidden = !PLR[t];
+    $("demo").classList.toggle("off", !!PLR[t]);
+    $("stamp").hidden = !!PLR[t] && !m.demo;
     if (PLR[t]) renderPl(t);
     if (t === "mix") { renderCountry(); renderMap(); }
     if (t === "wind") renderWind();
