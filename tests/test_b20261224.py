@@ -96,6 +96,7 @@ def _seed(codes):
 
 def test_night_outage_short_tries_and_second_pass(tmp_store):
     s = {**store.load_settings(), "history_years": 0}
+    s["refetch_days_weekly"] = s["refetch_days"]                      # w poniedziałek też jedno zapytanie na kraj
     codes = ["AT", "BE", "BG", "CZ", "DE"]
     _seed(codes)
     c = _Flaky(dt.date(2020, 1, 1), good={"de"})

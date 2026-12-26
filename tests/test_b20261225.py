@@ -46,7 +46,9 @@ def test_fill_gaps_and_eu_sum(tmp_store, monkeypatch):
     assert res["PL"] == res["DE"] >= 2 and res["EU"] == res["PL"]
     pl, eu = store.read_daily("PL"), store.read_daily("EU")
     d = pl.index[-1]
-    assert pl.at[d, "gas"] == 24000 and pl.at[d, "load"] == 24000 and eu.at[d, "gas"] == 48000
+    h = (pd.Timestamp(d.date() + dt.timedelta(days=1), tz="Europe/Warsaw") - pd.Timestamp(d.date(), tz="Europe/Warsaw")) / pd.Timedelta(hours=1)
+    mwh = 1000 * h                              # doba zmiany czasu ma 23 albo 25 godzin
+    assert pl.at[d, "gas"] == mwh and pl.at[d, "load"] == mwh and eu.at[d, "gas"] == 2 * mwh
     assert pl.iloc[0]["gas"] == 5.0 and "Zastępczo z ENTSO-E" in log[-1]
     f = Fake()                                  # komplet danych – żadnych zapytań
     assert entsoe.fill_gaps({"min_day_coverage": 0.8}, [], client=f) == {} and f.calls == []
