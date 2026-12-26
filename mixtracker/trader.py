@@ -479,7 +479,7 @@ def outlook_block(d: pd.DataFrame, dl: pd.DataFrame) -> dict:
         for x, g in pl.groupby("date"):
             if len(g) < 23 or x < today:
                 continue
-            est = c(g.resid.to_numpy(float) + shift, g.h.to_numpy(float)) if c is not None else np.full(len(g), np.nan)
+            est = c(g.resid.to_numpy(float) + shift, g.h.to_numpy(float)) if c is not None and x not in priced else np.full(len(g), np.nan)
             wd = pd.Timestamp(x).weekday()
             dayh = ((g.h >= 8) & (g.h < 20)).to_numpy()
             rows.append({"date": x, "load": r(g.load.mean() / 1000, 2), "wind": r(g.wind.mean() / 1000, 2), "solar": r(g.solar.mean() / 1000, 2),

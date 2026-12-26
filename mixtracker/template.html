@@ -953,6 +953,7 @@ const DATA = /*__DATA__*/null;
     if (v === 0) return "0";
     const a = Math.max(...ticks.map(Math.abs));
     if (a >= 10000) return fmt1.format(v / 1000).replace(/,0$/, "") + "k";
+    if (a >= 1000 && a <= 2000) return fmt0.format(v);
     if (a >= 1000) return fmt2.format(v / 1000) + "k";
     return fmt2.format(v);
   }

@@ -220,7 +220,7 @@
     renderProfiles();
   }
   function renderProfiles() {
-    const P = PL.profiles; if (!P) { failed("p-heat"); return; }
+    const P = PL.profiles; if (!P || !Object.keys(P.series || {}).length) { failed("p-heat"); return; }
     const ks = Object.keys(P.series), s1 = $("p-src"), s2 = $("p-var");
     if (!s1.options.length) { s1.innerHTML = ks.map((k) => `<option value="${k}">${PLN[k]}</option>`).join(""); s1.addEventListener("change", () => { PLS.psrc = s1.value; store.set("plpsrc", s1.value); renderProfiles(); }); s2.addEventListener("change", () => { PLS.pvar = s2.value; renderProfiles(); }); $("p-csv").addEventListener("click", copyProfile); }
     if (!ks.includes(PLS.psrc)) PLS.psrc = ks[0]; s1.value = PLS.psrc;
