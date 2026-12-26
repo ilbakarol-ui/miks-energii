@@ -207,12 +207,35 @@ def update(log: list, since: str | None = None, client=None, today: dt.date | No
     return {"rows": len(df), "files": n, "seconds": round(time.time() - t0), "requests": getattr(client, "requests_made", None)}
 
 
+def backfill(log: list, since: str, workers: int = 4, today: dt.date | None = None) -> dict:
+    """Historia: lata pobierane równolegle, każdy wątek ma własnego klienta."""
+    from concurrent.futures import ThreadPoolExecutor
+    token = os.environ["ENTSOE_TOKEN"].strip()
+    today = today or dt.datetime.now(dt.timezone.utc).date()
+    t0 = time.time()
+    jobs = list(chunks(dt.date.fromisoformat(since), today + dt.timedelta(days=2), 366))
+
+    def one(j):
+        lg: list = []
+        df = fetch(Client(token), *j, lg)
+        return df, lg
+    rows = files = 0
+    with ThreadPoolExecutor(workers) as ex:
+        for (df, lg), j in zip(ex.map(one, jobs), jobs):
+            log += lg
+            if not df.empty:
+                files += write(df)
+                rows += len(df)
+            print(f"{j[0]}..{j[1]}: {len(df)} h, {time.time() - t0:.0f} s", flush=True)
+    return {"rows": rows, "files": files, "seconds": round(time.time() - t0)}
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="since", default=None)
     a = ap.parse_args(argv)
     log: list = []
-    print(update(log, a.since))
+    print(backfill(log, a.since) if a.since else update(log))
     print("\n".join(log))
 
 
