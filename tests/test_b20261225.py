@@ -91,3 +91,15 @@ def test_energycharts_replaces_fallback_days(tmp_store, monkeypatch):
     s = {**store.load_settings(), "history_years": 0}
     update.update_all(s, 1, ["PL"], client=type("C", (), {"requests_made": 0, "interval": 0})(), recent_only=True)
     assert store.read_daily("PL").at[pd.Timestamp(d[0]), "gas"] == 7.0 and "zapas_dni" not in store.read_state()["PL"]
+
+
+def test_token_never_in_error(monkeypatch):
+    def boom(*a, **k):
+        raise entsoe.requests.ConnectionError("Max retries exceeded with url: /api?securityToken=tajny-token&x=1")
+    monkeypatch.setattr(entsoe.requests, "get", boom)
+    monkeypatch.setattr(entsoe.time, "sleep", lambda s: None)
+    try:
+        entsoe.Client("tajny-token", retries=2).get({})
+        assert False
+    except entsoe.EntsoeError as e:
+        assert "tajny-token" not in str(e) and "***" in str(e)

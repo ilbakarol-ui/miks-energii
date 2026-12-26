@@ -152,7 +152,8 @@ class Client:
                 r = requests.get(BASE, params={"securityToken": self.token, **params}, timeout=self.timeout,
                                  headers={"User-Agent": "energy-mix-tracker (GitHub Actions)"})
             except requests.RequestException as e:
-                last = f"{type(e).__name__}: {e}"
+                # adres w treści wyjątku zawiera token, a log trafia do publicznego repozytorium
+                last = f"{type(e).__name__}: {e}".replace(self.token, "***")
                 time.sleep(10 * (attempt + 1))
                 continue
             self.requests_made += 1
