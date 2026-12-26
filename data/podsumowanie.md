@@ -1,4 +1,4 @@
-## Miks energii UE - dane do 2026-12-22
+## Miks energii UE - dane do 2026-12-24
 
 **tydz. 51/2026 (14.12–20.12)** (UE-27)
 
@@ -20,23 +20,25 @@
 - Irlandia Północna (UK): emisyjność 158 g/kWh (+38,8% r/r, lis 2026)
 - Chorwacja: emisyjność 135 g/kWh (-38,4% r/r, tydz. 51)
 
-Zapytania do Energy-Charts: 124 (public_power: 124); czas: 194 min
+Zapytania do Energy-Charts: 8 (public_power: 8); czas: 59 min
 Prognozy pobrane dla: AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, EU, FI, FR, GB, GR, HR, HU, IE, IT, LT, LU, LV, NL, NO, PL, PT, RO, SE, SI, SK, UK
-Ceny na dziś (2026-12-26): 0 z 15 stref; brak: AT, BE, CH, CZ, DE-LU, DK1, DK2, FR, HU, IT-North, NL, NO2, PL, SE4, SI
-Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): IE 12 (w tym 3 luki), UK 11 (w tym 2 luki)
-Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): IE 2
-- EU: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- AT: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- BE: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- BG: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- HR: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- CY: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- CZ: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- DK: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503
-- EE: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- FI: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- FR: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- GR: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- ES: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
-- NL: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503
-- IE: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503
+Ceny na dziś (2026-12-26): 15 z 15 stref
+Brak dób w 14 dniach (źródło nie dosłało danych): UK 2 (ostatnia pełna doba 2026-12-22)
+Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): IE 12 (w tym 2 luki), UK 9
+Ostatnie doby niepełne mimo pokrycia (do ponownego pobrania): DE 25.12 (słońce)
+Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): UK 12, IE 1
+- EU: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503
+- AT: błąd pobierania produkcji 2026-12-15..2026-12-25: HTTP 503
+- Energy-Charts: bez świeżych danych po dwóch próbach albo z braku czasu: EU, AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, GR, ES, NL, IE, LT, LU, LV, DE, PL, PT, RO, SK, SI, SE, HU, IT, NO, CH, UK
+- GB: Elexon – 5 dób bez danych (28.11–02.12), choć nowsze doby już przychodzą (od 03.12) – źródło nie uzupełniło przerwy; ostatnia pełna doba przed przerwą 26.11
+- UK: ENTSO-E od 2025-10-24 – zużycie 0 dób, produkcja 0 dób
+- NL: ENTSO-E od 2026-09-01 – zużycie 104 doby, produkcja 104 doby; 12 dób (11.12–22.12) zostaje z Energy-Charts do korekty danych wstępnych ENTSO-E; „inne” stałe 65 GWh/d – szacunek źródła, nie pomiar
+- DK: ENTSO-E od 2026-10-25 – zużycie 58 dób, produkcja 10 dób; wobec Energy-Charts (14 dób): load +0%, solar -10%
+- DK: Energinet (uzupełnienie od 2026-11-01) – produkcja 45 dób (17.12, 19.12, 20.12, 21.12, 22.12, 23.12, 24.12, 25.12), zużycie 1 doba (23.12)
+- Zastępczo z ENTSO-E (Energy-Charts bez danych): CH 3 doby, NO 3 doby
+- Niedostępność elektrowni (ENTSO-E, dla Gaz UE): bieżące FR,BE,ES,NL; historia FR,BE,ES,NL; 8 zapytań; atom dziś niedostępny: FR 12.9 GW, BE 0.4 GW, ES 1.0 GW, NL 0.0 GW
+- Pogoda do prognoz: wspólna baza (wydanie 2026-12-26 02:43 UTC) – 30 krajów
+- Magazyny: Energy-Charts installed_power PL: FetchError
+- Magazyny: Energy-Charts installed_power PT: FetchError
+- Magazyny: Energy-Charts installed_power RO: FetchError
+- Magazyny: Energy-Charts installed_power SK: FetchError

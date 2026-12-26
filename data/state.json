@@ -2,7 +2,7 @@
  "AT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "AT: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503",
+  "last_error": "AT: błąd pobierania produkcji 2026-12-15..2026-12-25: HTTP 503",
   "last_ok": "2026-12-23T02:58+00:00",
   "names": [
    "Biomass",
@@ -120,6 +120,11 @@
   ],
   "repair": {},
   "unknown": [],
+  "zapas_dni": [
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25"
+  ],
   "zones_sig": "CH"
  },
  "CY": {
@@ -384,14 +389,14 @@
      "gen": 90003.0
     }
    },
-   "updated": "2026-12-26T05:37+00:00"
+   "updated": "2026-12-26T09:02+00:00"
   },
   "entsoe": {
    "from": "2026-10-25",
    "gen_days": 10,
    "last": "2026-12-25",
    "load_days": 58,
-   "updated": "2026-12-26T05:37+00:00"
+   "updated": "2026-12-26T09:02+00:00"
   },
   "history_complete": true,
   "last_error": "DK: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503",
@@ -490,7 +495,7 @@
  "EU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "EU: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503",
+  "last_error": "EU: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503",
   "last_ok": "2026-12-23T02:57+00:00",
   "names": [
    "Battery",
@@ -613,7 +618,7 @@
   "cursor": "2021-01-01",
   "history_complete": true,
   "last_error": "GB: Elexon – 5 dób bez danych (28.11–02.12), choć nowsze doby już przychodzą (od 03.12) – źródło nie uzupełniło przerwy; ostatnia pełna doba przed przerwą 26.11",
-  "last_ok": "2026-12-26T05:32+00:00",
+  "last_ok": "2026-12-26T08:56+00:00",
   "method": "fuelhh",
   "names": [
    "BIOMASS",
@@ -975,7 +980,7 @@
    "gen_days": 104,
    "last": "2026-12-25",
    "load_days": 104,
-   "updated": "2026-12-26T05:37+00:00"
+   "updated": "2026-12-26T09:02+00:00"
   },
   "history_complete": true,
   "last_error": "NL: błąd pobierania produkcji 2026-12-14..2026-12-25: HTTP 503",
@@ -1031,6 +1036,11 @@
   ],
   "repair": {},
   "unknown": [],
+  "zapas_dni": [
+   "2026-12-23",
+   "2026-12-24",
+   "2026-12-25"
+  ],
   "zones_sig": "NO2"
  },
  "PL": {
@@ -1253,7 +1263,7 @@
    "gen_days": 0,
    "last": null,
    "load_days": 0,
-   "updated": "2026-12-26T05:36+00:00"
+   "updated": "2026-12-26T09:00+00:00"
   },
   "history_complete": true,
   "last_error": "UK: błąd pobierania produkcji 2026-12-12..2026-12-25: HTTP 503",
