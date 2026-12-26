@@ -557,3 +557,36 @@ def block(log: list | None = None, ttf: pd.Series | None = None) -> dict:
     out["asof"] = {"price": dl.index[dl.base.notna()][-1], "gen": act.max().tz_convert(TZ).strftime("%Y-%m-%d %H:%M") if len(act) else None,
                    "first": str(d.date.iloc[0])}
     return out
+
+
+def _n(v, n=1, sign=False):
+    t = f"{abs(v):.{n}f}".replace(".", ",")
+    return ("−" if v < 0 else "+" if sign else "") + t
+
+
+def brief(p: dict) -> dict:
+    """Skrót Polski do brief.json i wiadomości porannej: gotowe zdania z datą i jednostką oraz same liczby."""
+    dd = p.get("daily") or {}
+    if not dd.get("idx"):
+        return {}
+    i = len(dd["idx"]) - 1
+    g = lambda k, j=i: dd[k][j] if dd.get(k) and j >= 0 else None  # noqa: E731
+    day = lambda s: f"{s[8:10]}.{s[5:7]}"  # noqa: E731
+    out = {"doba": dd["idx"][i], **{k: g(k) for k in ("base", "peak", "min", "max", "tb2", "neg", "de", "cz", "resid_fc", "wind_fc", "css", "cds")}}
+    z = [f"Polska, base {day(dd['idx'][i])}: {_n(g('base'))} EUR/MWh"
+         + (f" ({_n(g('base') - g('base', i - 1), sign=True)} wobec poprzedniej doby)" if g("base", i - 1) is not None else "")
+         + (f", {_n(g('base') - g('de'), sign=True)} EUR/MWh wobec Niemiec" if g("de") is not None else "") + "."]
+    if g("css") is not None and g("cds") is not None:
+        z.append(f"Czysty spread base w Polsce: gaz {_n(g('css'), 0, True)}, węgiel {_n(g('cds'), 0, True)} EUR/MWh.")
+    c = p.get("capture") or {}
+    m = c.get("month") or {}
+    if m.get("idx") and "solar" in m.get("cp", {}):
+        k = len(m["idx"]) - (2 if m["idx"][-1] == c.get("partial_month") and len(m["idx"]) > 1 else 1)
+        parts = [f"{lab} {_n(100 * m['cp'][s][k] / m['base'][k], 0)}%" for s, lab in (("solar", "fotowoltaika"), ("wind_onshore", "wiatr na lądzie"))
+                 if m["cp"].get(s) and m["cp"][s][k] is not None and m["base"][k]]
+        if parts:
+            z.append(f"Capture rate w Polsce, {m['idx'][k][5:]}.{m['idx'][k][:4]}: " + ", ".join(parts) + " ceny base.")
+    out["zdania"] = z
+    if p.get("errors"):
+        out["bledy"] = p["errors"]
+    return out

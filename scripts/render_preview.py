@@ -15,7 +15,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-from mixtracker import build, eurostat, store  # noqa: E402
+from mixtracker import build, eurostat, store, trader  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -150,6 +150,10 @@ def main(out: Path):
         except Exception:
             pass
     brief["zdania"] = ready_sentences(brief, dt.date.today())
+    # D-20261226-1: skrót polskiego rynku (zakładka „Dziś”)
+    brief["polska"] = trader.brief(payload.get("pl") or {})
+    if brief["polska"].get("zdania"):
+        brief["zdania"]["polska"] = " ".join(brief["polska"]["zdania"])
     (out / "brief.json").write_text(json.dumps(brief, ensure_ascii=False, indent=1), encoding="utf-8")
     print(json.dumps(brief, ensure_ascii=False, indent=1))
 
