@@ -5,7 +5,7 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 2,
+   "seconds": 1,
    "requests": 9,
    "weighted": 167.1,
    "http429": 0,
@@ -13,7 +13,7 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 6,
+   "seconds": 5,
    "requests": 7,
    "weighted": 63.0,
    "http429": 0,
@@ -21,35 +21,35 @@
   },
   "prev": {
    "status": "OK",
-   "seconds": 443,
+   "seconds": 451,
    "requests": 17,
    "weighted": 63.0,
    "http429": 0,
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-26",
- "updated": "2026-12-26T02:54Z",
+ "forecast_issued": "2026-12-27",
+ "updated": "2026-12-27T02:55Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-12-20",
-   "rows": 183393
+   "to": "2026-12-21",
+   "rows": 183456
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-25",
-   "rows": 68670
+   "to": "2026-12-26",
+   "rows": 68733
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-12-12",
-   "to": "2027-01-09",
+   "from": "2026-12-13",
+   "to": "2027-01-10",
    "rows": 1811
   }
  },
@@ -71,7 +71,7 @@
    },
    "prev": {
     "status": "OK",
-    "seconds": 5,
+    "seconds": 4,
     "requests": 3,
     "weighted": 15.0,
     "last_error": null
@@ -82,21 +82,21 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-12-20",
-    "rows": 43665
+    "to": "2026-12-21",
+    "rows": 43680
    },
    "prev": {
     "points": 15,
     "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-12-25",
-    "rows": 16350
+    "to": "2026-12-26",
+    "rows": 16365
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-12-12",
-    "to": "2027-01-09",
+    "from": "2026-12-13",
+    "to": "2027-01-10",
     "rows": 433
    }
   }
@@ -116,7 +116,7 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-26T02:43Z",
+  "issued": "2026-12-27T02:43Z",
   "seconds": 162,
   "requests": 8,
   "weighted": 321.3
