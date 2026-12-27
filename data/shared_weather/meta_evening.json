@@ -5,7 +5,7 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 0,
+   "seconds": 1,
    "requests": 9,
    "weighted": 167.1,
    "http429": 0,
@@ -13,17 +13,17 @@
   },
   "ensemble": {
    "status": "OK",
-   "seconds": 130,
-   "requests": 16,
+   "seconds": 978,
+   "requests": 22,
    "weighted": 93.5,
-   "http429": 1,
-   "last_error": "ensemble-api.open-meteo.com: HTTP 429 {\"error\":true,\"reason\":\"Minutely API request limit exceeded. Please try again in one minute.\"}"
+   "http429": 0,
+   "last_error": "ensemble-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2026-12-26",
- "updated": "2026-12-26T17:44Z",
+ "forecast_issued": "2026-12-27",
+ "updated": "2026-12-27T18:00Z",
  "weighted_calls": 581.9,
- "ensemble_issued": "2026-12-26",
+ "ensemble_issued": "2026-12-27",
  "ensemble_kind": "ensemble",
  "power": {
   "countries": 30,
@@ -31,9 +31,9 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2026-12-26T17:42Z",
-  "seconds": 62,
-  "requests": 7,
+  "issued": "2026-12-27T17:44Z",
+  "seconds": 222,
+  "requests": 9,
   "weighted": 321.3
  }
 }
