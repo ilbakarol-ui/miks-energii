@@ -2,7 +2,7 @@
  "AT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T03:27+00:00",
+  "last_ok": "2026-12-28T02:58+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -28,7 +28,7 @@
  "BE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:05+00:00",
+  "last_ok": "2026-12-28T02:58+00:00",
   "names": [
    "Battery",
    "Biomass",
@@ -56,8 +56,7 @@
  "BG": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "BG: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T02:59+00:00",
+  "last_ok": "2026-12-28T02:59+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -81,17 +80,14 @@
   "repair": {},
   "unknown": [],
   "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
+   "2026-12-27"
   ],
   "zones_sig": ""
  },
  "CH": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:11+00:00",
+  "last_ok": "2026-12-28T03:12+00:00",
   "names": [
    "Cross border electricity trading",
    "Hydro Run-of-River",
@@ -114,8 +110,7 @@
   "cursor": "2023-09-08",
   "floor": "2024-09-08",
   "history_complete": true,
-  "last_error": "CY: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T03:00+00:00",
+  "last_ok": "2026-12-28T03:00+00:00",
   "names": [
    "Biomass",
    "Fossil oil",
@@ -146,19 +141,12 @@
    "2026-11-06_2026-11-06": 1
   },
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "CZ": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "CZ: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T03:00+00:00",
+  "last_ok": "2026-12-28T03:00+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -184,19 +172,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": "CZ"
  },
  "DE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "DE: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-24T04:47+00:00",
+  "last_ok": "2026-12-28T03:06+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -223,20 +204,15 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": "DE-LU"
  },
  "DK": {
   "cursor": "2021-01-01",
   "energinet": {
    "from": "2026-11-01",
-   "gen_days": 46,
-   "last": "2026-12-26",
-   "load_days": 2,
+   "gen_days": 47,
+   "last": "2026-12-27",
+   "load_days": 3,
    "owned": {
     "2026-11-04": {
      "gen": 53246.0
@@ -377,20 +353,23 @@
     },
     "2026-12-26": {
      "gen": 152426.0
+    },
+    "2026-12-27": {
+     "gen": 143218.0,
+     "load": 133581.0
     }
    },
-   "updated": "2026-12-27T05:49+00:00"
+   "updated": "2026-12-28T03:25+00:00"
   },
   "entsoe": {
    "from": "2026-10-25",
    "gen_days": 10,
-   "last": "2026-12-26",
+   "last": "2026-12-27",
    "load_days": 59,
-   "updated": "2026-12-27T05:49+00:00"
+   "updated": "2026-12-28T03:22+00:00"
   },
   "history_complete": true,
-  "last_error": "DK: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T03:02+00:00",
+  "last_ok": "2026-12-28T03:01+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -416,8 +395,7 @@
  "EE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "EE: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T03:02+00:00",
+  "last_ok": "2026-12-28T03:01+00:00",
   "names": [
    "Battery",
    "Biomass",
@@ -438,18 +416,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "ES": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:06+00:00",
+  "last_ok": "2026-12-28T03:03+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -480,7 +452,7 @@
  "EU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:04+00:00",
+  "last_ok": "2026-12-28T02:57+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -517,8 +489,7 @@
  "FI": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "FI: błąd pobierania produkcji 2026-12-15..2026-12-26: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=fi&start=2026-12-15&end=2026-12-26 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
-  "last_ok": "2026-12-23T03:02+00:00",
+  "last_ok": "2026-12-28T03:02+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -542,19 +513,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "FR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "FR: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T03:03+00:00",
+  "last_ok": "2026-12-28T03:02+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -588,18 +552,12 @@
    "2026-11-21_2026-11-21": 3
   },
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": "FR"
  },
  "GB": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T05:37+00:00",
+  "last_ok": "2026-12-28T03:14+00:00",
   "method": "fuelhh",
   "names": [
    "BIOMASS",
@@ -642,7 +600,7 @@
    "2024-01-26_2024-01-26": "2026-12-27",
    "2026-07-19_2026-07-19": "2026-12-27",
    "2026-07-26_2026-07-26": "2026-12-27",
-   "2026-10-15_2026-10-15": "2026-12-21",
+   "2026-10-15_2026-10-15": "2026-12-28",
    "2026-11-27_2026-11-27": "2026-12-08",
    "2026-11-27_2026-11-28": "2026-12-09",
    "2026-11-27_2026-11-29": "2026-12-10",
@@ -657,7 +615,7 @@
  "GR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:05+00:00",
+  "last_ok": "2026-12-28T03:03+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -681,8 +639,7 @@
  "HR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "HR: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-23T02:59+00:00",
+  "last_ok": "2026-12-28T02:59+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -707,18 +664,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "HU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:09+00:00",
+  "last_ok": "2026-12-28T03:10+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -752,8 +703,7 @@
  "IE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "IE: błąd pobierania produkcji 2026-12-15..2026-12-26: HTTP 503",
-  "last_ok": "2026-12-23T03:05+00:00",
+  "last_ok": "2026-12-28T03:04+00:00",
   "names": [
    "Cross border electricity trading",
    "Fossil gas",
@@ -772,7 +722,8 @@
   ],
   "repair": {
    "2026-12-10_2026-12-10": "2026-12-21",
-   "2026-12-10_2026-12-11": "2026-12-22"
+   "2026-12-10_2026-12-11": "2026-12-22",
+   "2026-12-10_2026-12-15": "2026-12-28"
   },
   "repair_gave_up": [
    "2022-08-24_2022-08-24",
@@ -798,21 +749,16 @@
    "2026-09-28_2026-09-29": 3,
    "2026-10-23_2026-10-23": 3,
    "2026-12-10_2026-12-10": 1,
-   "2026-12-10_2026-12-11": 1
+   "2026-12-10_2026-12-11": 1,
+   "2026-12-10_2026-12-15": 1
   },
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "IT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:10+00:00",
+  "last_ok": "2026-12-28T03:11+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -853,8 +799,7 @@
  "LT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "LT: błąd pobierania produkcji 2026-12-15..2026-12-26: HTTP 503",
-  "last_ok": "2026-12-23T03:05+00:00",
+  "last_ok": "2026-12-28T03:05+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -875,19 +820,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "LU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "LU: błąd pobierania produkcji 2026-12-15..2026-12-26: HTTP 503",
-  "last_ok": "2026-12-23T03:06+00:00",
+  "last_ok": "2026-12-28T03:05+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -904,19 +842,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-23",
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": "DE-LU"
  },
  "LV": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "LV: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-24T04:45+00:00",
+  "last_ok": "2026-12-28T03:06+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -934,25 +865,19 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": ""
  },
  "NL": {
   "cursor": "2021-01-01",
   "entsoe": {
    "from": "2026-09-01",
-   "gen_days": 105,
-   "last": "2026-12-26",
-   "load_days": 105,
-   "updated": "2026-12-27T05:48+00:00"
+   "gen_days": 90,
+   "last": "2026-12-27",
+   "load_days": 90,
+   "updated": "2026-12-28T03:20+00:00"
   },
   "history_complete": true,
-  "last_error": "NL: błąd pobierania produkcji 2026-12-15..2026-12-26: HTTP 503",
-  "last_ok": "2026-12-23T03:04+00:00",
+  "last_ok": "2026-12-28T03:04+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -981,7 +906,7 @@
  "NO": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:11+00:00",
+  "last_ok": "2026-12-28T03:11+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1008,8 +933,7 @@
  "PL": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "PL: błąd pobierania produkcji 2026-12-15..2026-12-26: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-24T04:53+00:00",
+  "last_ok": "2026-12-28T03:07+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -1036,17 +960,12 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-24",
-   "2026-12-25",
-   "2026-12-26"
-  ],
   "zones_sig": "PL"
  },
  "PT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:07+00:00",
+  "last_ok": "2026-12-28T03:07+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1067,12 +986,15 @@
   ],
   "repair": {},
   "unknown": [],
+  "zapas_dni": [
+   "2026-12-27"
+  ],
   "zones_sig": ""
  },
  "RO": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:07+00:00",
+  "last_ok": "2026-12-28T03:08+00:00",
   "names": [
    "Battery",
    "Biomass",
@@ -1109,7 +1031,7 @@
  "SE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:08+00:00",
+  "last_ok": "2026-12-28T03:09+00:00",
   "names": [
    "Cross border electricity trading",
    "Fossil gas",
@@ -1130,7 +1052,7 @@
  "SI": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:08+00:00",
+  "last_ok": "2026-12-28T03:09+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1157,7 +1079,7 @@
  "SK": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-27T13:07+00:00",
+  "last_ok": "2026-12-28T03:08+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1196,10 +1118,10 @@
    "gen_days": 0,
    "last": null,
    "load_days": 0,
-   "updated": "2026-12-27T05:47+00:00"
+   "updated": "2026-12-28T03:19+00:00"
   },
   "history_complete": true,
-  "last_ok": "2026-12-27T13:11+00:00",
+  "last_ok": "2026-12-28T03:12+00:00",
   "names": [
    "Biomass",
    "Cross border electricity trading",
@@ -1220,9 +1142,9 @@
    "Wind onshore"
   ],
   "repair": {
-   "2026-12-02_2026-12-02": "2026-12-20",
+   "2026-12-02_2026-12-02": "2026-12-28",
    "2026-12-09_2026-12-09": "2026-12-20",
-   "2026-12-09_2026-12-10": "2026-12-21"
+   "2026-12-09_2026-12-10": "2026-12-28"
   },
   "repair_gave_up": [
    "2021-06-14_2022-01-28",
@@ -1247,9 +1169,9 @@
    "2024-11-07_2024-11-07": 3,
    "2026-09-28_2026-09-29": 3,
    "2026-10-23_2026-10-23": 3,
-   "2026-12-02_2026-12-02": 2,
+   "2026-12-02_2026-12-02": 3,
    "2026-12-09_2026-12-09": 1,
-   "2026-12-09_2026-12-10": 1
+   "2026-12-09_2026-12-10": 2
   },
   "unknown": [],
   "zones_sig": ""

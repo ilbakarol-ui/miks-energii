@@ -17,7 +17,7 @@
 "nominal_mw": 1330,
 "unavail_mw": 1330,
 "start": "2026-09-17T15:00:00+00:00",
-"end": "2026-12-31T22:00:00+00:00",
+"end": "2027-01-09T22:00:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -133,28 +133,6 @@
 },
 {
 "zone": "FR",
-"unit": "ST LAURENT 1",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 705,
-"start": "2026-12-27T04:30:00+00:00",
-"end": "2026-12-27T09:00:00+00:00",
-"now": true,
-"kind": "awaryjne"
-},
-{
-"zone": "FR",
-"unit": "MARTIGUES PONTEAU 6",
-"psr": "gas",
-"nominal_mw": 465,
-"unavail_mw": 465,
-"start": "2026-12-24T23:00:00+00:00",
-"end": "2026-12-27T23:00:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
 "unit": "SPEM CCG",
 "psr": "gas",
 "nominal_mw": 435,
@@ -172,6 +150,17 @@
 "unavail_mw": 428,
 "start": "2026-12-22T19:15:00+00:00",
 "end": "2026-12-31T23:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "BLENOD 5",
+"psr": "gas",
+"nominal_mw": 427,
+"unavail_mw": 427,
+"start": "2026-12-27T23:00:00+00:00",
+"end": "2026-12-28T16:30:00+00:00",
 "now": true,
 "kind": "planowe"
 },
@@ -203,8 +192,19 @@
 "psr": "nuclear",
 "nominal_mw": 910,
 "unavail_mw": 910,
-"start": "2026-12-28T23:00:00+00:00",
+"start": "2026-12-28T21:50:00+00:00",
 "end": "2026-12-31T11:00:00+00:00",
+"now": false,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "ST ALBAN 2",
+"psr": "nuclear",
+"nominal_mw": 1335,
+"unavail_mw": 785,
+"start": "2026-12-29T18:30:00+00:00",
+"end": "2026-12-29T19:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -215,7 +215,7 @@
 "nominal_mw": 1310,
 "unavail_mw": 710,
 "start": "2026-12-28T23:00:00+00:00",
-"end": "2026-12-29T17:00:00+00:00",
+"end": "2026-12-29T14:30:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -227,39 +227,6 @@
 "unavail_mw": 465,
 "start": "2026-12-30T23:00:00+00:00",
 "end": "2027-01-02T23:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "BLENOD 5",
-"psr": "gas",
-"nominal_mw": 427,
-"unavail_mw": 427,
-"start": "2026-12-27T23:00:00+00:00",
-"end": "2026-12-28T16:30:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "ST LAURENT 2",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 115,
-"start": "2026-12-27T15:00:00+00:00",
-"end": "2026-12-27T17:00:00+00:00",
-"now": false,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "CHINON 4",
-"psr": "nuclear",
-"nominal_mw": 905,
-"unavail_mw": 107,
-"start": "2026-12-27T15:30:00+00:00",
-"end": "2026-12-27T17:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -295,17 +262,6 @@
 "end": "2099-12-31T23:00:00+00:00",
 "now": true,
 "kind": "planowe"
-},
-{
-"zone": "ES",
-"unit": "ASCO 2",
-"psr": "nuclear",
-"nominal_mw": 992,
-"unavail_mw": 992,
-"start": "2026-12-16T23:00:00+00:00",
-"end": "2026-12-27T23:00:00+00:00",
-"now": true,
-"kind": "awaryjne"
 },
 {
 "zone": "ES",
@@ -375,6 +331,17 @@
 },
 {
 "zone": "NL",
+"unit": "Claus C",
+"psr": "gas",
+"nominal_mw": 1304,
+"unavail_mw": 869,
+"start": "2026-12-27T07:00:00+00:00",
+"end": "2026-12-30T17:00:00+00:00",
+"now": true,
+"kind": "planowe"
+},
+{
+"zone": "NL",
 "unit": "Hemweg 9",
 "psr": "gas",
 "nominal_mw": 440,
@@ -382,17 +349,6 @@
 "start": "2026-12-23T10:15:00+00:00",
 "end": "2026-12-28T11:00:00+00:00",
 "now": true,
-"kind": "planowe"
-},
-{
-"zone": "NL",
-"unit": "Claus C",
-"psr": "gas",
-"nominal_mw": 1304,
-"unavail_mw": 869,
-"start": "2026-12-27T07:00:00+00:00",
-"end": "2026-12-30T17:00:00+00:00",
-"now": false,
 "kind": "planowe"
 },
 {
