@@ -36,6 +36,7 @@ from .plfmt import doby
 
 BASE = "https://web-api.tp.entsoe.eu/api"
 FOLDER = store.DATA / "entsoe"
+EMPTY_RECHECK_DAYS = 30   # B-20261228-3
 CHUNK_DAYS = 30           # A75 dla jednego kraju: ok. 30 dni na zapytanie to bezpieczny rozmiar odpowiedzi
 
 # kody typów produkcji ENTSO-E -> nazwy jak w Energy-Charts (klasyfikuje je categories.classify)
@@ -191,6 +192,9 @@ def parse_prices(text: str, currency: str = "EUR") -> pd.Series:
     for ts in root:
         if _strip(ts.tag) != "TimeSeries" or (_text(ts, "currency_Unit.name") or "EUR") != currency:
             continue
+        # B-20261229-2: tylko aukcja day-ahead (A01); inne typy umowy (np. A07 = intraday) to inne ceny tej samej doby
+        if (_text(ts, "contract_MarketAgreement.type") or "A01") != "A01":
+            continue
         seq = int(_text(ts, "classificationSequence_AttributeInstanceComponent.position") or 1)
         for per in ts:
             step = RES.get(_text(per, "resolution") or "") if _strip(per.tag) == "Period" else None
@@ -210,7 +214,7 @@ def parse_prices(text: str, currency: str = "EUR") -> pd.Series:
     for q, t, _ in parts:
         first[t] = min(q, first.get(t, q))
     s = pd.concat([v for q, t, v in parts if q == first[t]])
-    s = s[~s.index.duplicated(keep="last")].sort_index()
+    s = s[~s.index.duplicated(keep="first")].sort_index()
     s.index = s.index.tz_convert("UTC") if s.index.tz is not None else s.index.tz_localize("UTC")
     return s
 
@@ -286,6 +290,25 @@ def merge_raw(old: pd.DataFrame, new: pd.DataFrame) -> pd.DataFrame:
     return out.sort_index()
 
 
+PRELIM_MIN_DAYS = 5   # B-20261227-2: tyle wspólnych dób potrzeba do przeliczenia danych wstępnych
+
+
+def scale_prelim(raw: pd.DataFrame, ec: pd.DataFrame, young, keep) -> pd.DataFrame:
+    """B-20261227-2: świeże doby NL, których Energy-Charts nie podał (awaria 23–26.12.2026), to dane wstępne ENTSO-E –
+    zużycie zaniżone o ok. 1/4 i „inne” o 50–60 GWh. Zużycie mnożymy przez medianę stosunku z zachowanych dób Energy-Charts
+    (najwyżej 14 ostatnich), a do „innych” dodajemy medianę różnicy. Energy-Charts albo korekta ENTSO-E zastąpi je później."""
+    ref = raw.index[keep][-14:]
+    if len(ref) < PRELIM_MIN_DAYS or "misc" not in raw or "misc" not in ec:
+        return raw
+    # doby po korekcie ENTSO-E mają już pełne „inne” (22.11: 64 GWh, 23.11: 6) – tych nie ruszamy
+    own = ec["load"].isna() | ((ec["load"] - raw["load"]).abs() <= 1e-3 * raw["load"])      # brak wartości z Energy-Charts
+    days = raw.index[young & ~keep & own & (raw["misc"] < 0.5 * ec.loc[ref, "misc"].median())]
+    raw = raw.copy()
+    raw.loc[days, "load"] *= float((ec.loc[ref, "load"] / raw.loc[ref, "load"]).median())
+    raw.loc[days, "misc"] += float((ec.loc[ref, "misc"] - raw.loc[ref, "misc"]).median())
+    return raw
+
+
 def apply(df: pd.DataFrame, raw: pd.DataFrame, cfg: dict, min_cov: float) -> tuple[pd.DataFrame, int, int]:
     """Nakłada doby ENTSO-E na dane Energy-Charts od cfg["from"]. Zwraca (ramka, doby zużycia, doby produkcji)."""
     if raw.empty:
@@ -298,7 +321,7 @@ def apply(df: pd.DataFrame, raw: pd.DataFrame, cfg: dict, min_cov: float) -> tup
         ec = df.reindex(raw.index)
         young = raw.index > raw.index.max() - pd.Timedelta(days=cfg["prelim_days"])
         keep = young & (ec["cov"] >= min_cov) & (ec["load"] > 1.05 * raw["load"])
-        raw = raw[~keep]
+        raw = scale_prelim(raw, ec, young, keep)[~keep]
     df = df.copy()
     n_load = n_gen = 0
     if cfg.get("load") and "load" in raw:
@@ -376,7 +399,11 @@ def update(settings: dict, log: list, budget_minutes: float = 15, client: Client
         # 1) ostatnie doby (korekty źródła), 2) historia od cfg["from"] do pierwszej pobranej doby
         ranges = [(max(frm, yesterday - dt.timedelta(days=back)), yesterday)]
         have = raw.index.min().date() if not raw.empty else yesterday - dt.timedelta(days=back)
-        if have > frm:
+        # B-20261228-3: obszar bez żadnych danych (UK/Irlandia Północna) – cała historia sprawdzana raz na 30 dni,
+        # a nie co noc (28.12.2026: 14 dodatkowych zapytań przed NL i DK, z tego samego limitu 15 min)
+        chk = st.get("empty_checked")
+        skip = raw.empty and chk and (yesterday - dt.date.fromisoformat(chk)).days < EMPTY_RECHECK_DAYS
+        if have > frm and not skip:
             ranges.append((frm, have - dt.timedelta(days=1)))
         for a0, b0 in ranges:
             cur_b = b0
@@ -392,6 +419,10 @@ def update(settings: dict, log: list, budget_minutes: float = 15, client: Client
                 write_raw(code, raw)
                 st.pop("last_error", None)
                 cur_b = a - dt.timedelta(days=1)
+        if not raw.empty:
+            st.pop("empty_checked", None)
+        elif not skip and "last_error" not in st and time.monotonic() < t_end:
+            st["empty_checked"] = yesterday.isoformat()
         df = store.read_daily(code)
         df2, n_load, n_gen = apply(df, raw, cfg, min_cov)
         store.write_daily(code, df2)
@@ -400,6 +431,13 @@ def update(settings: dict, log: list, budget_minutes: float = 15, client: Client
                    "updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes")})
         kept = kept_note(df2, raw, cfg)
         cmp = "" if kept else compare(df[df.index >= pd.Timestamp(cfg["from"])], raw)
+        if raw.empty:
+            log.append(f"{code}: ENTSO-E nie ma żadnych danych od {cfg['from']}"
+                       + (f" (pełna historia sprawdzona {st['empty_checked']}, następnie po {EMPTY_RECHECK_DAYS} dniach)"
+                          if st.get("empty_checked") else ""))
+            res[code] = (n_load, n_gen)
+            store.write_state(state)
+            continue
         log.append(f"{code}: ENTSO-E od {cfg['from']} – zużycie {doby(n_load)}, produkcja {doby(n_gen)}"
                    + (f"; wobec Energy-Charts (14 dób): {cmp}" if cmp else "") + kept)
         res[code] = (n_load, n_gen)
@@ -418,6 +456,33 @@ ZAPAS = {"AT": "10YAT-APG------L", "BE": "10YBE----------2", "BG": "10YCA-BULGAR
          "NO": "10YNO-0--------C", "CH": "10YCH-SWISSGRIDZ"}
 
 
+SOFT = "słońce, zimą mało"
+
+
+def _source_gap(df: pd.DataFrame, new: pd.DataFrame, d) -> str:
+    """Doba z pełnym pokryciem godzin, ale bez wiatru albo słońca (ENTSO-E nie ma jeszcze typu, a odczyt daje zero).
+    B-20261226-1: słońce poniżej 8% mediany 7 poprzednich dób przy medianie ≥ 5 GWh (DE 25.12.2026). Zera węgla, gazu
+    i szczytowo-pompowych są prawdziwe (FR, ES, AT, GR, IT 2025–2026).
+    B-20261229-1: wiatr równy dokładnie 0, choć w 14 dobach dawał ponad 3% zużycia (DE 28.12.2026: 0 zamiast ok. 700 GWh).
+    SOFT: samo słońce poniżej 5% zużycia – doba kraju zostaje (gaz i zużycie są prawdziwe, Gaz UE wstawia medianę słońca,
+    C-20261228-2, a strona ukrywa dobę, build._flag_partial_tail), tylko suma UE czeka."""
+    h = df[df.index < d]
+    val = lambda k: new[k].get(d) if k in new else np.nan
+    load = h["load"].tail(14).median()
+    out = []
+    for k, n in (("wind_onshore", "wiatr na lądzie"), ("wind_offshore", "wiatr na morzu")):
+        x = h[k].tail(14)
+        x = x[x > 0]
+        if len(x) >= 5 and x.median() > 0.03 * load and (pd.isna(val(k)) or val(k) == 0):
+            out.append(n)
+    if out:
+        return ", ".join(out)
+    med, v = h["solar"].tail(7).median(), val("solar")
+    if med >= 5000 and (pd.isna(v) or v < 0.08 * med):
+        return SOFT if med < 0.05 * load else "słońce"
+    return ""
+
+
 def _missing(df: pd.DataFrame, days, min_cov: float) -> list:
     ok = df["cov"].reindex(days).fillna(0) >= min_cov
     return [d for d in days if not ok[d]]
@@ -433,6 +498,7 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
     client = client or Client(token, retries=2, timeout=60)
     t_end = time.monotonic() + budget_minutes * 60
     min_cov, countries, res, fails = settings["min_day_coverage"], store.load_countries(), {}, 0
+    held, soft = [], set()
     state = store.read_state()
 
     def mark(code, days):          # Energy-Charts po powrocie zastępuje te doby (update.save)
@@ -447,6 +513,10 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
         yesterday = dt.datetime.now(ZoneInfo(c["tz"])).date() - dt.timedelta(days=1)
         miss = _missing(df, pd.date_range(yesterday - dt.timedelta(days=max_days - 1), yesterday), min_cov)
         miss = [d for d in miss if d > df.index[df["cov"].fillna(0) >= min_cov].max()]   # tylko koniec serii, nie luki w środku
+        # B-20261226-1: doby zastępcze odświeżane w każdym przebiegu – ENTSO-E dosyła je i poprawia przez kilka dni
+        since = pd.Timestamp(yesterday - dt.timedelta(days=max_days - 1))
+        old = {pd.Timestamp(d) for d in state.get(code, {}).get("zapas_dni", [])}
+        miss = sorted(set(miss) | {d for d in old if d >= since and d in df.index})
         if not miss:
             continue
         if fails >= 3 or time.monotonic() > t_end:
@@ -461,6 +531,15 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
         if "cov" not in new or "load" not in new:
             continue
         good = [d for d in miss if (new["cov"].get(d) or 0) >= min_cov and pd.notna(new["load"].get(d))]
+        gaps = {d: _source_gap(df, new, d) for d in good}
+        good = [d for d in good if gaps[d] in ("", SOFT)]
+        soft |= {d for d, g in gaps.items() if g == SOFT}
+        drop = [d for d, g in gaps.items() if g not in ("", SOFT) and d in old and d in df.index and _source_gap(df, df, d) not in ("", SOFT)]
+        if drop:                      # wpisana wcześniej doba bez wiatru albo słońca – pusta, aż ENTSO-E ją uzupełni
+            df = df.drop(index=drop)
+            store.write_daily(code, df)
+            state[code]["zapas_dni"] = [d for d in state[code]["zapas_dni"] if pd.Timestamp(d) not in drop]
+        held += [f"{code} {d:%d.%m} ({g})" for d, g in gaps.items() if g]
         if good:
             df = df.reindex(df.index.union(good))
             df.loc[good, cols] = new.reindex(columns=cols).loc[good].to_numpy()
@@ -468,29 +547,55 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
             store.write_daily(code, df)
             res[code] = len(good)
             mark(code, good)
-    if res:
-        eu_days = _fill_eu(countries, min_cov, max_days)
+    if held:
+        log.append("ENTSO-E bez wiatru albo słońca – doba kraju albo suma UE czeka na uzupełnienie: " + "; ".join(held))
+    if res or held:
+        eu_days = _fill_eu(countries, min_cov, max_days, state.get("EU", {}).get("zapas_dni", []), soft)
+        state.setdefault("EU", {}).pop("zapas_dni", None)
         if eu_days:
             res["EU"] = len(eu_days)
             mark("EU", eu_days)
         store.write_state(state)
+    if res:
         log.append("Zastępczo z ENTSO-E (Energy-Charts bez danych): "
                    + ", ".join(f"{k} {doby(v)}" for k, v in sorted(res.items())))
     return res
 
 
-def _fill_eu(countries, min_cov: float, max_days: int) -> list:
+def fill_prices(settings: dict, max_days: int = 10) -> dict:
+    """B-20261226-3: doby zastępcze z ENTSO-E mają produkcję i zużycie, ale nie ceny – te są już w data/prices (ta sama aukcja).
+    Średnia stref kraju; bez dogrywania z sieci. Zwraca {kod: liczba dób}."""
+    from . import prices
+    from .energinet import PRICE_FILL, _zone_prices
+    state, res = store.read_state(), {}
+    for code, zl in prices.load_zones(settings.get("price_licenses", ["cc_by"])).items():
+        days = [pd.Timestamp(d) for d in state.get(code, {}).get("zapas_dni", [])][-max_days:]
+        if not days:
+            continue
+        df, zp = store.read_daily(code), _zone_prices([z["zone"] for z in zl])
+        days = [d for d in days if d in df.index and d in zp.index and pd.isna(df.at[d, "price_avg"])
+                and pd.notna(zp.at[d, "price_avg"])]
+        if days:
+            df.loc[days, PRICE_FILL] = zp.loc[days, PRICE_FILL].to_numpy()
+            store.write_daily(code, df)
+            res[code] = len(days)
+    return res
+
+
+def _fill_eu(countries, min_cov: float, max_days: int, redo=(), skip=()) -> list:
     """UE-27 jako suma krajów (różnica wobec Energy-Charts 20–22.12.2026: do 1,1%); tylko doby z kompletem krajów."""
     eu = store.read_daily("EU")
+    redo = [pd.Timestamp(d) for d in redo if pd.Timestamp(d) in eu.index]     # B-20261226-1: suma liczona od nowa
+    eu = eu.drop(index=redo)
     last = eu.index[eu["cov"].fillna(0) >= min_cov].max()
     fr = {c["code"]: store.read_daily(c["code"]) for c in countries if c["group"] == "UE" and store.has_daily(c)}
     cols, n = DETAIL_KEYS + ["storage_charge", "load"], []
     for d in pd.date_range(last + pd.Timedelta(days=1), last + pd.Timedelta(days=max_days)):
-        if any(d not in f.index or not f.at[d, "cov"] >= min_cov or pd.isna(f.at[d, "load"]) for f in fr.values()):
+        if d in skip or any(d not in f.index or not f.at[d, "cov"] >= min_cov or pd.isna(f.at[d, "load"]) for f in fr.values()):
             break
         eu.loc[d, cols] = sum(f.loc[d, cols].astype(float).fillna(0) for f in fr.values())
         eu.loc[d, "cov"] = 1.0
         n.append(d)
-    if n:
+    if n or redo:
         store.write_daily("EU", eu.sort_index())
     return n

@@ -91,15 +91,24 @@ def _sum(series: list[dict]) -> pd.Series | None:
     return s
 
 
+FETCH_THREADS = 4         # B-20261228-2: 30 zapytań po ok. 31 s jedno po drugim = 935 s (28.12.2026)
+
+
 def fetch(client, a: dt.date, b: dt.date, log: list, wide: int = 360, gen_days: int = 90) -> pd.DataFrame:
     """Doby lokalne [a, b). Błąd jednej serii nie zatrzymuje pozostałych."""
+    from concurrent.futures import ThreadPoolExecutor
     parts: dict[str, list[pd.Series]] = {}
+    jobs = []
 
     def add(name, s):
         if s is not None and len(s):
             parts.setdefault(name, []).append(s)
 
     def job(label, fn, days):
+        jobs.append((label, fn, days))
+
+    def work(j):               # jedna seria = jeden wątek, więc kawałki tej samej serii zostają po kolei
+        label, fn, days = j
         for x, y in chunks(a, b, days):
             try:
                 fn(x, y)
@@ -149,10 +158,12 @@ def fetch(client, a: dt.date, b: dt.date, log: list, wide: int = 360, gen_days: 
             add(f"flow_{k}", i.sub(e, fill_value=0))
         job(f"przepływ {k}", flow, wide)
 
+    with ThreadPoolExecutor(FETCH_THREADS) as ex:
+        list(ex.map(work, jobs))
     if not parts:
         return pd.DataFrame()
     cols = {}
-    for k, v in parts.items():
+    for k, v in sorted(parts.items()):           # stała kolejność kolumn mimo wątków
         s = pd.concat(v)
         cols[k] = s[~s.index.duplicated(keep="last")].sort_index()
     df = pd.DataFrame(cols).sort_index()

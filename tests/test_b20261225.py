@@ -35,6 +35,7 @@ def _seed(last_days_ago):
     for c in CC:
         df = pd.DataFrame(5.0, index=idx, columns=store.COLUMNS)
         df["cov"] = 1.0
+        df[["wind_onshore", "wind_offshore", "solar"]] = 0.0      # Fake nie zwraca wiatru ani słońca (B-20261229-1)
         store.write_daily(c["code"], df)
 
 
@@ -50,7 +51,11 @@ def test_fill_gaps_and_eu_sum(tmp_store, monkeypatch):
     mwh = 1000 * h                              # doba zmiany czasu ma 23 albo 25 godzin
     assert pl.at[d, "gas"] == mwh and pl.at[d, "load"] == mwh and eu.at[d, "gas"] == 2 * mwh
     assert pl.iloc[0]["gas"] == 5.0 and "Zastępczo z ENTSO-E" in log[-1]
-    f = Fake()                                  # komplet danych – żadnych zapytań
+    st = store.read_state()                     # komplet danych i brak dób zastępczych – żadnych zapytań
+    for v in st.values():
+        v.pop("zapas_dni", None)
+    store.write_state(st)
+    f = Fake()
     assert entsoe.fill_gaps({"min_day_coverage": 0.8}, [], client=f) == {} and f.calls == []
 
 

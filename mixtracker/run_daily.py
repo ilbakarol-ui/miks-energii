@@ -262,7 +262,10 @@ def main(argv=None):
         if not args.only_missing:
             # B-20261224-3: kraje, których nocny przebieg nie pobrał (awaria Energy-Charts), dociągane po południu
             late = update.late_countries()
-            if late:
+            if late and run.get("outage"):
+                # B-20261226-2 / B-20261229-3: Energy-Charts padło już przy cenach – bez 45 min prób, od razu zapas ENTSO-E (fill_gaps)
+                run["log"].append(f"dociąganie z Energy-Charts pominięte (awaria przy cenach): {', '.join(late)}")
+            elif late:
                 more = update.update_all(settings, LATE_BUDGET_MIN, late, recent_only=True)
                 run["log"] += [f"dociąganie po nocnym przebiegu: {', '.join(late)}"] + more["log"]
                 run["requests"] += more["requests"]
@@ -296,6 +299,9 @@ def main(argv=None):
     if not only and (args.afternoon or not args.skip_fetch):
         try:
             entsoe.fill_gaps(settings, run.setdefault("log", []))
+            pf = entsoe.fill_prices(settings)          # B-20261226-3: ceny dób zastępczych z data/prices
+            if pf:
+                run["log"].append(f"ceny dób zastępczych z plików stref: {len(pf)} krajów")
         except Exception as e:
             run.setdefault("log", []).append(f"Zapas ENTSO-E: {type(e).__name__}: {e}"[:300])
     # niedostępność elektrowni (ENTSO-E A80) – wspólne dane dla dashboardu „Gaz UE” (data/shared_outages)
@@ -330,6 +336,13 @@ def main(argv=None):
             print("Polska:", pl_daily.update(run.setdefault("log", []), args.afternoon))
         except Exception as e:
             run.setdefault("log", []).append(f"Polska: {type(e).__name__}: {e}"[:300])
+    if args.afternoon and run.get("missing_ahead"):      # B-20261227-3: ENTSO-E bywa spóźnione o kilkadziesiąt minut
+        run["missing_ahead"] = update.prices_last_try(run.setdefault("log", []))
+    if not only and (args.afternoon or not args.skip_fetch):      # B-20261228-1
+        try:
+            update.recheck_prelim(run.setdefault("log", []))
+        except Exception as e:
+            run.setdefault("log", []).append(f"Ceny wstępne: {type(e).__name__}: {e}"[:300])
     es_df, es_err = (None, None) if args.skip_eurostat else eurostat.update(settings["history_years"])
     if args.skip_eurostat:
         import pandas as pd

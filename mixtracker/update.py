@@ -11,6 +11,7 @@ ponownie w ramach backfillu.
 from __future__ import annotations
 
 import datetime as dt
+import json
 import os
 import time
 from zoneinfo import ZoneInfo
@@ -63,6 +64,7 @@ class _Outage:
 
 
 DEGRADED = {"max_retries": 1, "timeout": 60.0}
+OUTAGE_STOP = 5   # B-20261227-1: tyle krajów z rzędu bez odpowiedzi = przebieg przestaje pytać Energy-Charts
 
 
 class _Degraded:
@@ -86,6 +88,15 @@ class _Degraded:
         self.outage.fail(err.split(": ", 2)[-1])          # „KOD: błąd pobierania … a..b: <błąd>”
         if self.outage.down:
             self._set(DEGRADED)
+
+    @property
+    def dead(self) -> bool:
+        """B-20261227-1: 27.12.2026 noc trwała 236 min, bo 60-sekundowe próby szły dalej w historii i naprawie luk."""
+        return self.outage.n >= OUTAGE_STOP
+
+    def probe(self):
+        """Druga runda po awarii: jedna porażka znów ją kończy, sukces przywraca zwykłe ustawienia."""
+        self.outage.n = min(self.outage.n, OUTAGE_STOP - 1)
 
     def close(self):
         self._set(self.normal)
@@ -294,6 +305,8 @@ def update_all(settings: dict, budget_minutes: float | None = None, only: list[s
     slow = _Degraded(client)
 
     def recent(c) -> bool:
+        if slow.dead:
+            return False
         code = c["code"]
         df = data[code]
         yesterday = _today(c["tz"]) - dt.timedelta(days=1)
@@ -331,14 +344,19 @@ def update_all(settings: dict, budget_minutes: float | None = None, only: list[s
 
     failed = [c for c in countries if not recent(c)]
     if failed and budget.can_request():                  # B-20261224-2: druga próba po obejściu pozostałych krajów
+        slow.probe()
         failed = [c for c in failed if not recent(c)]
     slow.close()
+    if slow.dead:
+        log.insert(0, f"Energy-Charts nie odpowiada ({slow.outage.err}): przerwane po {client.requests_made} zapytaniach, "
+                      "ostatnie doby z ENTSO-E; historia i naprawa luk w następnym przebiegu")
     if failed:
         log.append(f"Energy-Charts: bez świeżych danych po dwóch próbach albo z braku czasu: {', '.join(c['code'] for c in failed)}")
 
-    if recent_only:                                      # B-20261224-3: bez historii i naprawy luk (limit czasu popołudnia)
+    if recent_only or slow.dead:                         # B-20261224-3: bez historii i naprawy luk (limit czasu popołudnia)
         store.write_state(state)
-        return {"requests": client.requests_made, "log": log, "forecasts": sorted(forecasts)}
+        return {"requests": client.requests_made, "by_endpoint": dict(getattr(client, "by_endpoint", {})), "log": log,
+                "forecasts": sorted(forecasts)}
 
     # 2) historia wstecz (round-robin, aż do wyczerpania limitu czasu)
     target = dt.date(dt.date.today().year - settings["history_years"], 1, 1)
@@ -501,6 +519,7 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
         if zd.empty:
             continue
         _merge_zone(zone, zd)
+        _mark_prelim(zone, ser, tz, today + dt.timedelta(days=days_ahead))
         done.append(zone)
     # B-20261025-1: strefy bez ceny na jutro (aukcja ok. 12:45, Energy-Charts bywa spóźnione) – 2 ponowienia co 10 min
     want = {z: pd.Timestamp(_today(tz) + dt.timedelta(days=days_ahead)) for z, tz in zones.items()}
@@ -536,6 +555,7 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
             zd = prices.zone_daily(ser, tz)
             if not zd.empty:
                 _merge_zone(zone, zd)
+                _mark_prelim(zone, ser, tz, _today(tz) + dt.timedelta(days=days_ahead))
                 if zone not in done:
                     done.append(zone)
     done += _prices_entsoe([z for z in sorted(zones) if _last_price_day(z) < want[z]], zones, want, log, entsoe_client)
@@ -556,7 +576,7 @@ def update_prices_ahead(settings: dict, budget_minutes: float | None = None, cli
                     pass
         log.append("szczegóły braków: " + "; ".join(det))
     return {"requests": len(done) + extra, "log": log, "zones": done, "zones_all": all_zones,
-            "only_missing": bool(only_missing), "missing_ahead": missing}
+            "only_missing": bool(only_missing), "missing_ahead": missing, "outage": outage.down}
 
 
 def _prices_from(zone: str, today: dt.date) -> dt.date:
@@ -585,13 +605,94 @@ def _prices_entsoe(late: list[str], tz_of: dict, want: dict, log: list, client=N
             log.append(f"ceny ENTSO-E {z}: {type(e).__name__}: {e}"[:200])
             continue
         fails = 0
+        zd = zd[zd.index > _last_price_day(z)]     # B-20261229-2: zapas tylko dopisuje (CZ 29.12: 73,17 nadpisane przez 59,12)
         if not zd.empty:
             _merge_zone(z, zd)
+            _mark_prelim(z, ser, tz_of[z], want[z].date())
         if _last_price_day(z) >= want[z]:
             got.append(z)
     if got:
         log.append(f"ceny na jutro z ENTSO-E (brak w Energy-Charts): {', '.join(got)}")
     return got
+
+
+def prices_last_try(log: list, client=None, days_ahead: int = 1) -> list[str]:
+    """B-20261227-3: 27.12.2026 o 12:55 UTC ENTSO-E nie miało jeszcze cen dla BE, HU, NL i PL, a kilkadziesiąt minut później
+    już tak. Na końcu przebiegu popołudniowego (po danych Polski) jedno ponowne pytanie do ENTSO-E o brakujące strefy."""
+    tz_of = {c["code"]: c["tz"] for c in store.load_countries()}
+    zones = {z["zone"]: tz_of.get(code, "Europe/Brussels")
+             for code, zl in prices.load_zones(store.load_settings().get("price_licenses", ["cc_by"])).items() for z in zl}
+    want = {z: pd.Timestamp(_today(tz) + dt.timedelta(days=days_ahead)) for z, tz in zones.items()}
+    late = [z for z in sorted(zones) if _last_price_day(z) < want[z]]
+    got = _prices_entsoe(late, zones, want, log, client) if late else []
+    if got:
+        log.append(f"ceny na jutro: uzupełnione na końcu przebiegu: {', '.join(got)}")
+    return [z for z in late if z not in got]
+
+
+def _prelim_file():
+    """B-20261228-1: {strefa: doba} – cena policzona ze wstępnej publikacji."""
+    return store.PRICES.parent / "prices_prelim.json"
+
+
+def _hour_flat(ser, tz: str, day: dt.date) -> bool:
+    """Doba, w której każda godzina ma jedną cenę: IT-North zaraz po aukcji przychodzi z ceną pierwszego kwadransa
+    powtórzoną w całej godzinie, pełne 15-minutowe ceny kilka godzin później (27 i 29.12.2026: różnica 1–4,4 €/MWh)."""
+    if ser is None or not len(ser):
+        return False
+    s = ser.dropna().tz_convert(tz)
+    s = s[s.index.date == day]
+    if len(s) < 20:
+        return False
+    return bool((s.groupby(s.index.floor("h")).nunique() == 1).all())
+
+
+def _read_prelim() -> dict:
+    try:
+        return json.loads(_prelim_file().read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+def _mark_prelim(zone: str, ser, tz: str, day: dt.date):
+    d = _read_prelim()
+    new = {**d, zone: day.isoformat()} if _hour_flat(ser, tz, day) else {k: v for k, v in d.items() if (k, v) != (zone, day.isoformat())}
+    if new != d:
+        _prelim_file().write_text(json.dumps(new, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+
+
+def recheck_prelim(log: list, client=None) -> list[str]:
+    """Na końcu przebiegu (popołudniu i w nocy): strefy ze wstępną ceną pobrane jeszcze raz z ENTSO-E."""
+    token, d = os.environ.get("ENTSOE_TOKEN", "").strip(), _read_prelim()
+    if not d or (client is None and not token):
+        return []
+    client, tz_of, fixed, left = client or entsoe.Client(token, retries=2), {}, [], {}
+    codes = {c["code"]: c["tz"] for c in store.load_countries()}
+    for code, zl in prices.load_zones(store.load_settings().get("price_licenses", ["cc_by"])).items():
+        for z in zl:
+            tz_of.setdefault(z["zone"], codes.get(code, "Europe/Brussels"))
+    for z, iso in sorted(d.items()):
+        day, tz = dt.date.fromisoformat(iso), tz_of.get(z, "Europe/Brussels")
+        if day < _today(tz) - dt.timedelta(days=3):
+            continue                                   # nocne odświeżenie Energy-Charts ma już tę dobę
+        try:
+            ser = entsoe.fetch_prices(client, z, tz, day, day)
+        except Exception as e:
+            log.append(f"ceny wstępne {z}: {type(e).__name__}: {e}"[:200])
+            left[z] = iso
+            continue
+        if not len(ser) or _hour_flat(ser, tz, day):
+            left[z] = iso
+            continue
+        _merge_zone(z, prices.zone_daily(ser, tz))
+        fixed.append(z)
+    if left != d:
+        _prelim_file().write_text(json.dumps(left, ensure_ascii=False, indent=1, sort_keys=True), encoding="utf-8")
+    if fixed:
+        log.append(f"ceny wstępne poprawione pełnymi 15-minutowymi z ENTSO-E: {', '.join(fixed)}")
+    if left:
+        log.append("cena wstępna (jedna wartość na godzinę, pełna w następnym przebiegu): " + ", ".join(sorted(left)))
+    return fixed
 
 
 def _merge_zone(zone: str, zd: pd.DataFrame):
