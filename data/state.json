@@ -193,6 +193,7 @@
  "DE": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "DE: błąd pobierania produkcji 2026-12-17..2026-12-28: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=de&start=2026-12-17&end=2026-12-28 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "last_ok": "2026-12-29T00:55+00:00",
   "names": [
    "Biomass",
@@ -220,6 +221,9 @@
   ],
   "repair": {},
   "unknown": [],
+  "zapas_dni": [
+   "2026-12-28"
+  ],
   "zones_sig": "DE-LU"
  },
  "DK": {
@@ -415,6 +419,7 @@
  "EE": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "EE: błąd pobierania produkcji 2026-12-17..2026-12-28: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
   "last_ok": "2026-12-29T00:50+00:00",
   "names": [
    "Battery",
@@ -436,6 +441,9 @@
   ],
   "repair": {},
   "unknown": [],
+  "zapas_dni": [
+   "2026-12-28"
+  ],
   "zones_sig": ""
  },
  "ES": {
@@ -475,6 +483,7 @@
  "EU": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "EU: błąd pobierania produkcji 2026-12-17..2026-12-28: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=eu&start=2026-12-17&end=2026-12-28 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "last_ok": "2026-12-29T00:45+00:00",
   "names": [
    "Battery",
@@ -507,6 +516,9 @@
   ],
   "repair": {},
   "unknown": [],
+  "zapas_dni": [
+   "2026-12-28"
+  ],
   "zones_sig": ""
  },
  "FI": {
@@ -1193,6 +1205,7 @@
    "updated": "2026-12-29T01:05+00:00"
   },
   "history_complete": true,
+  "last_error": "UK: błąd pobierania produkcji 2026-12-16..2026-12-28: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-16&end=2026-12-28 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
   "last_ok": "2026-12-29T01:01+00:00",
   "names": [
    "Biomass",
