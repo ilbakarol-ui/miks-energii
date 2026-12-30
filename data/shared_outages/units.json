@@ -45,6 +45,17 @@
 },
 {
 "zone": "FR",
+"unit": "CATTENOM 2",
+"psr": "nuclear",
+"nominal_mw": 1300,
+"unavail_mw": 1300,
+"start": "2026-12-29T15:39:00+00:00",
+"end": "2026-12-30T19:00:00+00:00",
+"now": true,
+"kind": "awaryjne"
+},
+{
+"zone": "FR",
 "unit": "CATTENOM 3",
 "psr": "nuclear",
 "nominal_mw": 1300,
@@ -144,28 +155,6 @@
 },
 {
 "zone": "FR",
-"unit": "NOGENT 2",
-"psr": "nuclear",
-"nominal_mw": 1310,
-"unavail_mw": 780,
-"start": "2026-12-28T23:00:00+00:00",
-"end": "2026-12-29T14:30:00+00:00",
-"now": true,
-"kind": "planowe"
-},
-{
-"zone": "FR",
-"unit": "ST LAURENT 2",
-"psr": "nuclear",
-"nominal_mw": 915,
-"unavail_mw": 619,
-"start": "2026-12-28T10:00:00+00:00",
-"end": "2026-12-29T14:00:00+00:00",
-"now": true,
-"kind": "awaryjne"
-},
-{
-"zone": "FR",
 "unit": "SPEM CCG",
 "psr": "gas",
 "nominal_mw": 435,
@@ -182,8 +171,19 @@
 "nominal_mw": 428,
 "unavail_mw": 428,
 "start": "2026-12-22T19:15:00+00:00",
-"end": "2026-12-31T23:00:00+00:00",
+"end": "2027-01-02T19:00:00+00:00",
 "now": true,
+"kind": "planowe"
+},
+{
+"zone": "FR",
+"unit": "CHOOZ 2",
+"psr": "nuclear",
+"nominal_mw": 1500,
+"unavail_mw": 1500,
+"start": "2026-12-31T00:30:00+00:00",
+"end": "2026-12-31T19:00:00+00:00",
+"now": false,
 "kind": "planowe"
 },
 {
@@ -210,12 +210,12 @@
 },
 {
 "zone": "FR",
-"unit": "ST ALBAN 2",
+"unit": "CHINON 3",
 "psr": "nuclear",
-"nominal_mw": 1335,
-"unavail_mw": 785,
-"start": "2026-12-29T18:30:00+00:00",
-"end": "2026-12-29T19:00:00+00:00",
+"nominal_mw": 905,
+"unavail_mw": 482,
+"start": "2026-12-31T05:30:00+00:00",
+"end": "2026-12-31T06:00:00+00:00",
 "now": false,
 "kind": "planowe"
 },
@@ -287,6 +287,17 @@
 },
 {
 "zone": "ES",
+"unit": "PdV2",
+"psr": "gas",
+"nominal_mw": 414,
+"unavail_mw": 414,
+"start": "2026-12-29T16:00:00+00:00",
+"end": "2026-12-30T13:00:00+00:00",
+"now": true,
+"kind": "awaryjne"
+},
+{
+"zone": "ES",
 "unit": "ESCCC2",
 "psr": "gas",
 "nominal_mw": 401,
@@ -317,17 +328,6 @@
 "end": "2027-04-16T22:00:00+00:00",
 "now": false,
 "kind": "awaryjne"
-},
-{
-"zone": "NL",
-"unit": "Claus C",
-"psr": "gas",
-"nominal_mw": 1304,
-"unavail_mw": 869,
-"start": "2026-12-28T07:00:00+00:00",
-"end": "2026-12-30T17:00:00+00:00",
-"now": true,
-"kind": "planowe"
 },
 {
 "zone": "NL",

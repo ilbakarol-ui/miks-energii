@@ -5,7 +5,7 @@
 | | bieżący | poprz. tydz. | rok temu | śr. 5 lat |
 |---|---|---|---|---|
 | Zużycie, GWh | 48 944 | 55 789 | 49 358 | 46 146 |
-| Produkcja, GWh | 49 456 | 56 153 | 51 263 | 48 237 |
+| Produkcja, GWh | 49 472 | 56 153 | 51 263 | 48 237 |
 | Udział OZE | 43,4% | 39,9% | 41,5% | 43,4% |
 | Emisyjność, g/kWh | 174 | 213 | 166 | 180 |
 
@@ -20,17 +20,24 @@
 - Chorwacja: Woda 48,1% (+21,4 p.p. r/r, tydz. 52)
 - Austria: Woda 56,2% (+20,7 p.p. r/r, tydz. 52)
 
-Zapytania do Energy-Charts: 47 (public_power: 30, price: 17); czas: 44 min
+Zapytania do Energy-Charts: 12 (public_power: 12); czas: 72 min
 Prognozy pobrane dla: AT, BE, BG, CH, CY, CZ, DE, DK, EE, ES, EU, FI, FR, GB, GR, HR, HU, IE, IT, LT, LU, LV, NL, NO, PL, PT, RO, SE, SI, SK, UK
-Ceny na dziś (2026-12-29): 15 z 15 stref
+Ceny na dziś (2026-12-30): 15 z 15 stref
 Niepełne doby w 14 dniach (brakujące godziny uzupełnione proporcjonalnie; poniżej 80% – luka): IE 12 (w tym 1 luka), UK 11 (w tym 1 luka)
-Ostatnie doby niepełne mimo pokrycia (do ponownego pobrania): DE 26.12 (słońce), DE 27.12 (słońce)
+Ostatnie doby niepełne mimo pokrycia (do ponownego pobrania): DE 26.12 (słońce), DE 27.12 (słońce), EU 27.12 (słońce z sumy krajów)
 Zużycie bez danych w 14 dniach (źródło podało < 80% godzin – luka do uzupełnienia): IE 1
-- UK: ENTSO-E od 2025-10-24 – zużycie 0 dób, produkcja 0 dób
-- NL: ENTSO-E od 2026-09-01 – zużycie 91 dób, produkcja 91 dób; 28 dób (30.11–27.12) zostaje z Energy-Charts do korekty danych wstępnych ENTSO-E; „inne” stałe 68 GWh/d – szacunek źródła, nie pomiar
-- DK: ENTSO-E od 2026-10-25 – zużycie 60 dób, produkcja 10 dób; wobec Energy-Charts (14 dób): load -1%, solar -10%
-- DK: Energinet (uzupełnienie od 2026-11-01) – produkcja 48 dób (21.12, 22.12, 23.12, 24.12, 25.12, 26.12, 27.12, 28.12), zużycie 4 doby (23.12, 25.12, 26.12, 28.12)
-- EE: zapas ENTSO-E: EntsoeError: HTTP 599
-- Zastępczo z ENTSO-E (Energy-Charts bez danych): AT 1 doba, BE 1 doba, BG 1 doba, CH 1 doba, CY 1 doba, CZ 1 doba, ES 1 doba, FI 1 doba, FR 1 doba, GR 1 doba, HR 1 doba, HU 1 doba, IE 1 doba, IT 1 doba, LT 1 doba, LU 1 doba, LV 1 doba, NO 1 doba, PL 1 doba, PT 1 doba, RO 1 doba, SE 1 doba, SI 1 doba, SK 1 doba
-- Niedostępność elektrowni (ENTSO-E, dla Gaz UE): bieżące FR,BE,ES,NL; historia FR,BE,ES,NL; 8 zapytań; atom dziś niedostępny: FR 15.1 GW, BE 0.4 GW, ES 0.0 GW, NL 0.0 GW
-- Pogoda do prognoz: wspólna baza (wydanie 2026-12-29 00:20 UTC) – 30 krajów
+- Energy-Charts nie odpowiada (ReadTimeout: HTTPSConnectionPool(host='a): przerwane po 12 zapytaniach, ostatnie doby z ENTSO-E; historia i naprawa luk w następnym przebiegu
+- EU: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- AT: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)
+- BE: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)
+- BG: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)
+- HR: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)
+- EU: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)
+- Energy-Charts: bez świeżych danych po dwóch próbach albo z braku czasu: EU, AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, GR, ES, NL, IE, LT, LU, LV, DE, PL, PT, RO, SK, SI, SE, HU, IT, NO, CH, UK
+- UK: ENTSO-E nie ma żadnych danych od 2025-10-24 (pełna historia sprawdzona 2026-12-29, następnie po 30 dniach)
+- NL: ENTSO-E od 2026-09-01 – zużycie 92 doby, produkcja 92 doby; 30 dób (30.11–29.12) zostaje z Energy-Charts do korekty danych wstępnych ENTSO-E; „inne” stałe 68 GWh/d – szacunek źródła, nie pomiar
+- DK: ENTSO-E od 2026-10-25 – zużycie 61 dób, produkcja 10 dób; wobec Energy-Charts (14 dób): load -0%, solar -10%
+- DK: Energinet (uzupełnienie od 2026-11-01) – produkcja 49 dób (22.12, 23.12, 24.12, 25.12, 26.12, 27.12, 28.12, 29.12), zużycie 3 doby (25.12, 26.12, 29.12)
+- ENTSO-E bez wiatru albo słońca – doba kraju albo suma UE czeka na uzupełnienie: DE 28.12 (wiatr na lądzie, wiatr na morzu)
+- Zastępczo z ENTSO-E (Energy-Charts bez danych): AT 2 doby, BE 2 doby, BG 3 doby, CH 2 doby, CY 2 doby, CZ 2 doby, EE 2 doby, ES 2 doby, FI 2 doby, FR 2 doby, GR 2 doby, HR 2 doby, HU 2 doby, IE 2 doby, IT 2 doby, LT 2 doby, LU 2 doby, LV 2 doby, NO 2 doby, PL 2 doby, PT 3 doby, RO 2 doby, SE 2 doby, SI 2 doby, SK 2 doby
+- ceny dób zastępczych z plików stref: 12 krajów
