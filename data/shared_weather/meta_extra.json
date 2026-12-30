@@ -13,16 +13,16 @@
   },
   "seasonal": {
    "status": "OK",
-   "seconds": 2,
-   "requests": 1,
-   "weighted": 26.1,
+   "seconds": 0,
+   "requests": 0,
+   "weighted": 0.0,
    "http429": 0,
    "last_error": null
   }
  },
- "ensemble_issued": "2026-12-29",
+ "ensemble_issued": "2026-12-30",
  "ensemble_kind": "ensemble",
- "updated": "2026-12-29T00:28Z",
- "weighted_calls": 119.6,
- "seasonal_refreshed_points": 2
+ "updated": "2026-12-30T02:53Z",
+ "weighted_calls": 93.5,
+ "seasonal_refreshed_points": 0
 }
