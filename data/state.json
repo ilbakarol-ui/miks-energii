@@ -2,7 +2,7 @@
  "AT": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "AT: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=180)",
+  "last_error": "AT: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:46+00:00",
   "names": [
    "Biomass",
@@ -26,14 +26,15 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "AT"
  },
  "BE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "BE: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
+  "last_error": "BE: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:46+00:00",
   "names": [
    "Battery",
@@ -59,14 +60,15 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "BE"
  },
  "BG": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "BG: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
+  "last_error": "BG: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:47+00:00",
   "names": [
    "Battery",
@@ -93,7 +95,8 @@
   "zapas_dni": [
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -119,7 +122,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "CH"
  },
@@ -127,7 +131,7 @@
   "cursor": "2023-09-08",
   "floor": "2024-09-08",
   "history_complete": true,
-  "last_ok": "2026-12-29T00:48+00:00",
+  "last_ok": "2026-12-31T03:21+00:00",
   "names": [
    "Biomass",
    "Fossil oil",
@@ -158,15 +162,12 @@
    "2026-11-06_2026-11-06": 1
   },
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-28",
-   "2026-12-29"
-  ],
   "zones_sig": ""
  },
  "CZ": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "CZ: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:49+00:00",
   "names": [
    "Biomass",
@@ -195,7 +196,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "CZ"
  },
@@ -237,9 +239,9 @@
   "cursor": "2021-01-01",
   "energinet": {
    "from": "2026-11-01",
-   "gen_days": 49,
-   "last": "2026-12-29",
-   "load_days": 3,
+   "gen_days": 50,
+   "last": "2026-12-30",
+   "load_days": 2,
    "owned": {
     "2026-11-04": {
      "gen": 53246.0
@@ -374,12 +376,11 @@
      "gen": 106586.0
     },
     "2026-12-25": {
-     "gen": 90003.0,
-     "load": 109909.0
+     "gen": 90003.0
     },
     "2026-12-26": {
      "gen": 152426.0,
-     "load": 124754.0
+     "load": 106303.0
     },
     "2026-12-27": {
      "gen": 143218.0
@@ -388,20 +389,24 @@
      "gen": 162870.0
     },
     "2026-12-29": {
-     "gen": 155421.0,
-     "load": 139423.0
+     "gen": 155421.0
+    },
+    "2026-12-30": {
+     "gen": 104709.0,
+     "load": 130928.0
     }
    },
-   "updated": "2026-12-30T03:45+00:00"
+   "updated": "2026-12-31T03:41+00:00"
   },
   "entsoe": {
    "from": "2026-10-25",
    "gen_days": 10,
-   "last": "2026-12-29",
+   "last": "2026-12-30",
    "load_days": 61,
-   "updated": "2026-12-30T03:45+00:00"
+   "updated": "2026-12-31T03:41+00:00"
   },
   "history_complete": true,
+  "last_error": "DK: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:50+00:00",
   "names": [
    "Biomass",
@@ -428,7 +433,7 @@
  "EE": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "EE: błąd pobierania produkcji 2026-12-17..2026-12-28: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
+  "last_error": "EE: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:50+00:00",
   "names": [
    "Battery",
@@ -452,7 +457,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -487,14 +493,15 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
  "EU": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "EU: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
+  "last_error": "EU: błąd pobierania produkcji 2026-12-17..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:45+00:00",
   "names": [
    "Battery",
@@ -532,6 +539,7 @@
  "FI": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "FI: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:50+00:00",
   "names": [
    "Battery",
@@ -558,13 +566,15 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
  "FR": {
   "cursor": "2021-01-01",
   "history_complete": true,
+  "last_error": "FR: błąd pobierania produkcji 2026-12-19..2026-12-30: HTTP 504",
   "last_ok": "2026-12-29T00:51+00:00",
   "names": [
    "Battery",
@@ -601,14 +611,15 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "FR"
  },
  "GB": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_ok": "2026-12-30T03:39+00:00",
+  "last_ok": "2026-12-31T03:39+00:00",
   "method": "fuelhh",
   "names": [
    "BIOMASS",
@@ -687,15 +698,15 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
  "HR": {
   "cursor": "2021-01-01",
   "history_complete": true,
-  "last_error": "HR: błąd pobierania produkcji 2026-12-18..2026-12-29: ReadTimeout: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Read timed out. (read timeout=60.0)",
-  "last_ok": "2026-12-29T00:48+00:00",
+  "last_ok": "2026-12-31T03:16+00:00",
   "names": [
    "Battery",
    "Battery Consumption",
@@ -720,10 +731,6 @@
   ],
   "repair": {},
   "unknown": [],
-  "zapas_dni": [
-   "2026-12-28",
-   "2026-12-29"
-  ],
   "zones_sig": ""
  },
  "HU": {
@@ -760,7 +767,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "HU"
  },
@@ -819,7 +827,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -864,7 +873,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "IT-North"
  },
@@ -894,7 +904,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -920,7 +931,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "DE-LU"
  },
@@ -947,7 +959,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -955,10 +968,10 @@
   "cursor": "2021-01-01",
   "entsoe": {
    "from": "2026-09-01",
-   "gen_days": 92,
-   "last": "2026-12-29",
-   "load_days": 92,
-   "updated": "2026-12-30T03:44+00:00"
+   "gen_days": 91,
+   "last": "2026-12-30",
+   "load_days": 91,
+   "updated": "2026-12-31T03:40+00:00"
   },
   "history_complete": true,
   "last_ok": "2026-12-29T00:52+00:00",
@@ -1014,7 +1027,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "NO2"
  },
@@ -1050,7 +1064,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "PL"
  },
@@ -1081,7 +1096,8 @@
   "zapas_dni": [
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -1122,7 +1138,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -1147,7 +1164,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "SE4"
  },
@@ -1178,7 +1196,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": "SI"
  },
@@ -1217,7 +1236,8 @@
   "unknown": [],
   "zapas_dni": [
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "zones_sig": ""
  },
@@ -1229,7 +1249,7 @@
    "gen_days": 0,
    "last": null,
    "load_days": 0,
-   "updated": "2026-12-30T03:44+00:00"
+   "updated": "2026-12-31T03:40+00:00"
   },
   "history_complete": true,
   "last_error": "UK: błąd pobierania produkcji 2026-12-16..2026-12-28: ConnectionError: HTTPSConnectionPool(host='api.energy-charts.info', port=443): Max retries exceeded with url: /public_power?country=uk&start=2026-12-16&end=2026-12-28 (Caused by NewConnectionError(\"HTTPSConnection(host='api.energy-charts.info', port=443): Failed to establish a new connection: [Errno 101] Network is unreachable\"))",
