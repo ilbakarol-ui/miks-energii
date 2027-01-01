@@ -368,6 +368,7 @@ def build(settings: dict, eurostat_df: pd.DataFrame | None = None, run_info: dic
             "break": brk,
             "gaps": _gap_info(e, code, ref),
             "partial_last": partial.get(code),
+            "estimated": sorted(set(st.get("szac_dni", {})) & set(st.get("zapas_dni", []))),      # B-20261230-1
         }
 
     names = {c["code"]: c["name"] for c in countries}

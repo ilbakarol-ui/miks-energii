@@ -170,6 +170,14 @@ def iso_week_range(year: int, week: int) -> tuple[dt.date, dt.date] | None:
     return a, a + dt.timedelta(days=6)
 
 
+def same_week(monday: dt.date, k: int) -> tuple[dt.date, dt.date]:
+    """B-20261231-1: tydzień (pon.–niedz.) sprzed k lat o najbliższych datach. Numer ISO nie wystarcza: rok 2026 ma 53 tygodnie,
+    więc od 28.12.2026 ten sam numer to dni przesunięte o tydzień (tydz. 1/2027 = 4–10.01, tydz. 1/2026 = 29.12–4.01)."""
+    d = _shift_years(monday, -k)
+    a = d - dt.timedelta(days=d.weekday()) + dt.timedelta(days=7 if d.weekday() > 3 else 0)
+    return a, a + dt.timedelta(days=6)
+
+
 def month_range(year: int, month: int) -> tuple[dt.date, dt.date]:
     a = dt.date(year, month, 1)
     b = (dt.date(year + (month == 12), month % 12 + 1, 1) - dt.timedelta(days=1))
@@ -205,12 +213,8 @@ def compare(e: pd.DataFrame, kind: str, p: dict, n_years: int, min_years: int) -
     s, t = p["start"], p["end"]
     cur = period_values(e, s, t, strict=(kind != "ytd"))
     if kind == "week":
-        y, w = p["iso"]
         prev = period_values(e, s - dt.timedelta(days=7), t - dt.timedelta(days=7))
-        hist = []
-        for k in range(1, n_years + 1):
-            rng = iso_week_range(y - k, w) or iso_week_range(y - k, 52)
-            hist.append(period_values(e, *rng) if rng else None)
+        hist = [period_values(e, *same_week(s, k)) for k in range(1, n_years + 1)]
     elif kind == "month":
         pm_end = s - dt.timedelta(days=1)
         prev = period_values(e, pm_end.replace(day=1), pm_end)
@@ -269,7 +273,15 @@ def weekly_profile(e: pd.DataFrame, year: int, n_years: int, min_years: int, las
             return [_r(col.get((y, w)), 1) if (y, w) in col.index else None for w in weeks]
         cur = arr(year)
         cur = [v if w <= last_week else None for w, v in zip(weeks, cur)]
-        hist = [arr(year - k) for k in range(1, n_years + 1)]
+
+        def back(k):                        # B-20261231-1: te same dni roku, nie ten sam numer tygodnia
+            out = []
+            for w in weeks:
+                r = iso_week_range(year, w)
+                i = same_week(r[0], k)[0].isocalendar()[:2] if r else None
+                out.append(_r(col.get(i), 1) if i in col.index else None)
+            return out
+        hist = [back(k) for k in range(1, n_years + 1)]
         avg, mn, mx = [], [], []
         for i in range(53):
             vals = [h[i] for h in hist if h[i] is not None]

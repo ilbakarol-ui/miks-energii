@@ -2464,6 +2464,7 @@ const DATA = /*__DATA__*/null;
           : "zaniżone: " + [...new Set(Object.values(k.partial_last.series || {}).flat())].join(", ");   // B-20261111-1
         notes.push(`${pd.length > 1 ? "doby" : "doba"} ${pd.map(fdate).join(", ")} ${pd.length > 1 ? "niepełne" : "niepełna"} w źródle (${why}) - ${pd.length > 1 ? "pominięte" : "pominięta"} do czasu uzupełnienia`);
       }
+      if ((k.estimated || []).length) notes.push(`wiatr albo słońce z ${k.estimated.map(fdate).join(", ")} to prognoza operatora (szacunek) - do czasu pomiaru w ENTSO-E`);   // B-20261230-1
       const GL = { wind: "wiatr", solar: "słońce", load: "zużycie" };
       Object.entries(k.gaps || {}).forEach(([kind, g]) => {
         const rr = g.ranges.map(([a, b]) => (a === b ? fdate(a) : `${fdate(a)}–${fdate(b)}`)).join(", ");

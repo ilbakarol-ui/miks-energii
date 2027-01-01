@@ -483,6 +483,41 @@ def _source_gap(df: pd.DataFrame, new: pd.DataFrame, d) -> str:
     return ""
 
 
+PART_COV = 0.97
+WS_FC = {"B19": "wind_onshore", "B18": "wind_offshore", "B16": "solar"}
+
+
+def _part_days(df: pd.DataFrame, since, yesterday, min_cov: float) -> set:
+    """B-20261230-2: doby starsze niż wczoraj, które zostały z niepełnymi godzinami (27.12.2026: 0,83–0,95 doby w 21 krajach –
+    Energy-Charts padło, zanim dosłało resztę), a przechodzą próg min_cov, więc nic ich już nie dociągało."""
+    c = df["cov"].fillna(0)
+    return {d for d in df.index[(df.index >= since) & (df.index < pd.Timestamp(yesterday)) & (c >= min_cov) & (c < PART_COV)]}
+
+
+def _estimate_gaps(client: Client, domain: str, tz: str, df: pd.DataFrame, new: pd.DataFrame, days: list, min_cov: float) -> dict:
+    """B-20261230-1: brakujący wiatr i słońce z prognozy operatorów dzień przed dobą (ENTSO-E A69, proces A01) – szacunek do czasu,
+    aż ENTSO-E dośle pomiar (doby z zapas_dni są pobierane w każdym przebiegu). DE 24–27.12.2026: prognoza / pomiar wiatru
+    na lądzie 0,97–1,02, na morzu 0,82–1,02. Zmienia `new`; zwraca {doba: [serie z prognozy]}."""
+    ps, pe = _period(days[0].date(), days[-1].date(), tz)
+    parts = {WS_FC[s["psr"]]: s["series"] for s in parse_xml(client.get(
+        {"documentType": "A69", "processType": "A01", "in_Domain": domain, "periodStart": ps, "periodEnd": pe})) if s["psr"] in WS_FC}
+    out = {}
+    if not parts:
+        return out
+    mw = pd.DataFrame(parts).sort_index()
+    for d in days:
+        typical = df[df.index < d].tail(14)
+        for c in mw:
+            daily = to_daily(mw[[c]].dropna(), tz, min_cov)
+            v = daily[c].get(d) if d in daily.index and daily.at[d, "cov"] >= min_cov else np.nan
+            have = new[c].get(d) if c in new else np.nan
+            small = pd.isna(have) or have < 0.08 * typical[c].median()      # brak albo sama końcówka doby (jak w _source_gap)
+            if pd.notna(v) and v > 0 and small and typical[c].median() > 0:
+                new.at[d, c] = v
+                out.setdefault(d, []).append(c)
+    return out
+
+
 def _missing(df: pd.DataFrame, days, min_cov: float) -> list:
     ok = df["cov"].reindex(days).fillna(0) >= min_cov
     return [d for d in days if not ok[d]]
@@ -498,14 +533,21 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
     client = client or Client(token, retries=2, timeout=60)
     t_end = time.monotonic() + budget_minutes * 60
     min_cov, countries, res, fails = settings["min_day_coverage"], store.load_countries(), {}, 0
-    held, soft = [], set()
+    held, soft, guess, late, t0 = [], set(), [], [], time.monotonic()
     state = store.read_state()
 
     def mark(code, days):          # Energy-Charts po powrocie zastępuje te doby (update.save)
         st = state.setdefault(code, {})
         st["zapas_dni"] = sorted(set(st.get("zapas_dni", [])) | {pd.Timestamp(d).strftime("%Y-%m-%d") for d in days})
     cols = ["cov"] + DETAIL_KEYS + ["storage_charge", "load"]
-    for c in countries:
+
+    def turn(c):       # B-20261230-3: najpierw kraje bez wczorajszej doby, potem najdawniej odświeżone (30.12.2026: HU, IT, NO, CH bez kolejki)
+        if c["code"] not in ZAPAS or not store.has_daily(c):
+            return 2, ""
+        y = pd.Timestamp(dt.datetime.now(ZoneInfo(c["tz"])).date() - dt.timedelta(days=1))
+        full = (store.read_daily(c["code"])["cov"].get(y) or 0) >= min_cov
+        return int(full), state.get(c["code"], {}).get("zapas_at", "")
+    for c in sorted(countries, key=turn):
         code = c["code"]
         if code not in ZAPAS or not store.has_daily(c):
             continue
@@ -516,11 +558,14 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
         # B-20261226-1: doby zastępcze odświeżane w każdym przebiegu – ENTSO-E dosyła je i poprawia przez kilka dni
         since = pd.Timestamp(yesterday - dt.timedelta(days=max_days - 1))
         old = {pd.Timestamp(d) for d in state.get(code, {}).get("zapas_dni", [])}
-        miss = sorted(set(miss) | {d for d in old if d >= since and d in df.index})
+        hole = {d for d in df.index[df.index >= since] if d <= pd.Timestamp(yesterday) and _source_gap(df, df, d)}   # B-20261230-1
+        miss = sorted(set(miss) | {d for d in old if d >= since and d in df.index} | hole
+                      | (part := _part_days(df, since, yesterday, min_cov)))
         if not miss:
             continue
         if fails >= 3 or time.monotonic() > t_end:
-            break
+            late.append(code)
+            continue
         try:
             new = fetch_days(client, ZAPAS[code], c["tz"], miss[0].date(), miss[-1].date(), ["load", "generation"], min_cov)
         except Exception as e:
@@ -528,10 +573,25 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
             log.append(f"{code}: zapas ENTSO-E: {type(e).__name__}: {e}"[:200])
             continue
         fails = 0
+        state.setdefault(code, {})["zapas_at"] = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%S.%fZ")
         if "cov" not in new or "load" not in new:
             continue
         good = [d for d in miss if (new["cov"].get(d) or 0) >= min_cov and pd.notna(new["load"].get(d))]
+        good = [d for d in good if d not in part or d in old or new.at[d, "cov"] > df.at[d, "cov"] + 0.02]
         gaps = {d: _source_gap(df, new, d) for d in good}
+        est = {}
+        if any(gaps.values()):
+            try:
+                est = _estimate_gaps(client, ZAPAS[code], c["tz"], df, new, [d for d in good if gaps[d]], min_cov)
+            except Exception as e:
+                log.append(f"{code}: prognoza wiatru i słońca ENTSO-E: {type(e).__name__}: {e}"[:200])
+            gaps.update({d: _source_gap(df, new, d) for d in est})
+        st = state.setdefault(code, {})
+        st["szac_dni"] = {f"{d:%Y-%m-%d}": v for d, v in est.items() if gaps[d] in ("", SOFT)}
+        if st["szac_dni"]:
+            guess.append(f"{code} " + ", ".join(f"{pd.Timestamp(d):%d.%m}" for d in st["szac_dni"]))
+        else:
+            st.pop("szac_dni")
         good = [d for d in good if gaps[d] in ("", SOFT)]
         soft |= {d for d, g in gaps.items() if g == SOFT}
         drop = [d for d, g in gaps.items() if g not in ("", SOFT) and d in old and d in df.index and _source_gap(df, df, d) not in ("", SOFT)]
@@ -547,6 +607,11 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
             store.write_daily(code, df)
             res[code] = len(good)
             mark(code, good)
+    if late:
+        why = "3 błędy z rzędu" if fails >= 3 else f"limit {budget_minutes:.0f} min"
+        log.append(f"Zapas ENTSO-E przerwany po {(time.monotonic() - t0) / 60:.0f} min ({why}) – bez odświeżenia: {', '.join(late)}")
+    if guess:
+        log.append("Wiatr albo słońce z prognozy operatora (szacunek, ENTSO-E nie podało jeszcze pomiaru): " + "; ".join(guess))
     if held:
         log.append("ENTSO-E bez wiatru albo słońca – doba kraju albo suma UE czeka na uzupełnienie: " + "; ".join(held))
     if res or held:
@@ -569,12 +634,14 @@ def fill_prices(settings: dict, max_days: int = 10) -> dict:
     from .energinet import PRICE_FILL, _zone_prices
     state, res = store.read_state(), {}
     for code, zl in prices.load_zones(settings.get("price_licenses", ["cc_by"])).items():
-        days = [pd.Timestamp(d) for d in state.get(code, {}).get("zapas_dni", [])][-max_days:]
+        # B-20261231-3: także ostatnie doby spoza zapas_dni – NL przychodzi z ENTSO-E przez update() i nie miała cen za 28–30.12
+        df = store.read_daily(code)
+        days = sorted({pd.Timestamp(d) for d in state.get(code, {}).get("zapas_dni", [])[-max_days:]} | set(df.index[-max_days:]))
+        days = [d for d in days if d in df.index and pd.isna(df.at[d, "price_avg"])]
         if not days:
             continue
-        df, zp = store.read_daily(code), _zone_prices([z["zone"] for z in zl])
-        days = [d for d in days if d in df.index and d in zp.index and pd.isna(df.at[d, "price_avg"])
-                and pd.notna(zp.at[d, "price_avg"])]
+        zp = _zone_prices([z["zone"] for z in zl])
+        days = [d for d in days if d in zp.index and pd.notna(zp.at[d, "price_avg"])]
         if days:
             df.loc[days, PRICE_FILL] = zp.loc[days, PRICE_FILL].to_numpy()
             store.write_daily(code, df)
@@ -585,10 +652,18 @@ def fill_prices(settings: dict, max_days: int = 10) -> dict:
 def _fill_eu(countries, min_cov: float, max_days: int, redo=(), skip=()) -> list:
     """UE-27 jako suma krajów (różnica wobec Energy-Charts 20–22.12.2026: do 1,1%); tylko doby z kompletem krajów."""
     eu = store.read_daily("EU")
+    fr = {c["code"]: store.read_daily(c["code"]) for c in countries if c["group"] == "UE" and store.has_daily(c)}
+    # B-20261230-2: niepełna doba UE z końca serii liczona od nowa, gdy kraje są już pełne (IE i CY: zwykle 23 z 24 h)
+    ready = lambda d: d not in skip and all(d in f.index and f.at[d, "cov"] >= 0.94 and pd.notna(f.at[d, "load"]) for f in fr.values())
+    for d in reversed(eu.index[-max_days:]):
+        if d in {pd.Timestamp(x) for x in redo}:
+            continue
+        if not eu.at[d, "cov"] < PART_COV or not ready(d):
+            break
+        redo = [*redo, d]
     redo = [pd.Timestamp(d) for d in redo if pd.Timestamp(d) in eu.index]     # B-20261226-1: suma liczona od nowa
     eu = eu.drop(index=redo)
     last = eu.index[eu["cov"].fillna(0) >= min_cov].max()
-    fr = {c["code"]: store.read_daily(c["code"]) for c in countries if c["group"] == "UE" and store.has_daily(c)}
     cols, n = DETAIL_KEYS + ["storage_charge", "load"], []
     for d in pd.date_range(last + pd.Timedelta(days=1), last + pd.Timedelta(days=max_days)):
         if d in skip or any(d not in f.index or not f.at[d, "cov"] >= min_cov or pd.isna(f.at[d, "load"]) for f in fr.values()):

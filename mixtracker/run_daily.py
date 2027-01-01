@@ -234,6 +234,14 @@ def mark_stale_afternoon_note(data_dir=None, today: dt.date | None = None) -> bo
     return True
 
 
+def stage_line(marks) -> str:
+    """B-20261231-2: „Czas etapów (min): …” z listy (nazwa, koniec etapu w s); etapy krótsze niż 0,5 min razem."""
+    d = [(n, (t - marks[i][1]) / 60) for i, (n, t) in enumerate(marks[1:])]
+    out = [f"{n} {x:.1f}".replace(".", ",") for n, x in d if x >= 0.5]
+    rest = sum(x for _, x in d if x < 0.5)
+    return "Czas etapów (min): " + "; ".join(out + [f"pozostałe {rest:.1f}".replace(".", ",")])
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--budget", type=float, default=None, help="limit czasu pobierania (min)")
@@ -254,6 +262,8 @@ def main(argv=None):
         # B-20261113-1: gdy nocny przebieg nie policzył prognoz (np. Open-Meteo ReadTimeout 13.11), przelicz je po południu
         args.skip_weather = args.skip_weather or args.only_missing or _forecast_issued_today()
     t0 = time.time()
+    marks = [("start", t0)]
+    mark = lambda n: marks.append((n, time.time()))      # B-20261231-2
     run = {"requests": 0, "log": []}
     only = [x.strip().upper() for x in args.only.split(",") if x.strip()] or None
     if args.afternoon:
@@ -271,6 +281,7 @@ def main(argv=None):
                 run["requests"] += more["requests"]
     elif not args.skip_fetch:
         run = update.update_all(settings, args.budget, only)
+    mark("ceny day-ahead i dociąganie" if args.afternoon else "Energy-Charts")
     # B-20261027-1: przy komplecie cen drugi przebieg nie nadpisuje podsumowania z 12:37 (strona i tak jest budowana – Pages)
     nothing_to_do = bool(args.only_missing and run.get("requests", 0) == 0 and not run.get("missing_ahead"))
     if not args.skip_fetch and any(c.get("source") == "elexon" for c in store.load_countries()):
@@ -280,6 +291,7 @@ def main(argv=None):
                 run.setdefault("history_complete", {})["GB"] = gb["history_complete"]
             except Exception as e:
                 run.setdefault("log", []).append(f"GB: błąd Elexon: {type(e).__name__}: {e}")
+    mark("Elexon")
     # U-20261027: ENTSO-E zamiast urwanych/zaniżonych serii Energy-Charts (zużycie UK/NI, NL) – po pobraniu z EC,
     # bo nocny przebieg nadpisuje ostatnie 10/45 dni; bez sekretu ENTSOE_TOKEN tylko linia w logu
     if not args.skip_fetch and settings.get("entsoe"):
@@ -295,6 +307,7 @@ def main(argv=None):
             energinet.update({**settings, "energinet": conf}, run.setdefault("log", []))
         except Exception as e:
             run.setdefault("log", []).append(f"Energinet: {type(e).__name__}: {e}"[:300])
+    mark("ENTSO-E i Energinet")
     # B-20261225-1: doby, których Energy-Charts nie podał (awaria 23–25.12.2026) – z ENTSO-E; także po południu
     if not only and (args.afternoon or not args.skip_fetch):
         try:
@@ -304,12 +317,14 @@ def main(argv=None):
                 run["log"].append(f"ceny dób zastępczych z plików stref: {len(pf)} krajów")
         except Exception as e:
             run.setdefault("log", []).append(f"Zapas ENTSO-E: {type(e).__name__}: {e}"[:300])
+    mark("zapas ENTSO-E")
     # niedostępność elektrowni (ENTSO-E A80) – wspólne dane dla dashboardu „Gaz UE” (data/shared_outages)
     if not args.skip_fetch and not only and settings.get("outages"):
         try:
             shared_outages.update(settings, run.setdefault("log", []))
         except Exception as e:
             run.setdefault("log", []).append(f"Niedostępność elektrowni (ENTSO-E): {type(e).__name__}: {e}"[:300])
+    mark("niedostępność elektrowni")
     if settings.get("weather_forecast", True) and not args.skip_weather:
         countries = [c for c in store.load_countries() if store.has_daily(c)]
         frames = {c["code"]: store.read_daily(c["code"]) for c in countries}
@@ -329,6 +344,7 @@ def main(argv=None):
             sensitivity.update(run.setdefault("log", []))
         except Exception as e:
             run.setdefault("log", []).append(f"Wrażliwość na temperaturę: {type(e).__name__}: {e}")
+    mark("pogoda, prognozy, magazyny")
     # D-20261226-1: godzinowe dane rynkowe Polski (zakładki tradera) – noc pełny zakres, popołudnie ceny, plan i pogoda
     if not only and (args.afternoon or not args.skip_fetch) and settings.get("poland", True):
         try:
@@ -336,6 +352,7 @@ def main(argv=None):
             print("Polska:", pl_daily.update(run.setdefault("log", []), args.afternoon))
         except Exception as e:
             run.setdefault("log", []).append(f"Polska: {type(e).__name__}: {e}"[:300])
+    mark("Polska")
     if args.afternoon and run.get("missing_ahead"):      # B-20261227-3: ENTSO-E bywa spóźnione o kilkadziesiąt minut
         run["missing_ahead"] = update.prices_last_try(run.setdefault("log", []))
     if not only and (args.afternoon or not args.skip_fetch):      # B-20261228-1
@@ -355,7 +372,9 @@ def main(argv=None):
         weather_tab.archive_temp([c["code"] for c in store.load_countries()])
     except Exception as e:
         run.setdefault("log", []).append(f"Archiwum prognoz temperatury: {type(e).__name__}: {e}")
+    mark("ceny wstępne i Eurostat")
     run["minutes"] = (time.time() - t0) / 60
+    run.setdefault("log", []).append(stage_line(marks))
     payload = build.build(settings, es_df, {"requests": run.get("requests", 0), "by_endpoint": run.get("by_endpoint", {}),
                                             "log": run.get("log", [])[:30],
                                             "kind": "popołudniowy" if args.afternoon else "poranny"})
