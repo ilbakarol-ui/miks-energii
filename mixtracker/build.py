@@ -300,6 +300,8 @@ def build(settings: dict, eurostat_df: pd.DataFrame | None = None, run_info: dic
     from_entsoe = {k for k, v in state.items() if isinstance(v, dict) and (v.get("entsoe") or {}).get("load_days")}
     known_breaks = apply_known_breaks(frames, store.read_known_breaks(), replaced=from_entsoe)
     periods = trends.reference_periods(ref)
+    # B-20270101-1: wykres tygodniowy idzie za rokiem ISO ostatniego pełnego tygodnia – 1–9.01 to jeszcze stary rok
+    wk_year, wk_last = periods["week"]["iso"]
 
     summary, weekly, daily, monthly, control = {}, {}, {}, {}, {}
     est_load, fcast, price_info, breaks = {}, {}, {}, {}
@@ -318,11 +320,9 @@ def build(settings: dict, eurostat_df: pd.DataFrame | None = None, run_info: dic
         e, est = trends.derive(df, min_cov)
         est_load[code] = est
         summary[code] = {k: trends.compare(e, k, p, n_years, min_years) for k, p in periods.items()}
-        weekly[code] = trends.weekly_profile(e, ref.year, n_years, min_years,
-                                             periods["week"]["iso"][1] if periods["week"]["iso"][0] == ref.year else 53)
+        weekly[code] = trends.weekly_profile(e, wk_year, n_years, min_years, wk_last)
         fc0 = (forecasts or {}).get(code) if forecasts is not None else forecast.read_latest(code)
-        wfc = trends.weekly_forecast(e, fc0, ref, ref.year,
-                                     periods["week"]["iso"][1] if periods["week"]["iso"][0] == ref.year else 0)
+        wfc = trends.weekly_forecast(e, fc0, ref, wk_year, wk_last)
         for k, v in wfc.items():   # prognoza tygodniowa (wiatr, słońce, zużycie) w serii trendu
             if k in weekly[code]:
                 weekly[code][k].update(v)
@@ -377,6 +377,7 @@ def build(settings: dict, eurostat_df: pd.DataFrame | None = None, run_info: dic
             "generated": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%MZ"),
             "ref": ref.isoformat(),
             "year": ref.year,
+            "week_year": wk_year,
             "periods": {k: {"label": v["label"], "short": v["short"], "start": v["start"].isoformat(),
                             "end": v["end"].isoformat()} for k, v in periods.items()},
             "years5": f"{ref.year - n_years}–{ref.year - 1}",

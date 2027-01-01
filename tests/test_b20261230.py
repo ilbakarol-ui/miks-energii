@@ -78,6 +78,7 @@ def test_partial_eu_day_stays_when_country_incomplete(tmp_store, monkeypatch):  
 
 def test_interrupted_fallback_is_logged_and_queue_rotates(tmp_store, monkeypatch):  # noqa: F811
     monkeypatch.setattr(store, "load_countries", lambda: CC)
+    monkeypatch.setattr("mixtracker.prices.load_zones", lambda *a: {})       # B-20270101-3: bez zapytań o ceny
     _seed(4)
     f = Fake()
     entsoe.fill_gaps(S, [], client=f)

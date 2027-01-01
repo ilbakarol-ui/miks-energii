@@ -33,6 +33,17 @@ CHART_DAILY = GROUP_KEYS + ["load", "net_import", "intensity", "price_avg", "pri
                             "price_neg_h", "wind", "solar"]
 MIN_PRICE_FRAC = 0.8
 
+
+def _drop_partial_capture(vals, n_cap, n_price):
+    """B-20270101-2: cena ważona i średnia cena muszą być z tych samych dób – gdy sumy pw/pq są tylko dla części dób z ceną
+    (DK listopad 2026: 4 z 30 dni, „wiatr 265 €/MWh = 111% ceny”), ceny ważonej nie pokazujemy. Słowniki lub kolumny DataFrame."""
+    cols = [c for c in AUX_SUMS if c.startswith(("pw_", "pq_")) and c in vals]
+    if isinstance(vals, pd.DataFrame):
+        vals.loc[n_cap.reindex(vals.index).fillna(0) < MIN_PRICE_FRAC * n_price.reindex(vals.index).fillna(0), cols] = np.nan
+    elif n_cap < MIN_PRICE_FRAC * n_price:
+        for c in cols:
+            vals[c] = None
+
 _FACTORS_PATH = Path(__file__).resolve().parent.parent / "config" / "emission_factors.json"
 
 
@@ -151,6 +162,8 @@ def period_values(e: pd.DataFrame, start: dt.date, end: dt.date, strict: bool = 
     if valid == 0 or priced < MIN_PRICE_FRAC * valid:
         for k in ["price_sum", "price_n", "price_neg_h"] + [c for c in AUX_SUMS if c.startswith(("pw_", "pq_"))]:
             out[k] = None
+    if "pq_gen" in block:
+        _drop_partial_capture(out, int(block["pq_gen"].notna().sum()), priced)
     out.update({k: (None if v is None else float(v)) for k, v in ratios(out).items()})
     return out
 
@@ -249,6 +262,8 @@ def weekly_profile(e: pd.DataFrame, year: int, n_years: int, min_years: int, las
     g["_y"], g["_w"] = iso["year"].to_numpy(), iso["week"].to_numpy()
     cnt = g.groupby(["_y", "_w"])["gen_total"].count()
     sums = g.groupby(["_y", "_w"]).sum(min_count=1)
+    n_cap = g.groupby(["_y", "_w"])["pq_gen"].count() if "pq_gen" in g else None      # B-20270101-2
+    n_price = sums["price_n"].copy() if "price_n" in sums else None
     lraw = {c: (sums[c].copy(), g.groupby(["_y", "_w"])[c].count()) for c in LOAD_COLS if c in sums}   # B-20261105-1
     ok = cnt >= 6
     sums = sums[ok].mul(7 / cnt[ok], axis=0)
@@ -260,6 +275,8 @@ def weekly_profile(e: pd.DataFrame, year: int, n_years: int, min_years: int, las
         low = sums["price_n"] < MIN_PRICE_FRAC * 7
         for c in [c for c in AUX_SUMS if c != "co2" and c in sums]:
             sums.loc[low, c] = np.nan
+        if n_cap is not None:
+            _drop_partial_capture(sums, n_cap, n_price)
     for k, v in ratios(sums).items():
         sums[k] = v
     res = {}

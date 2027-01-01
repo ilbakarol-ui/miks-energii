@@ -238,7 +238,7 @@ def _period(a: dt.date, b: dt.date, tz: str) -> tuple[str, str]:
 
 
 def fetch_days(client: Client, domain: str, tz: str, a: dt.date, b: dt.date, kinds: list[str],
-               min_cov: float = 0.8) -> pd.DataFrame:
+               min_cov: float = 0.8, keep: dict | None = None) -> pd.DataFrame:
     """Doby [a, b]: kolumny load_e (MWh, pokrycie load_cov) i/lub produkcja (cov + DETAIL_KEYS + storage_charge)."""
     ps, pe = _period(a, b, tz)
     out = pd.DataFrame(index=pd.DatetimeIndex(pd.date_range(a, b, freq="D"), name="date"))
@@ -246,6 +246,8 @@ def fetch_days(client: Client, domain: str, tz: str, a: dt.date, b: dt.date, kin
         txt = client.get({"documentType": "A65", "processType": "A16", "outBiddingZone_Domain": domain,
                           "periodStart": ps, "periodEnd": pe})
         mw = to_mw(parse_xml(txt), "load")
+        if keep is not None:
+            keep["load"] = mw                     # B-20270101-3: wartości godzinowe do cen ważonych
         if not mw.empty:
             # to_daily liczy pokrycie z kolumn produkcji – dla samego zużycia kolumna-cień „misc”
             d = to_daily(mw.assign(misc=mw["load"]), tz, min_cov)
@@ -255,6 +257,8 @@ def fetch_days(client: Client, domain: str, tz: str, a: dt.date, b: dt.date, kin
         txt = client.get({"documentType": "A75", "processType": "A16", "in_Domain": domain,
                           "periodStart": ps, "periodEnd": pe})
         mw = to_mw(parse_xml(txt), "generation")
+        if keep is not None:
+            keep["generation"] = mw
         if not mw.empty:
             d = to_daily(mw, tz, min_cov)
             for c in ["cov"] + DETAIL_KEYS + ["storage_charge"]:
@@ -487,6 +491,24 @@ PART_COV = 0.97
 WS_FC = {"B19": "wind_onshore", "B18": "wind_offshore", "B16": "solar"}
 
 
+CAPTURE_COLS = [f"{p}_{k}" for k in ("solar", "wind", "gen", "load") for p in ("pw", "pq")]
+
+
+def _capture(client: Client, zones: list[str], tz: str, keep: dict, days: list) -> pd.DataFrame:
+    """B-20270101-3: sumy cena × produkcja dla dób zastępczych (14 krajów bez ceny ważonej od 28.12.2026): ceny godzinowe stref
+    z ENTSO-E i produkcja z tego samego pobrania. Doba musi mieć cenę z ≥ 18 h. Jedno zapytanie na strefę."""
+    from . import prices
+    ser = [fetch_prices(client, z, tz, min(days).date(), max(days).date()) for z in zones]
+    mw = keep.get("generation")
+    if mw is None or mw.empty or not ser or any(s.empty for s in ser):
+        return pd.DataFrame(columns=CAPTURE_COLS)
+    if keep.get("load") is not None and not keep["load"].empty:
+        mw = mw.join(keep["load"][["load"]], how="left")
+    d = prices.daily_prices(prices.combine_zones(ser), mw, tz)
+    d = d[d["price_avg"].notna()].reindex(columns=CAPTURE_COLS)
+    return d[d.index.isin(days)]
+
+
 def _part_days(df: pd.DataFrame, since, yesterday, min_cov: float) -> set:
     """B-20261230-2: doby starsze niż wczoraj, które zostały z niepełnymi godzinami (27.12.2026: 0,83–0,95 doby w 21 krajach –
     Energy-Charts padło, zanim dosłało resztę), a przechodzą próg min_cov, więc nic ich już nie dociągało."""
@@ -540,6 +562,8 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
         st = state.setdefault(code, {})
         st["zapas_dni"] = sorted(set(st.get("zapas_dni", [])) | {pd.Timestamp(d).strftime("%Y-%m-%d") for d in days})
     cols = ["cov"] + DETAIL_KEYS + ["storage_charge", "load"]
+    from .prices import load_zones
+    zones, nocap = load_zones(settings.get("price_licenses", ["cc_by"])), []
 
     def turn(c):       # B-20261230-3: najpierw kraje bez wczorajszej doby, potem najdawniej odświeżone (30.12.2026: HU, IT, NO, CH bez kolejki)
         if c["code"] not in ZAPAS or not store.has_daily(c):
@@ -567,7 +591,7 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
             late.append(code)
             continue
         try:
-            new = fetch_days(client, ZAPAS[code], c["tz"], miss[0].date(), miss[-1].date(), ["load", "generation"], min_cov)
+            new = fetch_days(client, ZAPAS[code], c["tz"], miss[0].date(), miss[-1].date(), ["load", "generation"], min_cov, keep=(keep := {}))
         except Exception as e:
             fails += 1
             log.append(f"{code}: zapas ENTSO-E: {type(e).__name__}: {e}"[:200])
@@ -604,9 +628,17 @@ def fill_gaps(settings: dict, log: list, budget_minutes: float = 20, client: Cli
             df = df.reindex(df.index.union(good))
             df.loc[good, cols] = new.reindex(columns=cols).loc[good].to_numpy()
             df.index.name = "date"
+            if zones.get(code):
+                try:
+                    cap = _capture(client, [z["zone"] for z in zones[code]], c["tz"], keep, good)
+                    df.loc[cap.index, CAPTURE_COLS] = cap.to_numpy()
+                except Exception as e:             # ceny ważone to dodatek – doba zostaje
+                    nocap.append(f"{code} ({type(e).__name__})")
             store.write_daily(code, df)
             res[code] = len(good)
             mark(code, good)
+    if nocap:
+        log.append("Ceny ważone produkcją bez odświeżenia (ceny godzinowe ENTSO-E): " + ", ".join(nocap))
     if late:
         why = "3 błędy z rzędu" if fails >= 3 else f"limit {budget_minutes:.0f} min"
         log.append(f"Zapas ENTSO-E przerwany po {(time.monotonic() - t0) / 60:.0f} min ({why}) – bez odświeżenia: {', '.join(late)}")

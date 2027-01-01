@@ -991,17 +991,18 @@ const DATA = /*__DATA__*/null;
 
   function renderTrend() {
     const el = $("trend");
+    const WY = DATA.meta.week_year || DATA.meta.year, Y5 = `${WY - 5}–${WY - 1}`;   // B-20270101-1
     const w = (DATA.weekly[S.country] || {})[S.trend];
     const unit = UNIT(S.trend);
     const isShare = unit === "%";
     const color = GK.includes(S.trend) ? col(S.trend) : css("--s-total");
     const hasFc = !!(w && w.fc && w.fc.some(isNum));
     legend($("trend-legend"), [
-      { line: 1, color, label: String(DATA.meta.year) },
+      { line: 1, color, label: String(WY) },
       ...(hasFc ? [{ line: 1, dash: 1, color, label: "prognoza" }] : []),
-      { line: 1, color: css("--ly"), label: String(DATA.meta.year - 1) },
-      { line: 1, color: css("--muted"), label: "średnia " + DATA.meta.years5 },
-      { band: 1, label: "zakres min–maks " + DATA.meta.years5 },
+      { line: 1, color: css("--ly"), label: String(WY - 1) },
+      { line: 1, color: css("--muted"), label: "średnia " + Y5 },
+      { band: 1, label: "zakres min–maks " + Y5 },
     ]);
     if (!w) { el.innerHTML = '<p class="empty">Brak danych dla tej serii.</p>'; return; }
     const H = el.clientWidth < 520 ? 220 : 270;
@@ -1075,9 +1076,9 @@ const DATA = /*__DATA__*/null;
       const f = (v) => fmtU(v, unit);
       placeTip(tip, el, (x(i) / W) * r.width, (T / H) * r.height + 10,
         `<b>Tydzień ${i + 1}</b>
-        <div class="r"><span><i class="ln" style="width:10px;height:2px;background:${color}"></i>${DATA.meta.year}</span><span>${f(w.cur[i])}</span></div>
+        <div class="r"><span><i class="ln" style="width:10px;height:2px;background:${color}"></i>${WY}</span><span>${f(w.cur[i])}</span></div>
         ${hasFc && isNum(w.fc[i]) ? `<div class="r"><span><i class="ln" style="width:10px;height:2px;background:${color}"></i>prognoza</span><span>${f(w.fc[i])}</span></div><div class="r"><span>dni prognozy</span><span>${w.fc_days[i]} z 7</span></div>` : ""}
-        <div class="r"><span><i class="ln" style="width:10px;height:2px;background:${css("--ly")}"></i>${DATA.meta.year - 1}</span><span>${f(w.ly[i])}</span></div>
+        <div class="r"><span><i class="ln" style="width:10px;height:2px;background:${css("--ly")}"></i>${WY - 1}</span><span>${f(w.ly[i])}</span></div>
         <div class="r"><span>średnia 5 lat</span><span>${f(w.avg[i])}</span></div>
         <div class="r"><span>min–maks</span><span>${isNum(w.min[i]) ? f(w.min[i]) + " – " + f(w.max[i]) : "–"}</span></div>`);
     };
