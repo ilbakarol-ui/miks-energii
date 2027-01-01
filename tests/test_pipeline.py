@@ -419,7 +419,7 @@ def test_elexon_gb(tmp_store, monkeypatch):
     settings["history_years"] = 0          # historia tylko od 1 stycznia bieżącego roku
     res = elexon.update(settings, [], budget_minutes=5)
     df = store.read_daily("GB")
-    assert res["history_complete"] and df.index.min() == pd.Timestamp(dt.date.today().year, 1, 1)
+    assert res["history_complete"] and df.index.min() <= pd.Timestamp(dt.date.today().year, 1, 1)   # w styczniu okno odświeżania sięga poprzedniego roku
     assert df["cov"].min() >= 0.8
 
 
