@@ -1,31 +1,32 @@
 ## Ceny day-ahead – przebieg popołudniowy
 
-Ceny na 2027-01-01: 15 z 15 stref
+Ceny na 2027-01-02: 14 z 15 stref
 
 | strefa | dzień | śr. €/MWh | min | maks |
 |---|---|---|---|---|
-| AT | 2027-01-01 | 59,3 | 13,2 | 147,4 |
-| BE | 2027-01-01 | 58,8 | 23,1 | 115,4 |
-| CH | 2027-01-01 | 77,0 | 9,2 | 142,1 |
-| CZ | 2027-01-01 | 55,6 | 10,5 | 142,5 |
-| DE-LU | 2027-01-01 | 44,8 | 0,0 | 135,4 |
-| DK1 | 2027-01-01 | 96,3 | 66,2 | 136,1 |
-| DK2 | 2027-01-01 | 74,2 | 40,8 | 131,0 |
-| FR | 2027-01-01 | 43,1 | 13,2 | 105,4 |
-| HU | 2027-01-01 | 58,1 | 11,1 | 145,1 |
-| IT-North | 2027-01-01 | 151,5 | 100,0 | 218,3 |
-| NL | 2027-01-01 | 72,4 | 37,6 | 128,2 |
-| NO2 | 2027-01-01 | 149,5 | 140,0 | 154,6 |
-| PL | 2027-01-01 | 58,4 | -17,3 | 141,7 |
-| SE4 | 2027-01-01 | 73,5 | 41,1 | 130,8 |
-| SI | 2027-01-01 | 58,7 | 12,5 | 148,8 |
+| AT | 2027-01-02 | 117,6 | 65,0 | 166,4 |
+| BE | 2027-01-02 | 122,2 | 65,0 | 170,4 |
+| CH | 2027-01-02 | 127,9 | 79,7 | 182,1 |
+| CZ | 2027-01-02 | 116,0 | 65,0 | 165,6 |
+| DE-LU | 2027-01-02 | 120,4 | 65,0 | 170,8 |
+| DK1 | 2027-01-02 | 127,9 | 67,9 | 170,6 |
+| DK2 | 2027-01-02 | 121,3 | 66,3 | 169,8 |
+| FR | 2027-01-02 | 121,2 | 65,0 | 170,1 |
+| HU | 2027-01-02 | 116,2 | 65,0 | 163,4 |
+| IT-North | 2027-01-01 (brak jutra) | 150,4 | 75,7 | 218,3 |
+| NL | 2027-01-02 | 122,8 | 65,0 | 170,5 |
+| NO2 | 2027-01-02 | 153,6 | 136,2 | 175,0 |
+| PL | 2027-01-02 | 109,6 | 65,0 | 162,3 |
+| SE4 | 2027-01-02 | 119,0 | 66,3 | 166,4 |
+| SI | 2027-01-02 | 117,2 | 65,0 | 164,7 |
 
-Dane produkcji do 2026-12-27; zapytania do Energy-Charts: 15; czas: 40 min
-- ceny BE: HTTP 504
+Dane produkcji do 2026-12-27; zapytania do Energy-Charts: 16; czas: 38 min
 - ceny CH: HTTP 504
-- ceny: Energy-Charts niedostępne (HTTP 504) dla 2 stref z rzędu – pominięto strefy od CZ; uzupełni następny przebieg
-- ceny na jutro z ENTSO-E (brak w Energy-Charts): BE, CH, CZ, DE-LU, DK1, DK2, FR, HU, IT-North, NL, NO2, PL, SE4, SI
+- ceny CZ: HTTP 504
+- ceny: Energy-Charts niedostępne (HTTP 504) dla 2 stref z rzędu – pominięto strefy od DE-LU; uzupełni następny przebieg
+- ceny na jutro z ENTSO-E (brak w Energy-Charts): AT, BE, CH, CZ, DE-LU, DK1, DK2, FR, HU, NL, NO2, PL, SE4, SI
+- BRAK cen day-ahead na jutro: IT-North (1 z 15 stref; mapa pokaże dla nich ostatni dzień z ceną)
+- szczegóły braków: IT-North: 0 h na 02.01 (krok – min)
 - dociąganie z Energy-Charts pominięte (awaria przy cenach): EU, DE, UK
-- ENTSO-E bez wiatru albo słońca – doba kraju albo suma UE czeka na uzupełnienie: DE 28.12 (wiatr na lądzie, wiatr na morzu); DE 29.12 (wiatr na lądzie, wiatr na morzu); DE 30.12 (wiatr na lądzie, wiatr na morzu)
-- Zastępczo z ENTSO-E (Energy-Charts bez danych): AT 3 doby, BE 3 doby, BG 4 doby, CH 3 doby, CZ 3 doby, EE 3 doby, ES 3 doby, FI 3 doby, FR 3 doby, GR 3 doby, HU 3 doby, IE 3 doby, IT 3 doby, LT 3 doby, LU 3 doby, LV 3 doby, NO 3 doby, PL 3 doby, PT 4 doby, RO 3 doby, SE 3 doby, SI 3 doby, SK 3 doby
-- cena wstępna (jedna wartość na godzinę, pełna w następnym przebiegu): IT-North
+- ENTSO-E bez wiatru albo słońca – doba kraju albo suma UE czeka na uzupełnienie: DE 28.12 (wiatr na lądzie, wiatr na morzu); DE 29.12 (wiatr na lądzie, wiatr na morzu); DE 30.12 (wiatr na lądzie, wiatr na morzu); DE 31.12 (wiatr na lądzie, wiatr na morzu)
+- Zastępczo z ENTSO-E (Energy-Charts bez danych): AT 4 doby, BE 4 doby, BG 5 dób, CH 4 doby, CY 1 doba, CZ 4 doby, EE 4 doby, ES 4 doby, FI 4 doby, FR 4 doby, GR 4 doby, HR 1 doba, HU 4 doby, IE 4 doby, IT 4 doby, LT 4 doby, LU 4 doby, LV 4 doby, NO 4 doby, PL 4 doby, PT 5 dób, RO 4 doby, SE 4 doby, SI 4 doby, SK 4 doby
