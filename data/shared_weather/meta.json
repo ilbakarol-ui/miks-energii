@@ -5,7 +5,7 @@
  "steps": {
   "recent": {
    "status": "OK",
-   "seconds": 1,
+   "seconds": 2,
    "requests": 9,
    "weighted": 167.1,
    "http429": 0,
@@ -13,7 +13,7 @@
   },
   "hist": {
    "status": "OK",
-   "seconds": 60,
+   "seconds": 4,
    "requests": 7,
    "weighted": 63.0,
    "http429": 0,
@@ -28,28 +28,28 @@
    "last_error": "previous-runs-api.open-meteo.com: ReadTimeout"
   }
  },
- "forecast_issued": "2027-01-01",
- "updated": "2027-01-01T02:53Z",
+ "forecast_issued": "2027-01-02",
+ "updated": "2027-01-02T02:56Z",
  "coverage": {
   "hist": {
    "points": 63,
    "points_to_end": 63,
    "from": "2019-01-01",
-   "to": "2026-12-26",
-   "rows": 183771
+   "to": "2026-12-27",
+   "rows": 183834
   },
   "prev": {
    "points": 63,
    "points_to_end": 63,
    "from": "2024-01-01",
-   "to": "2026-12-31",
-   "rows": 69048
+   "to": "2027-01-01",
+   "rows": 69111
   },
   "recent": {
    "points": 63,
    "points_to_end": 47,
-   "from": "2026-12-18",
-   "to": "2027-01-15",
+   "from": "2026-12-19",
+   "to": "2027-01-16",
    "rows": 1811
   }
  },
@@ -64,14 +64,14 @@
   "steps": {
    "hist": {
     "status": "OK",
-    "seconds": 2,
+    "seconds": 1,
     "requests": 2,
     "weighted": 15.0,
     "last_error": null
    },
    "prev": {
     "status": "OK",
-    "seconds": 4,
+    "seconds": 3,
     "requests": 3,
     "weighted": 15.0,
     "last_error": null
@@ -82,21 +82,21 @@
     "points": 15,
     "points_to_end": 15,
     "from": "2019-01-01",
-    "to": "2026-12-26",
-    "rows": 43755
+    "to": "2026-12-27",
+    "rows": 43770
    },
    "prev": {
     "points": 15,
     "points_to_end": 15,
     "from": "2024-01-01",
-    "to": "2026-12-31",
-    "rows": 16440
+    "to": "2027-01-01",
+    "rows": 16455
    },
    "recent": {
     "points": 15,
     "points_to_end": 13,
-    "from": "2026-12-18",
-    "to": "2027-01-15",
+    "from": "2026-12-19",
+    "to": "2027-01-16",
     "rows": 433
    }
   }
@@ -116,9 +116,9 @@
   "missing": [],
   "last_error": null,
   "status": "OK",
-  "issued": "2027-01-01T02:44Z",
-  "seconds": 224,
-  "requests": 9,
+  "issued": "2027-01-02T02:48Z",
+  "seconds": 465,
+  "requests": 11,
   "weighted": 321.3
  }
 }
